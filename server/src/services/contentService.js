@@ -4,7 +4,9 @@ const {
     HttpError,
     normalizeNews,
     normalizeSchedule,
-    isRealDate
+    normalizePage,
+    isRealDate,
+    isSlug
 } = require('./validators');
 
 // DB_ENABLED=true -> только MySQL (при ошибках БД API отвечает 503, данные не теряются «тихо»).
@@ -90,6 +92,24 @@ async function deleteScheduleEntry(date) {
     return isRealDate(date) ? store.deleteScheduleEntry(date) : false;
 }
 
+// ---------- Редактируемые страницы ----------
+
+async function getPage(slug) {
+    return isSlug(slug) ? store.getPage(slug) : null;
+}
+
+async function savePage(slug, body) {
+    if (!isSlug(slug)) {
+        throw new HttpError(400, 'Некорректный адрес страницы');
+    }
+
+    const existing = await store.getPage(slug);
+    const current = existing ?? { title: '', content: '', image: null };
+    const incoming = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
+
+    return store.savePage(slug, normalizePage({ ...current, ...incoming }));
+}
+
 // ---------- Прочее ----------
 
 function getTempleInfo() {
@@ -114,6 +134,8 @@ module.exports = {
     createScheduleEntry,
     updateScheduleEntry,
     deleteScheduleEntry,
+    getPage,
+    savePage,
     getTempleInfo,
     storageStatus,
     closeStorage

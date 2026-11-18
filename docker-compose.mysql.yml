@@ -1,0 +1,43 @@
+# Дополнительный compose-файл для MySQL.
+# Запуск:
+#   docker compose -f docker-compose.yml -f docker-compose.mysql.yml up --build
+
+services:
+  api:
+    environment:
+      DB_ENABLED: "true"
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: palkino
+      DB_PASSWORD: ${MYSQL_PASSWORD:-palkino}
+      DB_NAME: palkino
+      # Базу создаёт mysql-контейнер через MYSQL_DATABASE.
+      DB_SKIP_CREATE: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: palkino
+      MYSQL_USER: palkino
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-palkino}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 30
+
+volumes:
+  mysql_data:

@@ -6,12 +6,10 @@
     "scripts": {
         "dev": "vite",
         "build": "tsc --noEmit && vite build",
-        "preview": "vite preview"
+        "preview": "vite preview",
+        "watch": "vite build --watch"
     },
     "dependencies": {
-        "@gravity-ui/icons": "^2.23.0",
-        "@heroui/react": "^3.2.6",
-        "@heroui/styles": "^3.2.6",
         "react": "^19.3.1",
         "react-dom": "^19.3.1"
     },

@@ -1,0 +1,18 @@
+node_modules
+.next
+out
+.git
+.gitignore
+.DS_Store
+.env
+.env.local
+.env*.local
+.env.docker
+
+# API обслуживается отдельным контейнером, в образ сайта он не нужен
+server
+
+# Служебные файлы
+README.md
+todo.MD
+deploy.sh

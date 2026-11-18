@@ -1,0 +1,38 @@
+# Только MySQL для локальной разработки.
+# Сайт и API при этом запускаются на хосте через `npm run dev`.
+#
+#   npm run db:up
+#   npm run db:logs
+#   npm run db:down
+#
+# Порт 3307 выбран, чтобы не конфликтовать с MySQL, установленной на Mac.
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: palkino
+      MYSQL_USER: palkino
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-palkino}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 30
+
+volumes:
+  # То же имя, что и у полного docker-compose.mysql.yml —
+  # данные не теряются при переключении между режимами.
+  mysql_data:

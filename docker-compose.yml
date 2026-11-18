@@ -1,0 +1,55 @@
+services:
+  api:
+    build:
+      context: ./server
+    image: palkino-api:local
+    environment:
+      PORT: "3001"
+      NODE_ENV: production
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-palkino-dev}
+      SESSION_SECRET: ${SESSION_SECRET:-docker-local-session-secret-change-me}
+      CORS_ORIGIN: http://localhost:3000,http://127.0.0.1:3000
+      TRUST_PROXY: "0"
+      UPLOAD_DIR: /app/uploads
+      MAX_UPLOAD_MB: "10"
+      APP_TIMEZONE: Europe/Moscow
+      DB_ENABLED: ${DB_ENABLED:-false}
+    ports:
+      - "3001:3001"
+    volumes:
+      - api_uploads:/app/uploads
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1:3001/api/health || exit 1
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      target: dev
+    image: palkino-web:local
+    environment:
+      API_URL: http://api:3001
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "3000:3000"
+    volumes:
+      # Исходники сайта — с хоста, чтобы работал hot reload.
+      - ./app:/app/app
+      - ./public:/app/public
+      # Эти каталоги не должны перекрываться node_modules с macOS.
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  api_uploads:

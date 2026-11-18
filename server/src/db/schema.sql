@@ -41,3 +41,18 @@ CREATE TABLE IF NOT EXISTS temple_info (
   social LONGTEXT,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Служебные отметки: например, что демонстрационные данные уже добавлены.
+CREATE TABLE IF NOT EXISTS app_meta (
+  `key` VARCHAR(50) PRIMARY KEY,
+  `value` TEXT
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Редактируемые страницы сайта (например, «Деятельность»).
+CREATE TABLE IF NOT EXISTS pages (
+  slug VARCHAR(64) PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  content LONGTEXT,
+  image VARCHAR(500),
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

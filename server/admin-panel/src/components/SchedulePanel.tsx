@@ -1,10 +1,9 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Modal } from '@heroui/react';
-import { TrashBin } from '@gravity-ui/icons';
 import { api, ApiError, errorMessage } from '../api';
 import { useDraft, useScrollMemory, useStoredState } from '../persist';
 import { goBack, navigate, usePath } from '../router';
 import type { ScheduleEntry, ScheduleInput, ServiceItem } from '../types';
+import ConfirmDialog from './ConfirmDialog';
 
 interface Props {
     onUnauthorized: () => void;
@@ -235,50 +234,33 @@ function DeleteScheduleModal({ item, onClose, onDeleted, onUnauthorized }: Delet
     }
 
     return (
-        <Modal isOpen={item !== null} onOpenChange={(open) => {
-            if (!open && !busy) onClose();
-        }}>
-            <Modal.Backdrop variant="blur">
-                <Modal.Container className="sm:max-w-[420px]">
-                    <Modal.Dialog>
-                        <Modal.Header className="flex items-center gap-3">
-                            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-danger-50 text-danger">
-                                <TrashBin className="size-5" />
-                            </span>
-                            <span>Удалить расписание?</span>
-                        </Modal.Header>
-
-                        <Modal.Body>
-                            {shown && (
-                                <div className="flex items-center gap-3 rounded-xl border border-default-200 bg-default-50 p-3">
-                                    <div className="min-w-0">
-                                        <div className="truncate font-semibold">{shown.date}</div>
-                                        <div className="text-sm text-default-500">{shown.day}</div>
-                                    </div>
-                                </div>
-                            )}
-                            <p className="text-sm text-default-600">
-                                Дата будет удалена навсегда. Это действие нельзя отменить.
-                            </p>
-                            {error && (
-                                <div role="alert" className="rounded-lg bg-danger-50 px-3 py-2 text-sm text-danger">
-                                    {error}
-                                </div>
-                            )}
-                        </Modal.Body>
-
-                        <Modal.Footer>
-                            <Button variant="tertiary" onPress={onClose} isDisabled={busy}>
-                                Отмена
-                            </Button>
-                            <Button variant="danger" onPress={confirm} isDisabled={busy}>
-                                {error ? 'Повторить' : 'Удалить'}
-                            </Button>
-                        </Modal.Footer>
-                    </Modal.Dialog>
-                </Modal.Container>
-            </Modal.Backdrop>
-        </Modal>
+        <ConfirmDialog
+            open={item !== null}
+            title="Удалить расписание?"
+            description="Дата будет удалена навсегда. Это действие нельзя отменить."
+            confirmLabel={error ? 'Повторить' : 'Удалить'}
+            busy={busy}
+            error={error}
+            danger
+            onCancel={onClose}
+            onConfirm={confirm}
+        >
+            {shown && (
+                <div className="modal__preview">
+                    <div className="day day--compact">
+                        <strong>{shown.day}</strong>
+                    </div>
+                    <div className="modal__preview-text">
+                        <div className="modal__preview-title">{shown.date}</div>
+                        <div className="modal__preview-meta">
+                            {shown.services.length
+                                ? shown.services.map((service) => `${service.time} ${service.description}`).join(' · ')
+                                : 'Службы не указаны'}
+                        </div>
+                    </div>
+                </div>
+            )}
+        </ConfirmDialog>
     );
 }
 
@@ -369,7 +351,7 @@ function ScheduleEditor({ entry, onSaved, onCancel, onUnauthorized }: EditorProp
             <h2>{entry ? `Расписание на ${entry.date}` : 'Новый день расписания'}</h2>
 
             {restored && (
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-sm text-warning-700">
+                <div className="draft-note">
                     <span>Восстановлен несохранённый черновик.</span>
                     <button type="button" className="btn ghost small" onClick={discard}>
                         Сбросить

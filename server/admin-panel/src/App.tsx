@@ -1,18 +1,26 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
+import ActivityPanel from './components/ActivityPanel';
 import Login from './components/Login';
 import NewsPanel from './components/NewsPanel';
 import SchedulePanel from './components/SchedulePanel';
+import ThemeToggle from './components/ThemeToggle';
 import { navigate, usePath } from './router';
 
 type AuthState = 'loading' | 'in' | 'out';
+
+const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'http://localhost:3000';
 
 export default function App() {
     const [auth, setAuth] = useState<AuthState>('loading');
 
     // Вкладка берётся из адреса (#/news, #/schedule), поэтому после F5 открывается та же
     const path = usePath();
-    const tab = path.startsWith('/schedule') ? 'schedule' : 'news';
+    const tab = path.startsWith('/schedule')
+        ? 'schedule'
+        : path.startsWith('/activities')
+            ? 'activities'
+            : 'news';
 
     useEffect(() => {
         api.session()
@@ -43,8 +51,16 @@ export default function App() {
     return (
         <div className="shell">
             <header className="topbar">
-                <h1>Панель управления храмом</h1>
-                <nav className="tabs">
+                <div className="brand">
+                    <span className="brand__mark" aria-hidden="true">
+                        '''
+                    </span>
+                    <div className="brand__text">
+                        <h1 className="brand__title">Панель управления сайтом</h1>
+                    </div>
+                </div>
+
+                <nav className="tabs" aria-label="Разделы админ-панели">
                     <button
                         type="button"
                         className={tab === 'news' ? 'tab active' : 'tab'}
@@ -59,19 +75,35 @@ export default function App() {
                     >
                         Расписание
                     </button>
+                    <button
+                        type="button"
+                        className={tab === 'activities' ? 'tab active' : 'tab'}
+                        onClick={() => navigate('/activities')}
+                    >
+                        Деятельность
+                    </button>
                 </nav>
-                <button type="button" className="btn ghost" onClick={logout}>
-                    Выйти
-                </button>
+
+                <div className="topbar__actions">
+                    <ThemeToggle />
+                    <button type="button" className="btn ghost small topbar__logout" onClick={logout}>
+                        Выйти
+                    </button>
+                </div>
             </header>
 
             <main className="content">
-                {tab === 'news' ? (
-                    <NewsPanel onUnauthorized={handleUnauthorized} />
-                ) : (
-                    <SchedulePanel onUnauthorized={handleUnauthorized} />
-                )}
+                {tab === 'news' && <NewsPanel onUnauthorized={handleUnauthorized} />}
+                {tab === 'schedule' && <SchedulePanel onUnauthorized={handleUnauthorized} />}
+                {tab === 'activities' && <ActivityPanel onUnauthorized={handleUnauthorized} />}
             </main>
+
+            <footer className="admin-footer">
+                <span>Храм Преподобного Серафима Саровского · село Палкино</span>
+                <a href={SITE_URL} target="_blank" rel="noreferrer">
+                    Открыть сайт →
+                </a>
+            </footer>
         </div>
     );
 }

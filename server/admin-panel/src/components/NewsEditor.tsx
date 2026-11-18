@@ -180,7 +180,7 @@ export default function NewsEditor({ item, onSaved, onCancel, onUnauthorized }: 
             <h2>{item ? 'Редактирование новости' : 'Новая новость'}</h2>
 
             {restored && (
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-sm text-warning-700">
+                <div className="draft-note">
                     <span>Восстановлен несохранённый черновик.</span>
                     <button type="button" className="btn ghost small" onClick={discard}>
                         Сбросить

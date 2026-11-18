@@ -8,6 +8,7 @@ const config = require('../config');
 const { news } = require('../data/news');
 const { schedule } = require('../data/schedule');
 const { temple } = require('../data/temple');
+const { pages: seedPages } = require('../data/pages');
 
 const toSqlDateTime = (iso) => new Date(iso).toISOString().slice(0, 19).replace('T', ' ');
 
@@ -28,14 +29,35 @@ async function main() {
     });
 
     try {
-        await connection.query(
-            `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-        );
+        // В Docker база уже создана через MYSQL_DATABASE, а у пользователя нет
+        // прав на CREATE DATABASE. В обычном режиме создаём базу сами.
+        if (process.env.DB_SKIP_CREATE !== 'true') {
+            await connection.query(
+                `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+            );
+        }
         await connection.query(`USE \`${database}\``);
         await connection.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
         console.log(`Таблицы в базе "${database}" готовы`);
 
+        // Страницы добавляем отдельно от seed-флага: в уже существующей базе
+        // таблицы pages могло не быть. Существующие тексты не перезаписываем.
+        for (const page of seedPages) {
+            await connection.query(
+                `INSERT IGNORE INTO pages (slug, title, content, image) VALUES (?, ?, ?, ?)`,
+                [page.slug, page.title, page.content || '', page.image || null]
+            );
+        }
+
         if (process.argv.includes('--no-seed')) return;
+
+        const [[seedRow]] = await connection.query(
+            "SELECT `value` FROM app_meta WHERE `key` = 'seeded'"
+        );
+        if (seedRow?.value === '1') {
+            console.log('Демонстрационные данные уже добавлены ранее — пропускаю seed.');
+            return;
+        }
 
         const [[{ total: newsCount }]] = await connection.query('SELECT COUNT(*) AS total FROM news');
         if (newsCount === 0) {
@@ -78,6 +100,9 @@ async function main() {
                 temple.contacts.website,
                 JSON.stringify(temple.social)
             ]
+        );
+        await connection.query(
+            "INSERT INTO app_meta (`key`, `value`) VALUES ('seeded', '1') ON DUPLICATE KEY UPDATE `value` = '1'"
         );
         console.log('Примеры расписания и данных о храме добавлены (существующие записи не тронуты)');
     } finally {

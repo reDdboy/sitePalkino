@@ -5,6 +5,8 @@ out
 .env
 .env.local
 .env*.local
+.env.docker
 .next
 tsconfig.tsbuildinfo
 .DS_Store
+.aider*

@@ -2,6 +2,7 @@
 const { news: seedNews } = require('../data/news');
 const { schedule: seedSchedule } = require('../data/schedule');
 const { temple } = require('../data/temple');
+const { pages: seedPages } = require('../data/pages');
 
 const clone = (value) => structuredClone(value);
 
@@ -23,6 +24,19 @@ let schedule = seedSchedule.map((item) => ({
     note: item.note || '',
     services: clone(item.services || [])
 }));
+
+let pages = new Map(
+    seedPages.map((page) => [
+        page.slug,
+        {
+            slug: page.slug,
+            title: page.title,
+            content: page.content || '',
+            image: page.image || null,
+            updatedAt: new Date().toISOString()
+        }
+    ])
+);
 
 let nextNewsId = news.reduce((max, item) => Math.max(max, item.id), 0) + 1;
 
@@ -96,6 +110,23 @@ async function getInfo() {
     return clone(temple);
 }
 
+async function getPage(slug) {
+    const page = pages.get(slug);
+    return page ? clone(page) : null;
+}
+
+async function savePage(slug, data) {
+    const page = {
+        slug,
+        title: data.title,
+        content: data.content || '',
+        image: data.image || null,
+        updatedAt: new Date().toISOString()
+    };
+    pages.set(slug, page);
+    return clone(page);
+}
+
 async function close() {}
 
 module.exports = {
@@ -111,5 +142,7 @@ module.exports = {
     saveScheduleEntry,
     deleteScheduleEntry,
     getInfo,
+    getPage,
+    savePage,
     close
 };

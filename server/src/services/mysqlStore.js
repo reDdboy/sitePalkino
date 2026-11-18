@@ -31,6 +31,16 @@ function rowToNews(row) {
     };
 }
 
+function rowToPage(row) {
+    return {
+        slug: row.slug,
+        title: row.title,
+        content: row.content || '',
+        image: row.image || null,
+        updatedAt: toIso(row.updated_at)
+    };
+}
+
 function rowToSchedule(row) {
     return {
         id: String(row.service_date).slice(0, 10),
@@ -163,6 +173,22 @@ async function getInfo() {
     };
 }
 
+async function getPage(slug) {
+    const [rows] = await query('SELECT * FROM pages WHERE slug = ?', [slug]);
+    return rows.length ? rowToPage(rows[0]) : null;
+}
+
+async function savePage(slug, data) {
+    await query(
+        `INSERT INTO pages (slug, title, content, image)
+         VALUES (?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE
+           title = VALUES(title), content = VALUES(content), image = VALUES(image)`,
+        [slug, data.title, data.content, data.image]
+    );
+    return getPage(slug);
+}
+
 module.exports = {
     mode: 'mysql',
     ping,
@@ -176,5 +202,7 @@ module.exports = {
     saveScheduleEntry,
     deleteScheduleEntry,
     getInfo,
+    getPage,
+    savePage,
     close: closePool
 };

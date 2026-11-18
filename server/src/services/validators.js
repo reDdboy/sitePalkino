@@ -133,6 +133,25 @@ function normalizeSchedule(input) {
     };
 }
 
+function normalizePage(input) {
+    const body = asObject(input);
+
+    let image = null;
+    if (body.image !== undefined && body.image !== null && body.image !== '') {
+        image = imageSrc(body.image, 'Картинка страницы');
+    }
+
+    return {
+        title: requiredString(body.title, 'Заголовок', 255),
+        content: optionalString(body.content, 'Текст', 200000),
+        image
+    };
+}
+
+function isSlug(value) {
+    return typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(value);
+}
+
 /** limit: не задан -> undefined; иначе целое 1..100 */
 function parseLimit(value) {
     if (value === undefined || value === '') return undefined;
@@ -149,5 +168,7 @@ module.exports = {
     isRealDate,
     normalizeNews,
     normalizeSchedule,
+    normalizePage,
+    isSlug,
     parseLimit
 };

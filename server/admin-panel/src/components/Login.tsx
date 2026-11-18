@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { api, errorMessage } from '../api';
+import ThemeToggle from './ThemeToggle';
 
 interface Props {
     onSuccess: () => void;
@@ -24,10 +25,26 @@ export default function Login({ onSuccess }: Props) {
     }
 
     return (
-        <div className="center">
+        <div className="center login-page">
+            <div className="login-page__theme">
+                <ThemeToggle />
+            </div>
+
             <form className="card login" onSubmit={submit}>
-                <h1>Вход в панель</h1>
-                <p className="muted">Храм Преподобного Серафима Саровского, с. Палкино</p>
+                <div className="login__brand">
+                    <span className="brand__mark brand__mark--large" aria-hidden="true">
+                        П
+                    </span>
+                    <div>
+                        <p className="login__product">Палкино</p>
+                        <p className="login__place">Храм Преподобного Серафима Саровского</p>
+                    </div>
+                </div>
+
+                <h1 className="login__title">Вход</h1>
+                <p className="muted login__hint">
+                    Введите пароль администратора, чтобы управлять новостями и расписанием.
+                </p>
 
                 <label className="field">
                     <span>Пароль</span>
@@ -43,7 +60,7 @@ export default function Login({ onSuccess }: Props) {
 
                 {error && <div className="alert error">{error}</div>}
 
-                <button type="submit" className="btn primary" disabled={busy || !password}>
+                <button type="submit" className="btn primary login__submit" disabled={busy || !password}>
                     {busy ? 'Входим…' : 'Войти'}
                 </button>
             </form>

@@ -15,6 +15,7 @@
         "admin:install": "npm --prefix admin-panel install",
         "admin:dev": "npm --prefix admin-panel run dev",
         "admin:build": "npm --prefix admin-panel run build",
+        "admin:watch": "npm --prefix admin-panel run watch",
         "build": "npm run admin:install && npm run admin:build"
     },
     "dependencies": {

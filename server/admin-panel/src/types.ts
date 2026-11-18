@@ -47,3 +47,17 @@ export interface ScheduleInput {
     note: string;
     services: ServiceItem[];
 }
+
+export interface PageItem {
+    slug: string;
+    title: string;
+    content: string;
+    image: string | null;
+    updatedAt: string | null;
+}
+
+export interface PageInput {
+    title: string;
+    content: string;
+    image: string | null;
+}

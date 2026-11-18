@@ -279,7 +279,41 @@ test('расписание: дубль даты -> 409, изменение, уд
     assert.equal((await agent.delete(`/api/admin/schedule/${date}`)).status, 404);
 });
 
+
+// ---------- Редактируемые страницы ----------
+
+test('страницы: чтение activities, сохранение из админки и валидация', async () => {
+    const publicPage = await request(app).get('/api/pages/activities');
+    assert.equal(publicPage.status, 200);
+    assert.equal(publicPage.body.slug, 'activities');
+    assert.ok(publicPage.body.title);
+
+    const agent = await adminAgent();
+    const updated = await agent.put('/api/admin/pages/activities').send({
+        title: 'Деятельность прихода',
+        content: 'Первое направление.\n\nВторое направление.',
+        image: '/uploads/activity.jpg'
+    });
+    assert.equal(updated.status, 200);
+    assert.equal(updated.body.title, 'Деятельность прихода');
+    assert.equal(updated.body.image, '/uploads/activity.jpg');
+
+    const after = await request(app).get('/api/pages/activities');
+    assert.equal(after.body.content, 'Первое направление.\n\nВторое направление.');
+
+    const partial = await agent.put('/api/admin/pages/activities').send({ title: 'Только заголовок' });
+    assert.equal(partial.status, 200);
+    assert.equal(partial.body.title, 'Только заголовок');
+    assert.equal(partial.body.content, after.body.content, 'текст сохраняется при частичном обновлении');
+
+    assert.equal((await agent.put('/api/admin/pages/Bad-Slug').send({ title: 'x' })).status, 400);
+    assert.equal((await agent.put('/api/admin/pages/activities').send({ title: '' })).status, 400);
+    assert.equal((await request(app).get('/api/pages/not-found')).status, 404);
+    assert.equal((await request(app).get('/api/admin/pages/activities')).status, 401);
+});
+
 // ---------- Загрузка файлов ----------
+
 
 test('загрузка: картинка сохраняется и отдаётся по /uploads', async () => {
     const agent = await adminAgent();

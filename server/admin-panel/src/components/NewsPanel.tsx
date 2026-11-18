@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Modal } from '@heroui/react';
-import { TrashBin } from '@gravity-ui/icons';
 import { api, ApiError, assetUrl, errorMessage } from '../api';
 import { goBack, navigate, usePath } from '../router';
 import { useScrollMemory } from '../persist';
 import type { NewsItem } from '../types';
 import NewsEditor from './NewsEditor';
+import ConfirmDialog from './ConfirmDialog';
 
 interface Props {
     onUnauthorized: () => void;
@@ -227,61 +226,37 @@ function DeleteNewsModal({ item, onClose, onDeleted, onUnauthorized }: DeleteMod
     }
 
     return (
-        <Modal isOpen={item !== null} onOpenChange={(open) => {
-            if (!open && !busy) onClose();
-        }}>
-            <Modal.Backdrop variant="blur">
-                <Modal.Container className="sm:max-w-[420px]">
-                    <Modal.Dialog>
-                        <Modal.Header className="flex items-center gap-3">
-                            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-danger-50 text-danger">
-                                <TrashBin className="size-5" />
-                            </span>
-                            <span>Удалить новость?</span>
-                        </Modal.Header>
-
-                        <Modal.Body>
-                            {shown && (
-                                <div className="flex items-center gap-3 rounded-xl border border-default-200 bg-default-50 p-3">
-                                    {shown.featuredImage ? (
-                                        <img
-                                            className="h-14 w-14 shrink-0 rounded-lg bg-default-100 object-cover"
-                                            src={assetUrl(shown.featuredImage)}
-                                            alt=""
-                                            onError={(e) => {
-                                                e.currentTarget.style.visibility = 'hidden';
-                                            }}
-                                        />
-                                    ) : (
-                                        <div className="h-14 w-14 shrink-0 rounded-lg bg-default-100" />
-                                    )}
-                                    <div className="min-w-0">
-                                        <div className="truncate font-semibold">{shown.title}</div>
-                                        <div className="text-sm text-default-500">{formatDate(shown.date)}</div>
-                                    </div>
-                                </div>
-                            )}
-                            <p className="text-sm text-default-600">
-                                Новость будет удалена навсегда. Это действие нельзя отменить.
-                            </p>
-                            {error && (
-                                <div role="alert" className="rounded-lg bg-danger-50 px-3 py-2 text-sm text-danger">
-                                    {error}
-                                </div>
-                            )}
-                        </Modal.Body>
-
-                        <Modal.Footer>
-                            <Button variant="tertiary" onPress={onClose} isDisabled={busy}>
-                                Отмена
-                            </Button>
-                            <Button variant="danger" onPress={confirm} isDisabled={busy}>
-                                {error ? 'Повторить' : 'Удалить'}
-                            </Button>
-                        </Modal.Footer>
-                    </Modal.Dialog>
-                </Modal.Container>
-            </Modal.Backdrop>
-        </Modal>
+        <ConfirmDialog
+            open={item !== null}
+            title="Удалить новость?"
+            description="Новость будет удалена навсегда. Это действие нельзя отменить."
+            confirmLabel={error ? 'Повторить' : 'Удалить'}
+            busy={busy}
+            error={error}
+            danger
+            onCancel={onClose}
+            onConfirm={confirm}
+        >
+            {shown && (
+                <div className="modal__preview">
+                    {shown.featuredImage ? (
+                        <img
+                            className="modal__preview-thumb"
+                            src={assetUrl(shown.featuredImage)}
+                            alt=""
+                            onError={(event) => {
+                                event.currentTarget.style.visibility = 'hidden';
+                            }}
+                        />
+                    ) : (
+                        <div className="modal__preview-thumb modal__preview-thumb--empty" />
+                    )}
+                    <div className="modal__preview-text">
+                        <div className="modal__preview-title">{shown.title}</div>
+                        <div className="modal__preview-meta">{formatDate(shown.date)}</div>
+                    </div>
+                </div>
+            )}
+        </ConfirmDialog>
     );
 }

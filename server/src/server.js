@@ -36,7 +36,7 @@ app.use(
 );
 
 // Публичные методы: читать может любой сайт, cookie не нужны
-app.use(['/api/health', '/api/info', '/api/news', '/api/schedule'], cors());
+app.use(['/api/health', '/api/info', '/api/news', '/api/schedule', '/api/pages'], cors());
 
 // Админские методы: только с указанных сайтов (CORS_ORIGIN) и с cookie
 app.use(
@@ -180,6 +180,15 @@ app.get(
     })
 );
 
+app.get(
+    '/api/pages/:slug',
+    wrap(async (req, res) => {
+        const page = await content.getPage(req.params.slug);
+        if (!page) throw new HttpError(404, 'Страница не найдена');
+        res.json(page);
+    })
+);
+
 // ---------- Админское API ----------
 
 app.post('/api/admin/login', loginLimiter, (req, res, next) => {
@@ -281,6 +290,24 @@ app.delete(
     })
 );
 
+app.get(
+    '/api/admin/pages/:slug',
+    requireAdmin,
+    wrap(async (req, res) => {
+        const page = await content.getPage(req.params.slug);
+        if (!page) throw new HttpError(404, 'Страница не найдена');
+        res.json(page);
+    })
+);
+
+app.put(
+    '/api/admin/pages/:slug',
+    requireAdmin,
+    wrap(async (req, res) => {
+        res.json(await content.savePage(req.params.slug, req.body));
+    })
+);
+
 app.post('/api/admin/upload', requireAdmin, upload.array('files', 10), (req, res) => {
     if (!req.files || !req.files.length) {
         throw badRequest('Выберите хотя бы один файл');
@@ -291,7 +318,13 @@ app.post('/api/admin/upload', requireAdmin, upload.array('files', 10), (req, res
 // ---------- Админ-панель (собранный React) ----------
 
 const adminIndex = path.join(config.adminDist, 'index.html');
-const serveAdminAssets = express.static(config.adminDist, { index: false });
+const serveAdminAssets = express.static(config.adminDist, {
+    index: false,
+    // В dev-режиме админка пересобирается на лету — не даём браузеру кешировать старые файлы.
+    setHeaders: (res) => {
+        if (!config.isProd) res.setHeader('Cache-Control', 'no-store');
+    }
+});
 
 app.use('/admin', (req, res, next) => {
     if (!fs.existsSync(adminIndex)) {
@@ -304,7 +337,7 @@ app.use('/admin', (req, res, next) => {
 });
 
 app.get(/^\/admin(\/.*)?$/, (req, res) => {
-    res.sendFile(adminIndex);
+    res.sendFile(adminIndex, config.isProd ? undefined : { headers: { 'Cache-Control': 'no-store' } });
 });
 
 // ---------- 404 и ошибки ----------

@@ -1,4 +1,4 @@
-import type { NewsInput, NewsItem, ScheduleEntry, ScheduleInput } from './types';
+import type { NewsInput, NewsItem, PageInput, PageItem, ScheduleEntry, ScheduleInput } from './types';
 
 // Пусто = тот же адрес, откуда открыта панель (в dev работает прокси Vite).
 const BASE: string = import.meta.env.VITE_API_BASE ?? '';
@@ -59,6 +59,10 @@ export const api = {
     updateNews: (id: number, input: NewsInput) =>
         request<NewsItem>(`/api/admin/news/${id}`, json('PUT', input)),
     deleteNews: (id: number) => request<{ deleted: true }>(`/api/admin/news/${id}`, json('DELETE')),
+
+    getPage: (slug: string) => request<PageItem>(`/api/admin/pages/${slug}`),
+    savePage: (slug: string, input: PageInput) =>
+        request<PageItem>(`/api/admin/pages/${slug}`, json('PUT', input)),
 
     listSchedule: () => request<ScheduleEntry[]>('/api/admin/schedule'),
     createSchedule: (input: ScheduleInput) =>

@@ -1,0 +1,16 @@
+node_modules
+admin-panel/node_modules
+admin-panel/dist
+.env
+.env.local
+.env.docker
+*.log
+.DS_Store
+tests
+
+# Загруженные пользователем файлы не должны попадать в образ.
+# Демонстрационные фото для seed-данных оставляем.
+uploads/*
+!uploads/.gitkeep
+!uploads/news/
+!uploads/news/**

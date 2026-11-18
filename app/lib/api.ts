@@ -36,6 +36,14 @@ export type ApiNews = {
     isFeatured: boolean;
 };
 
+export type ApiPage = {
+    slug: string;
+    title: string;
+    content: string;
+    image: string | null;
+    updatedAt: string | null;
+};
+
 export type ApiScheduleDay = {
     /** Совпадает с isoDate: ГГГГ-ММ-ДД */
     id: string;
@@ -79,6 +87,10 @@ export async function getNews(limit?: number): Promise<ApiNews[]> {
 
 export async function getNewsById(id: string): Promise<ApiNews | null> {
     return request<ApiNews>(`/api/news/${encodeURIComponent(id)}`);
+}
+
+export async function getPage(slug: string): Promise<ApiPage | null> {
+    return request<ApiPage>(`/api/pages/${encodeURIComponent(slug)}`);
 }
 
 export async function getSchedule(): Promise<ApiScheduleDay[]> {

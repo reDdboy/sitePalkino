@@ -52,6 +52,7 @@ const Header = () => {
 
     const links: NavLink[] = [
         { name: 'Расписание', link: '/schedule' },
+        { name: 'Новости', link: '/news' },
         { name: 'Требы', link: '/requests' },
         { name: 'Деятельность', link: '/activities' },
         { name: 'Помочь храму', link: '/donate' },
@@ -164,7 +165,7 @@ const Header = () => {
                 aria-hidden="true"
             />
             <aside
-                className={`fixed top-0 right-0 h-full w-64 sm:w-80 bg-background shadow-2xl z-50 transform transition-transform duration-300 ease-out ${isOpen ? 'translate-x-0' : 'translate-x-full'
+                className={`fixed top-0 right-0 h-full w-64 sm:w-80 bg-background shadow-2xl z-50 flex flex-col transform transition-transform duration-300 ease-out ${isOpen ? 'translate-x-0' : 'translate-x-full'
                     }`}
                 aria-hidden={!isOpen}
             >
@@ -181,7 +182,7 @@ const Header = () => {
                     </button>
                 </div>
 
-                <nav className="flex flex-col p-4 gap-2 overflow-y-auto">
+                <nav className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-4">
                     {links.map((link) => (
                         <Link
                             key={link.link}
