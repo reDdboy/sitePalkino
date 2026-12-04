@@ -1,6 +1,8 @@
 import { FormEvent, useState } from 'react';
 import { api, errorMessage } from '../api';
 import ThemeToggle from './ThemeToggle';
+import { Button, Input, Label, TextField } from '@heroui/react';
+import { Eye, EyeOff } from 'lucide-react';
 
 interface Props {
     onSuccess: () => void;
@@ -10,6 +12,7 @@ export default function Login({ onSuccess }: Props) {
     const [password, setPassword] = useState('');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
 
     async function submit(event: FormEvent) {
         event.preventDefault();
@@ -46,17 +49,43 @@ export default function Login({ onSuccess }: Props) {
                     Введите пароль администратора, чтобы управлять новостями и расписанием.
                 </p>
 
-                <label className="field">
-                    <span>Пароль</span>
-                    <input
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        autoComplete="current-password"
-                        autoFocus
-                        required
-                    />
-                </label>
+                <TextField
+                    name="password"
+                    value={password}
+                    onChange={setPassword}
+                    isRequired
+                    autoFocus
+                    style={{ width: '100%' }}
+                >
+                    <Label>Пароль</Label>
+
+                    <div style={{ position: 'relative', width: '100%' }}>
+                        <Input
+                            placeholder="Введите пароль"
+                            type={showPassword ? 'text' : 'password'}
+                            autoComplete="current-password"
+                            style={{ width: '100%', paddingRight: 48 }}
+                        />
+
+                        <Button
+                            isIconOnly
+                            size="sm"
+                            variant="ghost"
+                            type="button"
+                            aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+                            onMouseDown={(e) => e.preventDefault()}
+                            onPress={() => setShowPassword((v) => !v)}
+                            style={{
+                                position: 'absolute',
+                                top: '50%',
+                                right: 8,
+                                transform: 'translateY(-50%)',
+                            }}
+                        >
+                            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        </Button>
+                    </div>
+                </TextField>
 
                 {error && <div className="alert error">{error}</div>}
 
