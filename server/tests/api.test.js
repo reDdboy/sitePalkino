@@ -312,6 +312,62 @@ test('страницы: чтение activities, сохранение из ад�
     assert.equal((await request(app).get('/api/admin/pages/activities')).status, 401);
 });
 
+// ---------- Записки ----------
+
+test('записки: отправка с сайта, просмотр и управление в админке', async () => {
+    const created = await request(app)
+        .post('/api/requests')
+        .set('Origin', 'https://sitepalkino.ru')
+        .send({ kind: 'health', names: ['  Иоанн ', 'Мария', ''], senderName: 'Тест-записка' });
+    assert.equal(created.status, 201);
+    assert.equal(created.headers['access-control-allow-origin'], '*');
+
+    assert.equal((await request(app).get('/api/admin/requests')).status, 401);
+
+    const agent = await adminAgent();
+    const list = await agent.get('/api/admin/requests');
+    assert.equal(list.status, 200);
+    const item = list.body.find((entry) => entry.senderName === 'Тест-записка');
+    assert.ok(item);
+    assert.deepEqual(item.names, ['Иоанн', 'Мария']);
+    assert.equal(item.status, 'new');
+
+    const done = await agent.put(`/api/admin/requests/${item.id}`).send({ status: 'done' });
+    assert.equal(done.status, 200);
+    assert.equal(done.body.status, 'done');
+
+    assert.equal((await agent.put(`/api/admin/requests/${item.id}`).send({ status: 'x' })).status, 400);
+    assert.equal((await agent.put('/api/admin/requests/999999').send({ status: 'done' })).status, 404);
+
+    assert.equal((await agent.delete(`/api/admin/requests/${item.id}`)).status, 200);
+    assert.equal((await agent.delete(`/api/admin/requests/${item.id}`)).status, 404);
+});
+
+test('записки: валидация и защита от ботов', async () => {
+    const bad = [
+        { names: ['Иван'] },
+        { kind: 'other', names: ['Иван'] },
+        { kind: 'health', names: [] },
+        { kind: 'health', names: ['  '] },
+        { kind: 'health', names: Array.from({ length: 31 }, (_, i) => `Имя${i}`) },
+        { kind: 'health', names: ['x'.repeat(101)] }
+    ];
+    for (const payload of bad) {
+        const response = await request(app).post('/api/requests').send(payload);
+        assert.equal(response.status, 400, JSON.stringify(payload).slice(0, 60));
+        assert.ok(response.body.error);
+    }
+
+    const bot = await request(app)
+        .post('/api/requests')
+        .send({ kind: 'health', names: ['Иван'], senderName: 'Тест-бот', website: 'http://spam' });
+    assert.equal(bot.status, 201);
+
+    const agent = await adminAgent();
+    const list = await agent.get('/api/admin/requests');
+    assert.ok(!list.body.some((entry) => entry.senderName === 'Тест-бот'), 'записка бота не сохраняется');
+});
+
 // ---------- Загрузка файлов ----------
 
 

@@ -8,6 +8,7 @@ const session = require('express-session');
 const MemoryStore = require('memorystore')(session);
 const rateLimit = require('express-rate-limit');
 const multer = require('multer');
+const { notifyWeb } = require('./services/revalidate');
 
 const config = require('./config');
 const content = require('./services/contentService');
@@ -36,7 +37,7 @@ app.use(
 );
 
 // Публичные методы: читать может любой сайт, cookie не нужны
-app.use(['/api/health', '/api/info', '/api/news', '/api/schedule', '/api/pages'], cors());
+app.use(['/api/health', '/api/info', '/api/news', '/api/schedule', '/api/pages', '/api/requests'], cors());
 
 // Админские методы: только с указанных сайтов (CORS_ORIGIN) и с cookie
 app.use(
@@ -48,6 +49,19 @@ app.use(
 );
 
 app.use(express.json({ limit: '1mb' }));
+
+// После любого успешного изменения контента в админке сбрасываем кеш сайта
+const MUTATING_METHODS = new Set(['POST', 'PUT', 'DELETE']);
+const NON_CONTENT_PATHS = new Set(['/login', '/logout', '/upload']);
+
+app.use('/api/admin', (req, res, next) => {
+    if (MUTATING_METHODS.has(req.method) && !NON_CONTENT_PATHS.has(req.path)) {
+        res.on('finish', () => {
+            if (res.statusCode < 400) notifyWeb();
+        });
+    }
+    next();
+});
 
 app.use(
     '/api/admin',
@@ -88,6 +102,16 @@ const loginLimiter = rateLimit({
     skip: () => config.isTest,
     handler: (req, res) =>
         res.status(429).json({ error: 'Слишком много попыток входа. Попробуйте через 15 минут.' })
+});
+
+const requestLimiter = rateLimit({
+    windowMs: 10 * 60 * 1000,
+    limit: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    skip: () => config.isTest,
+    handler: (req, res) =>
+        res.status(429).json({ error: 'Слишком много записок подряд. Попробуйте позже.' })
 });
 
 // ---------- Загрузка картинок ----------
@@ -186,6 +210,19 @@ app.get(
         const page = await content.getPage(req.params.slug);
         if (!page) throw new HttpError(404, 'Страница не найдена');
         res.json(page);
+    })
+);
+
+app.post(
+    '/api/requests',
+    requestLimiter,
+    wrap(async (req, res) => {
+        // Скрытое поле-ловушка: человек его не видит, бот заполняет
+        if (req.body && typeof req.body.website === 'string' && req.body.website.trim()) {
+            return res.status(201).json({ ok: true });
+        }
+        await content.createRequest(req.body);
+        return res.status(201).json({ ok: true });
     })
 );
 
@@ -305,6 +342,39 @@ app.put(
     requireAdmin,
     wrap(async (req, res) => {
         res.json(await content.savePage(req.params.slug, req.body));
+    })
+);
+
+app.get(
+    '/api/admin/requests',
+    requireAdmin,
+    wrap(async (req, res) => {
+        res.json(
+            await content.getRequests({
+                limit: parseLimit(req.query.limit),
+                status: req.query.status
+            })
+        );
+    })
+);
+
+app.put(
+    '/api/admin/requests/:id',
+    requireAdmin,
+    wrap(async (req, res) => {
+        const item = await content.updateRequestStatus(req.params.id, req.body && req.body.status);
+        if (!item) throw new HttpError(404, 'Записка не найдена');
+        res.json(item);
+    })
+);
+
+app.delete(
+    '/api/admin/requests/:id',
+    requireAdmin,
+    wrap(async (req, res) => {
+        const deleted = await content.deleteRequest(req.params.id);
+        if (!deleted) throw new HttpError(404, 'Записка не найдена');
+        res.json({ deleted: true });
     })
 );
 

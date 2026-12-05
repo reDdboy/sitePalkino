@@ -3,6 +3,7 @@ import { api } from './api';
 import ActivityPanel from './components/ActivityPanel';
 import Login from './components/Login';
 import NewsPanel from './components/NewsPanel';
+import RequestsPanel from './components/RequestsPanel';
 import SchedulePanel from './components/SchedulePanel';
 import ThemeToggle from './components/ThemeToggle';
 import { navigate, usePath } from './router';
@@ -14,13 +15,14 @@ const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'http://localhost:3000';
 export default function App() {
     const [auth, setAuth] = useState<AuthState>('loading');
 
-    // Вкладка берётся из адреса (#/news, #/schedule), поэтому после F5 открывается та же
     const path = usePath();
     const tab = path.startsWith('/schedule')
         ? 'schedule'
         : path.startsWith('/activities')
             ? 'activities'
-            : 'news';
+            : path.startsWith('/requests')
+                ? 'requests'
+                : 'news';
 
     useEffect(() => {
         api.session()
@@ -52,9 +54,8 @@ export default function App() {
         <div className="shell">
             <header className="topbar">
                 <div className="brand">
-                    <span className="brand__mark" aria-hidden="true">
-                        '''
-                    </span>
+                    {/* <span className="brand__mark" aria-hidden="true">
+                    </span> */}
                     <div className="brand__text">
                         <h1 className="brand__title">Панель управления сайтом</h1>
                     </div>
@@ -82,6 +83,13 @@ export default function App() {
                     >
                         Деятельность
                     </button>
+                    <button
+                        type="button"
+                        className={tab === 'requests' ? 'tab active' : 'tab'}
+                        onClick={() => navigate('/requests')}
+                    >
+                        Записки
+                    </button>
                 </nav>
 
                 <div className="topbar__actions">
@@ -96,13 +104,17 @@ export default function App() {
                 {tab === 'news' && <NewsPanel onUnauthorized={handleUnauthorized} />}
                 {tab === 'schedule' && <SchedulePanel onUnauthorized={handleUnauthorized} />}
                 {tab === 'activities' && <ActivityPanel onUnauthorized={handleUnauthorized} />}
+                {tab === 'requests' && <RequestsPanel onUnauthorized={handleUnauthorized} />}
             </main>
 
-            <footer className="admin-footer">
+            <footer className="
+                flex items-center justify-center gap-3 w-full max-w-[1040px] mx-auto py-5 px-7 border-t border-(--line) text-(--muted) text-[12.5px]
+            ">
                 <span>Храм Преподобного Серафима Саровского · село Палкино</span>
-                <a href={SITE_URL} target="_blank" rel="noreferrer">
+                {/* ссылка на сайт */}
+                {/* <a href={SITE_URL} target="_blank" rel="noreferrer">
                     Открыть сайт →
-                </a>
+                </a> */}
             </footer>
         </div>
     );

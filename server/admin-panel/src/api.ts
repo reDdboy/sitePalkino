@@ -1,4 +1,13 @@
-import type { NewsInput, NewsItem, PageInput, PageItem, ScheduleEntry, ScheduleInput } from './types';
+import type {
+    NewsInput,
+    NewsItem,
+    PageInput,
+    PageItem,
+    PrayerRequest,
+    RequestStatus,
+    ScheduleEntry,
+    ScheduleInput
+} from './types';
 
 // Пусто = тот же адрес, откуда открыта панель (в dev работает прокси Vite).
 const BASE: string = import.meta.env.VITE_API_BASE ?? '';
@@ -71,6 +80,11 @@ export const api = {
         request<ScheduleEntry>(`/api/admin/schedule/${date}`, json('PUT', input)),
     deleteSchedule: (date: string) =>
         request<{ deleted: true }>(`/api/admin/schedule/${date}`, json('DELETE')),
+    listRequests: () => request<PrayerRequest[]>('/api/admin/requests'),
+    setRequestStatus: (id: number, status: RequestStatus) =>
+        request<PrayerRequest>(`/api/admin/requests/${id}`, json('PUT', { status })),
+    deleteRequest: (id: number) =>
+        request<{ deleted: true }>(`/api/admin/requests/${id}`, json('DELETE')),
 
     /** Загружает картинки и возвращает их адреса вида /uploads/xxxx.jpg */
     async upload(files: File[]): Promise<string[]> {

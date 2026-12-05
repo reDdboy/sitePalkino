@@ -61,3 +61,16 @@ export interface PageInput {
     content: string;
     image: string | null;
 }
+
+export type RequestKind = 'health' | 'repose';
+export type RequestStatus = 'new' | 'done';
+
+export interface PrayerRequest {
+    id: number;
+    kind: RequestKind;
+    names: string[];
+    senderName: string;
+    contact: string;
+    status: RequestStatus;
+    createdAt: string; // ISO
+}

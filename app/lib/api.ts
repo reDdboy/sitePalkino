@@ -17,6 +17,10 @@ const publicApi = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001').r
 
 const isDev = process.env.NODE_ENV === 'development';
 
+// Запасной интервал: даже если уведомление от API не дошло,
+// данные обновятся сами не позже чем через 5 минут.
+const FALLBACK_REVALIDATE_SECONDS = 300;
+
 export type ApiNewsImage = {
     src: string;
     alt: string;
@@ -59,10 +63,11 @@ export type ApiScheduleDay = {
 async function request<T>(path: string): Promise<T | null> {
     try {
         const response = await fetch(`${SERVER_API}${path}`, {
-            // В dev-режиме Next не кеширует ответы, поэтому изменения из админки
-            // видны сразу после обновления страницы. При статической сборке
-            // (output: export) данные забираются один раз на этапе next build.
-            ...(isDev ? { cache: 'no-store' as const } : { cache: 'force-cache' as const }),
+            // dev: без кеша. prod: кеш Next, который сбрасывается из админки
+            // через /api/revalidate или по таймеру.
+            ...(isDev
+                ? { cache: 'no-store' as const }
+                : { next: { revalidate: FALLBACK_REVALIDATE_SECONDS } }),
             signal: AbortSignal.timeout(5000),
         });
 
@@ -113,4 +118,35 @@ export function formatNewsDate(isoDate: string): string {
     const [year, month, day] = isoDate.split('-');
     if (!year || !month || !day) return isoDate;
     return `${day}.${month}.${year}`;
+}
+
+export type RequestKind = 'health' | 'repose';
+
+export type RequestPayload = {
+    kind: RequestKind;
+    names: string[];
+    senderName: string;
+    contact: string;
+    /** Скрытое поле-ловушка для ботов: всегда пустое у людей */
+    website: string;
+};
+
+/** Отправка записки из браузера напрямую на API. */
+export async function submitRequest(payload: RequestPayload): Promise<void> {
+    const response = await fetch(`${publicApi}/api/requests`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+    });
+
+    if (!response.ok) {
+        let message = 'Не удалось отправить записку. Попробуйте позже.';
+        try {
+            const data = await response.json();
+            if (typeof data.error === 'string') message = data.error;
+        } catch {
+            // ответ без JSON: остаётся общее сообщение
+        }
+        throw new Error(message);
+    }
 }

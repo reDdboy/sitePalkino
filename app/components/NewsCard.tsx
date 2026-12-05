@@ -16,16 +16,22 @@ export default function NewsCard({ items, limit, showLink = false }: NewsCardPro
             <div className="space-y-4">
                 {newsToShow.length === 0 && (
                     <p className="text-sm text-foreground/70">
-                        Новостей пока нет. Добавьте их через админку.
+                        Новостей пока нет.
                     </p>
                 )}
 
                 {newsToShow.map((item) => (
-                    <div key={item.id} className="border-b border-church-gold/20 pb-3 last:border-0">
+                    <Link
+                        key={item.id}
+                        href={`/news/${item.id}`}
+                        className="group block border-b border-church-gold/20 pb-3 last:border-0"
+                    >
                         <div className="text-sm text-church-brown">{formatNewsDate(item.date)}</div>
-                        <div className="font-medium mt-1">{item.title}</div>
+                        <div className="font-medium mt-1 group-hover:text-church-brown transition-colors">
+                            {item.title}
+                        </div>
                         <p className="text-sm text-foreground/70 mt-1">{item.excerpt}</p>
-                    </div>
+                    </Link>
                 ))}
             </div>
             {showLink && (

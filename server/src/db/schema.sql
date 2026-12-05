@@ -56,3 +56,15 @@ CREATE TABLE IF NOT EXISTS pages (
   image VARCHAR(500),
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Записки, поданные через сайт.
+CREATE TABLE IF NOT EXISTS prayer_requests (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  kind VARCHAR(16) NOT NULL,
+  names LONGTEXT NOT NULL,
+  sender_name VARCHAR(100),
+  contact VARCHAR(100),
+  status VARCHAR(16) NOT NULL DEFAULT 'new',
+  created_at DATETIME NOT NULL,
+  INDEX idx_requests_status (status, created_at)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

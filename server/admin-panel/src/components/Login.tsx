@@ -34,19 +34,9 @@ export default function Login({ onSuccess }: Props) {
             </div>
 
             <form className="card login" onSubmit={submit}>
-                <div className="login__brand">
-                    <span className="brand__mark brand__mark--large" aria-hidden="true">
-                        П
-                    </span>
-                    <div>
-                        <p className="login__product">Палкино</p>
-                        <p className="login__place">Храм Преподобного Серафима Саровского</p>
-                    </div>
-                </div>
-
                 <h1 className="login__title">Вход</h1>
                 <p className="muted login__hint">
-                    Введите пароль администратора, чтобы управлять новостями и расписанием.
+                    Введите пароль администратора, чтобы войти в панель администратора.
                 </p>
 
                 <TextField
@@ -55,11 +45,15 @@ export default function Login({ onSuccess }: Props) {
                     onChange={setPassword}
                     isRequired
                     autoFocus
-                    style={{ width: '100%' }}
+                    style={{
+                        width: '100%',
+                        marginTop: 16,
+                        marginBottom: 16,
+                        gap: 8
+                    }}
                 >
-                    <Label>Пароль</Label>
 
-                    <div style={{ position: 'relative', width: '100%' }}>
+                    <div style={{ position: 'relative', width: '100%', display: 'flex', alignItems: 'center', gap: 8 }}>
                         <Input
                             placeholder="Введите пароль"
                             type={showPassword ? 'text' : 'password'}
@@ -93,6 +87,6 @@ export default function Login({ onSuccess }: Props) {
                     {busy ? 'Входим…' : 'Войти'}
                 </button>
             </form>
-        </div>
+        </div >
     );
 }

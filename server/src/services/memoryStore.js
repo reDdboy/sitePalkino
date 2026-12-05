@@ -127,7 +127,42 @@ async function savePage(slug, data) {
     return clone(page);
 }
 
-async function close() {}
+let requests = [];
+let nextRequestId = 1;
+
+async function createRequest(data) {
+    const item = {
+        id: nextRequestId++,
+        ...clone(data),
+        status: 'new',
+        createdAt: new Date().toISOString()
+    };
+    requests.push(item);
+    return clone(item);
+}
+
+async function listRequests({ limit, status } = {}) {
+    let items = requests
+        .filter((item) => !status || item.status === status)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id - a.id);
+    if (limit) items = items.slice(0, limit);
+    return clone(items);
+}
+
+async function setRequestStatus(id, status) {
+    const item = requests.find((entry) => entry.id === id);
+    if (!item) return null;
+    item.status = status;
+    return clone(item);
+}
+
+async function deleteRequest(id) {
+    const before = requests.length;
+    requests = requests.filter((entry) => entry.id !== id);
+    return requests.length < before;
+}
+
+async function close() { }
 
 module.exports = {
     mode: 'memory',
@@ -144,5 +179,9 @@ module.exports = {
     getInfo,
     getPage,
     savePage,
-    close
+    close,
+    createRequest,
+    listRequests,
+    setRequestStatus,
+    deleteRequest
 };

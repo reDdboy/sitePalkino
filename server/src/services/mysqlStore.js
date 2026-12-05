@@ -1,5 +1,6 @@
 const { getPool, testConnection, closePool } = require('../db/mysql');
 const { temple } = require('../data/temple');
+const { list } = require('postcss');
 
 // DATETIME хранится в UTC: 'YYYY-MM-DD HH:MM:SS' <-> ISO-строка
 const toIso = (value) => (value ? `${String(value).replace(' ', 'T')}Z` : null);
@@ -189,6 +190,64 @@ async function savePage(slug, data) {
     return getPage(slug);
 }
 
+function rowToRequest(row) {
+    return {
+        id: row.id,
+        kind: row.kind,
+        names: parseJson(row.names, []),
+        senderName: row.sender_name || '',
+        contact: row.contact || '',
+        status: row.status,
+        createdAt: toIso(row.created_at)
+    };
+}
+
+async function getRequest(id) {
+    const [rows] = await query('SELECT * FROM prayer_requests WHERE id = ?', [id]);
+    return rows.length ? rowToRequest(rows[0]) : null;
+}
+
+async function createRequest(data) {
+    const [result] = await query(
+        `INSERT INTO prayer_requests (kind, names, sender_name, contact, status, created_at)
+         VALUES (?, ?, ?, ?, 'new', ?)`,
+        [
+            data.kind,
+            JSON.stringify(data.names),
+            data.senderName,
+            data.contact,
+            toSqlDateTime(new Date().toISOString())
+        ]
+    );
+    return getRequest(result.insertId);
+}
+
+async function listRequests({ limit, status } = {}) {
+    let sql = 'SELECT * FROM prayer_requests';
+    const params = [];
+    if (status) {
+        sql += ' WHERE status = ?';
+        params.push(status);
+    }
+    sql += ' ORDER BY created_at DESC, id DESC';
+    if (limit) {
+        sql += ' LIMIT ?';
+        params.push(limit);
+    }
+    const [rows] = await query(sql, params);
+    return rows.map(rowToRequest);
+}
+
+async function setRequestStatus(id, status) {
+    await query('UPDATE prayer_requests SET status = ? WHERE id = ?', [status, id]);
+    return getRequest(id);
+}
+
+async function deleteRequest(id) {
+    const [result] = await query('DELETE FROM prayer_requests WHERE id = ?', [id]);
+    return result.affectedRows > 0;
+}
+
 module.exports = {
     mode: 'mysql',
     ping,
@@ -204,5 +263,9 @@ module.exports = {
     getInfo,
     getPage,
     savePage,
-    close: closePool
+    close: closePool,
+    createRequest,
+    listRequests,
+    setRequestStatus,
+    deleteRequest
 };

@@ -162,6 +162,37 @@ function parseLimit(value) {
     return limit;
 }
 
+const REQUEST_KINDS = ['health', 'repose'];
+const REQUEST_STATUSES = ['new', 'done'];
+
+function normalizeRequest(input) {
+    const body = asObject(input);
+
+    if (!REQUEST_KINDS.includes(body.kind)) {
+        throw badRequest('Выберите тип записки: о здравии или за упокой');
+    }
+
+    const rawNames = Array.isArray(body.names) ? body.names : [];
+    const names = rawNames
+        .map((item) => (typeof item === 'string' ? item.replace(/\s+/g, ' ').trim() : ''))
+        .filter(Boolean);
+
+    if (!names.length) throw badRequest('Укажите хотя бы одно имя');
+    if (names.length > 30) throw badRequest('В одной записке не более 30 имён');
+    if (names.some((name) => name.length > 100)) {
+        throw badRequest('Имя длиннее 100 символов');
+    }
+
+    return {
+        kind: body.kind,
+        names,
+        senderName: optionalString(body.senderName, 'Ваше имя', 100),
+        contact: optionalString(body.contact, 'Контакт', 100)
+    };
+}
+
+const isRequestStatus = (value) => REQUEST_STATUSES.includes(value);
+
 module.exports = {
     HttpError,
     badRequest,
@@ -170,5 +201,7 @@ module.exports = {
     normalizeSchedule,
     normalizePage,
     isSlug,
-    parseLimit
+    parseLimit,
+    normalizeRequest,
+    isRequestStatus
 };

@@ -14,6 +14,8 @@ services:
       MAX_UPLOAD_MB: "10"
       APP_TIMEZONE: Europe/Moscow
       DB_ENABLED: ${DB_ENABLED:-false}
+      WEB_REVALIDATE_URL: http://web:3000
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-change-me-revalidate-secret}
     ports:
       - "3001:3001"
     volumes:
@@ -37,6 +39,7 @@ services:
       API_URL: http://api:3001
       NEXT_PUBLIC_API_URL: http://localhost:3001
       NEXT_TELEMETRY_DISABLED: "1"
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-change-me-revalidate-secret}
     ports:
       - "3000:3000"
     volumes:

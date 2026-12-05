@@ -6,7 +6,9 @@ const {
     normalizeSchedule,
     normalizePage,
     isRealDate,
-    isSlug
+    isSlug,
+    normalizeRequest,
+    isRequestStatus
 } = require('./validators');
 
 // DB_ENABLED=true -> только MySQL (при ошибках БД API отвечает 503, данные не теряются «тихо»).
@@ -110,6 +112,30 @@ async function savePage(slug, body) {
     return store.savePage(slug, normalizePage({ ...current, ...incoming }));
 }
 
+// ---------- Записки ----------
+
+function createRequest(body) {
+    return store.createRequest(normalizeRequest(body));
+}
+
+function getRequests({ limit, status } = {}) {
+    return store.listRequests({ limit, status: isRequestStatus(status) ? status : undefined });
+}
+
+async function updateRequestStatus(id, status) {
+    const numericId = parseNewsId(id);
+    if (!numericId) return null;
+    if (!isRequestStatus(status)) {
+        throw new HttpError(400, 'Статус должен быть «new» или «done»');
+    }
+    return store.setRequestStatus(numericId, status);
+}
+
+async function deleteRequest(id) {
+    const numericId = parseNewsId(id);
+    return numericId ? store.deleteRequest(numericId) : false;
+}
+
 // ---------- Прочее ----------
 
 function getTempleInfo() {
@@ -138,5 +164,9 @@ module.exports = {
     savePage,
     getTempleInfo,
     storageStatus,
-    closeStorage
+    closeStorage,
+    createRequest,
+    getRequests,
+    updateRequestStatus,
+    deleteRequest
 };
