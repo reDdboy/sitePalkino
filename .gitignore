@@ -9,3 +9,6 @@ out
 .next
 tsconfig.tsbuildinfo
 .DS_Store
+
+AGENTS.md
+.opencode
