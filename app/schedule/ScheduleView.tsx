@@ -137,12 +137,12 @@ export default function ScheduleView({ entries }: { entries: ApiScheduleDay[] })
                                 <Calendar.Header className="flex justify-between items-center mb-4 text-foreground font-cormorant text-xl">
                                     <Calendar.NavButton
                                         slot="previous"
-                                        className={`p-2 text-foreground-muted hover:bg-accent-soft hover:text-foreground rounded-lg transition-colors ${focusRing}`}
+                                        className={`p-2 w-10 h-10 text-foreground-muted hover:bg-accent-soft hover:text-foreground rounded-lg transition-colors ${focusRing}`}
                                     />
-                                    <Calendar.Heading className="capitalize" />
+                                    <Calendar.Heading className="capitalize text-center text-2xl" />
                                     <Calendar.NavButton
                                         slot="next"
-                                        className={`p-2 text-foreground-muted hover:bg-accent-soft hover:text-foreground rounded-lg transition-colors ${focusRing}`}
+                                        className={`p-2 w-10 h-10 text-foreground-muted hover:bg-accent-soft hover:text-foreground rounded-lg transition-colors ${focusRing}`}
                                     />
                                 </Calendar.Header>
                                 <Calendar.Grid className="w-full gap-2">
@@ -187,7 +187,7 @@ export default function ScheduleView({ entries }: { entries: ApiScheduleDay[] })
                         </I18nProvider>
                     </div>
 
-                    <div className="bg-surface border border-line rounded-2xl p-4 md:p-6 lg:sticky lg:top-24">
+                    <div className="bg-surface border border-line rounded-2xl p-4 md:p-6 w-full max-w-md mx-auto lg:mx-0">
                         <h3 className="font-cormorant text-xl font-semibold text-foreground mb-4">
                             {formatHeading(activeDate)}
                         </h3>
