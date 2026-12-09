@@ -9,8 +9,8 @@ const KINDS: { value: RequestKind; label: string }[] = [
 ];
 
 const inputClass =
-    "w-full rounded-[8px] border border-church-gold/30 bg-background px-3 py-2 text-foreground " +
-    "placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-church-gold/50";
+    "w-full rounded-[8px] border border-line bg-background px-3 py-2 text-foreground " +
+    "placeholder:text-foreground/40 focus:outline-none focus:ring-2 focus:ring-brand/50";
 
 export default function RequestForm() {
     const [kind, setKind] = useState<RequestKind>("health");
@@ -45,13 +45,13 @@ export default function RequestForm() {
 
     if (sent) {
         return (
-            <div className="rounded-[12px] border border-church-gold/30 bg-church-gold/5 p-8 text-center">
+            <div className="rounded-[12px] border border-line bg-surface p-8 text-center">
                 <p className="font-serif text-2xl font-bold text-foreground mb-2">Записка принята</p>
-                <p className="text-foreground/70 mb-6">Имена будут помянуты на богослужении.</p>
+                <p className="text-foreground-muted mb-6">Имена будут помянуты на богослужении.</p>
                 <button
                     type="button"
                     onClick={() => setSent(false)}
-                    className="text-church-brown hover:underline"
+                    className="text-brand hover:underline"
                 >
                     Подать ещё одну записку
                 </button>
@@ -62,7 +62,7 @@ export default function RequestForm() {
     return (
         <form
             onSubmit={submit}
-            className="rounded-[12px] border border-church-gold/20 bg-church-gold/5 p-6 space-y-5"
+            className="rounded-[12px] border border-line bg-surface p-6 space-y-5"
         >
             <div role="group" aria-label="Тип записки" className="grid grid-cols-2 gap-2">
                 {KINDS.map((item) => (
@@ -74,8 +74,8 @@ export default function RequestForm() {
                         className={
                             "rounded-[8px] border px-4 py-2 font-medium transition-colors " +
                             (kind === item.value
-                                ? "border-church-brown bg-church-brown text-church-light"
-                                : "border-church-gold/30 text-foreground hover:border-church-brown")
+                                ? "border-brand bg-brand text-on-accent"
+                                : "border-line text-foreground hover:border-brand")
                         }
                     >
                         {item.label}
@@ -96,14 +96,14 @@ export default function RequestForm() {
                     placeholder={"Иоанн\nМария\nПётр"}
                     required
                 />
-                <p className="text-sm text-foreground/60 mt-1">
+                <p className="text-sm text-foreground-muted mt-1">
                     По одному имени в строке, в родительном падеже (кого?). Не более 30 имён.
                 </p>
             </div>
 
             <div>
                 <label htmlFor="request-sender" className="block font-medium mb-1">
-                    Ваше имя <span className="text-foreground/50 font-normal">(необязательно)</span>
+                    Ваше имя <span className="text-foreground-muted font-normal">(необязательно)</span>
                 </label>
                 <input
                     id="request-sender"
@@ -116,7 +116,7 @@ export default function RequestForm() {
 
             <div>
                 <label htmlFor="request-contact" className="block font-medium mb-1">
-                    Телефон или почта <span className="text-foreground/50 font-normal">(необязательно)</span>
+                    Телефон или почта <span className="text-foreground-muted font-normal">(необязательно)</span>
                 </label>
                 <input
                     id="request-contact"
@@ -140,7 +140,7 @@ export default function RequestForm() {
             </div>
 
             {error && (
-                <div role="alert" className="rounded-[8px] border border-church-red/40 bg-church-red/10 px-3 py-2 text-church-red">
+                <div role="alert" className="rounded-[8px] border border-danger/40 bg-danger-soft px-3 py-2 text-danger">
                     {error}
                 </div>
             )}
@@ -148,7 +148,7 @@ export default function RequestForm() {
             <button
                 type="submit"
                 disabled={busy || !names.trim()}
-                className="w-full rounded-[8px] bg-church-brown px-4 py-3 font-medium text-church-light transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="w-full rounded-[8px] bg-brand px-4 py-3 font-medium text-on-accent transition-opacity hover:opacity-90 disabled:opacity-50"
             >
                 {busy ? "Отправляем…" : "Подать записку"}
             </button>

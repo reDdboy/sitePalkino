@@ -1,21 +1,16 @@
-import type { Metadata } from "next";
-import RequestForm from "./RequestForm";
-
-export const metadata: Metadata = {
-    title: "Подать записку — Храм Преподобного Серафима Саровского",
-    description: "Подача записок о здравии и за упокой.",
-};
+import Container from "../components/ui/Container";
+import RequestForm from "../components/RequestForm";
 
 export default function RequestsPage() {
     return (
-        <div className="container mx-auto px-4 py-12 max-w-2xl">
-            <h1 className="font-serif text-4xl font-bold text-foreground mb-4 text-center">
-                Подать записку
-            </h1>
-            <p className="text-center text-foreground/70 mb-8">
-                Выберите тип записки и впишите имена. Записка будет передана в храм.
-            </p>
-            <RequestForm />
-        </div>
-    );
+        <main className="bg-background font-sans pt-8 md:pt-12 pb-24">
+            <Container>
+                <header className="mb-8">
+                    <p className="font-sans text-xs uppercase tracking-[0.12em] text-foreground-muted">Записка</p>
+                    <h1 className="mt-3 font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-semibold text-foreground">Подать записку</h1>
+                </header>
+                <RequestForm />
+            </Container>
+        </main>
+    )
 }

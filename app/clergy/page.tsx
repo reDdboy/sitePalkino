@@ -2,7 +2,7 @@ import Image from "next/image"
 
 export default function Clergy() {
     return (
-        <div className="container mx-auto px-4 py-12">
+        <div className="container mx-auto px-4 pt-8 md:pt-12 pb-16">
             <h1 className="mb-8 text-center font-serif text-3xl font-bold text-foreground sm:text-4xl">
                 Духовенство
             </h1>
@@ -19,7 +19,7 @@ export default function Clergy() {
                 <h2 className="font-serif text-2xl font-bold text-center mt-4">
                     Иерей Александр Семченко
                 </h2>
-                <h3 className="font-serif text-lg text-foreground/70 text-center mt-1">
+                <h3 className="font-serif text-lg text-foreground-muted text-center mt-1">
                     Настоятель храма
                 </h3>
             </div>

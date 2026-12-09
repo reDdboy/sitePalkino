@@ -1,8 +1,10 @@
-'use client'
+"use client"
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import type { ApiScheduleDay } from "../lib/api";
+import { useEffect, useState } from "react"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+import Card from "./ui/Card"
+import type { ApiScheduleDay } from "../lib/api"
 
 type ScheduleCardProps = {
     entries: ApiScheduleDay[];
@@ -29,13 +31,7 @@ function getTodayDate() {
     ].join("-");
 }
 
-export default function ScheduleCard({
-    entries,
-    limit,
-    showLink = false,
-}: ScheduleCardProps) {
-    // Дату «сегодня» пересчитываем после гидратации: при статической сборке
-    // серверный HTML может быть собран вчера, а список должен быть актуальным.
+export default function ScheduleCard({ entries, limit, showLink = false }: ScheduleCardProps) {
     const [today, setToday] = useState(getTodayDate);
 
     useEffect(() => {
@@ -66,83 +62,75 @@ export default function ScheduleCard({
         .slice(0, limit);
 
     return (
-        <section className="rounded-2xl border border-church-gold/20 bg-church-gold/5 p-4 sm:p-6">
-            <h2 className="mb-6 font-serif text-2xl font-bold text-foreground">
-                Ближайшие богослужения
-            </h2>
+        <Card className="flex h-full flex-col">
+            <div className="mb-6">
+                <h3 className="font-serif text-[1.5rem] font-semibold text-foreground">
+                    Ближайшие богослужения
+                </h3>
+            </div>
 
             {upcoming.length === 0 ? (
-                <p className="text-foreground/70">
-                    Ближайшее расписание пока не опубликовано.
-                    Пожалуйста, уточните информацию по телефону храма.
+                <p className="font-sans text-sm text-foreground-muted">
+                    Ближайшее расписание пока не опубликовано. Пожалуйста, уточните информацию по телефону храма.
                 </p>
             ) : (
-                <div className="space-y-4">
+                <ul className="divide-y divide-line">
                     {upcoming.map((entry) => (
-                        <article
-                            key={entry.isoDate}
-                            className="rounded-xl border border-church-gold/20 bg-background/70 p-4"
-                        >
+                        <li key={entry.id} className="py-4 first:pt-0">
                             <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                                <h3 className="font-semibold text-church-brown">
-                                    {entry.day}
-                                </h3>
-
-                                <time
-                                    dateTime={entry.isoDate}
-                                    className="text-sm capitalize text-foreground/65"
-                                >
+                                <h4 className="font-serif text-2xl font-bold text-foreground">{entry.day}</h4>
+                                <time dateTime={entry.isoDate} className="font-sans text-sm capitalize text-foreground-muted">
                                     {formatDate(entry.isoDate)}
                                 </time>
                             </div>
 
                             {entry.saints && (
-                                <p className="mb-3 text-sm italic text-foreground/70">
+                                <p className="mb-3 font-sans text-sm italic text-foreground-muted">
                                     {entry.saints}
                                 </p>
                             )}
 
                             {entry.note && (
-                                <p className="mb-3 rounded-lg bg-church-gold/10 p-3 text-sm text-foreground">
+                                <p className="mb-3 rounded-xl bg-surface-muted p-3 font-sans text-sm text-foreground">
                                     {entry.note}
                                 </p>
                             )}
 
                             {entry.services.length > 0 ? (
                                 <ul className="space-y-3">
-                                    {entry.services.map((service, index) => (
+                                    {entry.services.map((service) => (
                                         <li
-                                            key={`${entry.isoDate}-${service.time}-${index}`}
+                                            key={service.time}
                                             className="flex flex-col gap-1 sm:flex-row sm:gap-4"
                                         >
-                                            <time className="shrink-0 font-semibold text-church-brown">
+                                            <time className="shrink-0 font-sans text-base font-semibold tabular-nums text-brand">
                                                 {service.time}
                                             </time>
-
-                                            <span className="text-foreground/85">
+                                            <span className="font-sans text-sm text-foreground">
                                                 {service.description}
                                             </span>
                                         </li>
                                     ))}
                                 </ul>
                             ) : (
-                                <p className="text-sm text-foreground/60">
+                                <p className="font-sans text-sm text-foreground-muted">
                                     Время богослужений не указано.
                                 </p>
                             )}
-                        </article>
+                        </li>
                     ))}
-                </div>
+                </ul>
             )}
 
             {showLink && (
                 <Link
                     href="/schedule"
-                    className="mt-6 inline-flex items-center gap-2 font-sans text-sm font-semibold text-church-brown transition-colors hover:text-church-red"
+                    className="mt-auto inline-flex items-center gap-1 self-start pt-4 font-inter font-semibold text-brand hover:underline"
                 >
-                    Полное расписание <span aria-hidden="true">→</span>
+                    Полное расписание
+                    <ArrowUpRight className="w-4 h-4" />
                 </Link>
             )}
-        </section>
-    );
+        </Card>
+    )
 }

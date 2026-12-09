@@ -1,0 +1,311 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - banner [ref=f4e3]:
+      - generic [ref=f4e4]:
+        - link "ХРАМ ПРЕПОДОБНОГО СЕРАФИМА САРОВСКОГО" [ref=f4e5] [cursor=pointer]:
+          - /url: /
+          - text: ХРАМ ПРЕПОДОБНОГОСЕРАФИМА САРОВСКОГО
+        - button "Открыть меню" [ref=f4e6]
+    - main [ref=f4e8]:
+      - generic [ref=f4e9]:
+        - img "Храм Преподобного Серафима Саровского в селе Палкино" [ref=f4e10]
+        - generic [ref=f4e12]:
+          - paragraph [ref=f4e13]: село Палкино, Антроповский район
+          - heading "ХРАМ ПРЕПОДОБНОГО СЕРАФИМА САРОВСКОГО" [level=1] [ref=f4e14]
+          - heading "СЕРАФИМА САРОВСКОГО ЧУДОТВОРЦА" [level=2] [ref=f4e15]
+          - generic [ref=f4e16]:
+            - link "Расписание" [ref=f4e17] [cursor=pointer]:
+              - /url: /schedule
+            - link "Помочь храму" [ref=f4e18] [cursor=pointer]:
+              - /url: /donate
+      - generic [ref=f4e20]:
+        - generic [ref=f4e21]:
+          - heading "О храме" [level=2] [ref=f4e22]
+          - paragraph [ref=f4e23]: Храм Преподобного Серафима Саровского в селе Палкино Антроповского района РО «Галичская Епархия РПЦ (МП)».
+          - link "Подробнее о храме →" [ref=f4e24] [cursor=pointer]:
+            - /url: /about
+        - img "Храм Преподобного Серафима Саровского" [ref=f4e26]
+      - generic [ref=f4e29]:
+        - generic [ref=f4e30]:
+          - generic [ref=f4e31]:
+            - heading "Ближайшие богослужения" [level=3] [ref=f4e33]
+            - paragraph [ref=f4e34]: Ближайшее расписание пока не опубликовано. Пожалуйста, уточните информацию по телефону храма.
+          - generic [ref=f4e35]:
+            - heading "Новости" [level=3] [ref=f4e37]
+            - list [ref=f4e38]:
+              - listitem [ref=f4e39]:
+                - generic [ref=f4e40]: 01.11.2026
+                - link "Обновлено расписание богослужений" [ref=f4e41] [cursor=pointer]:
+                  - /url: /news/2
+                - paragraph [ref=f4e42]: На сайте опубликовано расписание богослужений на ноябрь. Актуальные даты и время смотрите в разделе «Расписание».
+              - listitem [ref=f4e43]:
+                - generic [ref=f4e44]: 29.08.2026
+                - link "Праздник Успения Пресвятой Богородицы" [ref=f4e45] [cursor=pointer]:
+                  - /url: /news/1
+                - paragraph [ref=f4e46]: В храме Преподобного Серафима Саровского прошло богослужение, посвящённое празднику Успения Пресвятой Богородицы.
+        - iframe [ref=f4e50]:
+          - generic [ref=f5e1]:
+            - heading "Новомученики на сегодняшний день" [level=1] [ref=f5e2]
+            - generic [ref=f5e3]:
+              - button [disabled]
+              - generic [ref=f5e4]:
+                - generic [ref=f5e5]:
+                  - generic [ref=f5e6]:
+                    - heading "АВДИЙ (Кирпань /.../ Карпович)" [level=2] [ref=f5e7]
+                    - paragraph [ref=f5e8]: 1880-1937, иеромонах
+                  - img "АВДИЙ (Кирпань /.../ Карпович)" [ref=f5e10]
+                  - generic [ref=f5e11]:
+                    - paragraph [ref=f5e12]: Родился в с. Четвертиновка Каменец-Подольского уезда Подльской губ.
+                    - paragraph [ref=f5e13]: Расстрелян в урочище Сандормох.
+                    - link "Подробнее" [ref=f5e14] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-1
+                - generic [ref=f5e15]:
+                  - generic [ref=f5e16]:
+                    - heading "АВИЛОВ Иларион Степанович" [level=2] [ref=f5e17]
+                    - paragraph [ref=f5e18]: 1891-1937, иеромонах
+                  - img "АВИЛОВ Иларион Степанович" [ref=f5e20]
+                  - generic [ref=f5e21]:
+                    - paragraph [ref=f5e22]: Родился в дер. Подрезовка Балашовского уезда Саратовской губ. (ныне Саратовская обл.).
+                    - paragraph [ref=f5e23]: Расстрелян в г. Балашове.
+                    - link "Подробнее" [ref=f5e24] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-2
+                - generic [ref=f5e25]:
+                  - generic [ref=f5e26]:
+                    - heading "АЛФЕЕВ Николай Егорович" [level=2] [ref=f5e27]
+                    - paragraph [ref=f5e28]: 1866-1937, священник
+                  - img "АЛФЕЕВ Николай Егорович" [ref=f5e30]
+                  - generic [ref=f5e31]:
+                    - paragraph [ref=f5e32]: Родился в с. Десяткино Бирского уезда Уфимской губ. (ныне Республика Башкортостан).
+                    - paragraph [ref=f5e33]: Расстрелян в г. Уфе.
+                    - link "Подробнее" [ref=f5e34] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-3
+                - generic [ref=f5e35]:
+                  - generic [ref=f5e36]:
+                    - heading "АФАНАСЬЕВ Алексей Никифорович" [level=2] [ref=f5e37]
+                    - paragraph [ref=f5e38]: 1878-1937, священник
+                  - img "АФАНАСЬЕВ Алексей Никифорович" [ref=f5e40]
+                  - generic [ref=f5e41]:
+                    - paragraph [ref=f5e42]: Родился в с. Воскресенское Сычевского уезда Смоленской губ. (ныне с. Днепровское Новодугинского р-на Смоленской обл.).
+                    - paragraph [ref=f5e43]: Расстрелян.
+                    - link "Подробнее" [ref=f5e44] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-4
+                - generic [ref=f5e45]:
+                  - generic [ref=f5e46]:
+                    - heading "БЕЛЛАВИН Петр Петрович" [level=2] [ref=f5e47]
+                    - paragraph [ref=f5e48]: 1882-1929, священник
+                  - img "БЕЛЛАВИН Петр Петрович" [ref=f5e50]
+                  - generic [ref=f5e51]:
+                    - paragraph [ref=f5e52]: Родился в семье сельского священника Петра Васильевича Беллавина.
+                    - paragraph [ref=f5e53]: Умер в тюрьме.
+                    - link "Подробнее" [ref=f5e54] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-5
+                - generic [ref=f5e55]:
+                  - generic [ref=f5e56]:
+                    - heading "БУДНИК Иван Максимович (Константинович?)" [level=2] [ref=f5e57]
+                    - paragraph [ref=f5e58]: 1876-1937, священник
+                  - img "БУДНИК Иван Максимович (Константинович?)" [ref=f5e60]
+                  - generic [ref=f5e61]:
+                    - paragraph [ref=f5e62]: Родился в дер. Шкорневка Сенненского уезда Могилевской губ. в семье священника.
+                    - paragraph [ref=f5e63]: Расстрелян в г. Омске.
+                    - link "Подробнее" [ref=f5e64] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-6
+                - generic [ref=f5e65]:
+                  - generic [ref=f5e66]:
+                    - heading "ВАСИЛИЙ (Агафоников Василий Владимирович)" [level=2] [ref=f5e67]
+                    - paragraph [ref=f5e68]: 1885-1937, протоиерей
+                  - img "ВАСИЛИЙ (Агафоников Василий Владимирович)" [ref=f5e70]
+                  - generic [ref=f5e71]:
+                    - paragraph [ref=f5e72]: Родился в с. Медяны (с. Медяна) Вятского уезда Вятской губ. в семье диакона.
+                    - paragraph [ref=f5e73]: Расстрелян и захоронен на Бутовском полигоне.
+                    - link "Подробнее" [ref=f5e74] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-7
+                - generic [ref=f5e75]:
+                  - generic [ref=f5e76]:
+                    - heading "ВАСИЛИЙ (Колосов Василий Иванович)" [level=2] [ref=f5e77]
+                    - paragraph [ref=f5e78]: 1876-1937, протоиерей
+                  - img "ВАСИЛИЙ (Колосов Василий Иванович)" [ref=f5e80]
+                  - generic [ref=f5e81]:
+                    - paragraph [ref=f5e82]: Родился в с. Кривандино Егорьевского уезда Рязанской губ. в семье псаломщика.
+                    - paragraph [ref=f5e83]: Расстрелян и захоронен на Бутовском полигоне.
+                    - link "Подробнее" [ref=f5e84] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-8
+                - generic [ref=f5e85]:
+                  - generic [ref=f5e86]:
+                    - heading "ВАСИЛИЙ (Студницин Василий Алексеевич)" [level=2] [ref=f5e87]
+                    - paragraph [ref=f5e88]: 1890-1937, протоиерей
+                  - img "ВАСИЛИЙ (Студницин Василий Алексеевич)" [ref=f5e90]
+                  - generic [ref=f5e91]:
+                    - paragraph [ref=f5e92]: Родился в г. Серпухове Московской губ. в семье псаломщика Всехсвятской кладбищенской церкви.
+                    - paragraph [ref=f5e93]: Расстрелян и захоронен на Бутовском полигоне.
+                    - link "Подробнее" [ref=f5e94] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-9
+                - generic [ref=f5e95]:
+                  - generic [ref=f5e96]:
+                    - heading "ВИДОНОВА-АБАКУМОВА Евгения Родионовна" [level=2] [ref=f5e97]
+                    - paragraph [ref=f5e98]: 1884-1937, монахиня
+                  - img "ВИДОНОВА-АБАКУМОВА Евгения Родионовна" [ref=f5e100]
+                  - generic [ref=f5e101]:
+                    - paragraph [ref=f5e102]: Родилась в с. Турзовка Малосердобинской вол. Петровского уезда Саратовской губ.
+                    - paragraph [ref=f5e103]: Расстреляна в г. Аткарске.
+                    - link "Подробнее" [ref=f5e104] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-10
+                - generic [ref=f5e105]:
+                  - generic [ref=f5e106]:
+                    - heading "ВОЛОДИНА Наталья Ильинична" [level=2] [ref=f5e107]
+                    - paragraph [ref=f5e108]: 1879-1937, монахиня
+                  - img "ВОЛОДИНА Наталья Ильинична" [ref=f5e110]
+                  - generic [ref=f5e111]:
+                    - paragraph [ref=f5e112]: Родилась в с. Малая Сердоба Петровского уезда Саратовской губ.
+                    - paragraph [ref=f5e113]: Расстреляна.
+                    - link "Подробнее" [ref=f5e114] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-11
+                - generic [ref=f5e115]:
+                  - generic [ref=f5e116]:
+                    - heading "ВОРОНОВ Петр Степанович" [level=2] [ref=f5e117]
+                    - paragraph [ref=f5e118]: 1867-1937, член церковно-приходского совета
+                  - img "ВОРОНОВ Петр Степанович" [ref=f5e120]
+                  - generic [ref=f5e121]:
+                    - paragraph [ref=f5e122]: Родился в с. Николаевка Николаевского уезда Самарской губ. (ныне Ивантеевский р-н Саратовской обл.).
+                    - paragraph [ref=f5e123]: Расстрелян в г. Пугачеве.
+                    - link "Подробнее" [ref=f5e124] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-12
+                - generic [ref=f5e125]:
+                  - generic [ref=f5e126]:
+                    - heading "ГЕОРГИЙ (Колоколов Георгий Иосифович)" [level=2] [ref=f5e127]
+                    - paragraph [ref=f5e128]: 1876-1937, протоиерей
+                  - img "ГЕОРГИЙ (Колоколов Георгий Иосифович)" [ref=f5e130]
+                  - generic [ref=f5e131]:
+                    - paragraph [ref=f5e132]: Родился в семье диакона Покровской на Варварке церкви в Москве.
+                    - paragraph [ref=f5e133]: Расстрелян и захоронен на Бутовском полигоне.
+                    - link "Подробнее" [ref=f5e134] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-13
+                - generic [ref=f5e135]:
+                  - generic [ref=f5e136]:
+                    - heading "ГРИГОРЬЕВА Александра Ефимовна" [level=2] [ref=f5e137]
+                    - paragraph [ref=f5e138]: 1879-1937, монахиня
+                  - img "ГРИГОРЬЕВА Александра Ефимовна" [ref=f5e140]
+                  - generic [ref=f5e141]:
+                    - paragraph [ref=f5e142]: Родилась в с. Каргалейка, ныне Шемышейского р-на Пензенской обл., в крестьянской семье.
+                    - paragraph [ref=f5e143]: Расстреляна.
+                    - link "Подробнее" [ref=f5e144] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-14
+                - generic [ref=f5e145]:
+                  - generic [ref=f5e146]:
+                    - heading "ГУСЕВА Елена Васильевна" [level=2] [ref=f5e147]
+                    - paragraph [ref=f5e148]: 1895-1937, староста
+                  - img "ГУСЕВА Елена Васильевна" [ref=f5e150]
+                  - generic [ref=f5e151]:
+                    - paragraph [ref=f5e152]: Родилась в с. Липовка Николаевского уезда Самарской губ. (ныне Духовницкий р-н Саратовской обл.).
+                    - paragraph [ref=f5e153]: Расстреляна в г. Пугачеве.
+                    - link "Подробнее" [ref=f5e154] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-15
+                - generic [ref=f5e155]:
+                  - generic [ref=f5e156]:
+                    - heading "ДАВЫДКИНА Матрена Прокофьевна" [level=2] [ref=f5e157]
+                    - paragraph [ref=f5e158]: 1870-1937, староста храма
+                  - img "ДАВЫДКИНА Матрена Прокофьевна" [ref=f5e160]
+                  - generic [ref=f5e161]:
+                    - paragraph [ref=f5e162]: Родилась в с. Аркадак Балашовского уезда Саратовской губ.
+                    - paragraph [ref=f5e163]: Расстреляна в г. Балашове.
+                    - link "Подробнее" [ref=f5e164] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-16
+                - generic [ref=f5e165]:
+                  - generic [ref=f5e166]:
+                    - heading "ДАНИИЛ (Мещанинов Даниил Федотович)" [level=2] [ref=f5e167]
+                    - paragraph [ref=f5e168]: 1870-1937, священник
+                  - img "ДАНИИЛ (Мещанинов Даниил Федотович)" [ref=f5e170]
+                  - generic [ref=f5e171]:
+                    - paragraph [ref=f5e172]: Родился в с. Новинки Серпуховского уезда Московской губ. в крестьянской семье.
+                    - paragraph [ref=f5e173]: Расстрелян и захоронен на Бутовском полигоне.
+                    - link "Подробнее" [ref=f5e174] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-17
+                - generic [ref=f5e175]:
+                  - generic [ref=f5e176]:
+                    - heading "ДАНИЛИНА Александра Васильевна" [level=2] [ref=f5e177]
+                    - paragraph [ref=f5e178]: 1884-1937, монахиня
+                  - img "ДАНИЛИНА Александра Васильевна" [ref=f5e180]
+                  - generic [ref=f5e181]:
+                    - paragraph [ref=f5e182]: Родилась в с. Старое Славкино Петровского уезда Саратовской губ.
+                    - paragraph [ref=f5e183]: Расстреляна.
+                    - link "Подробнее" [ref=f5e184] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-18
+                - generic [ref=f5e185]:
+                  - generic [ref=f5e186]:
+                    - heading "ДВИНЯНИНОВ Николай Васильевич" [level=2] [ref=f5e187]
+                    - paragraph [ref=f5e188]: 1892-1937, священник
+                  - img "ДВИНЯНИНОВ Николай Васильевич" [ref=f5e190]
+                  - generic [ref=f5e191]:
+                    - paragraph [ref=f5e192]: Родился в с. Великополье (Ернур) Яранского уезда Вятской губ. в семье земского фельдшера Василия Дмитриевича Двинянинова и супруги его Марии Ивановны.
+                    - paragraph [ref=f5e193]: Расстрелян в г. Кирове.
+                    - link "Подробнее" [ref=f5e194] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-19
+                - generic [ref=f5e195]:
+                  - generic [ref=f5e196]:
+                    - heading "ДЕНИСОВА Ксения Митрофановна" [level=2] [ref=f5e197]
+                    - paragraph [ref=f5e198]: 1886-1937, ...
+                  - img "ДЕНИСОВА Ксения Митрофановна" [ref=f5e200]
+                  - generic [ref=f5e201]:
+                    - paragraph [ref=f5e202]: Родилась в с. Большая Гусиха Саратовского уезда Саратовской губ. (ныне Базарно-Карабулакский р-н).
+                    - paragraph [ref=f5e203]: Расстреляна в г. Вольске.
+                    - link "Подробнее" [ref=f5e204] [cursor=pointer]:
+                      - /url: https://widget-info.dybka.ru/#index-20
+              - button [ref=f5e205] [cursor=pointer]
+            - paragraph [ref=f5e208]: © ПСТГУ. База данных «За Христа пострадавшие»
+    - contentinfo [ref=f4e51]:
+      - generic [ref=f4e52]:
+        - generic [ref=f4e53]:
+          - generic [ref=f4e54]:
+            - heading "ХРАМ ПРЕПОДОБНОГО СЕРАФИМА САРОВСКОГО" [level=3] [ref=f4e55]
+            - paragraph [ref=f4e56]: Храм Преподобного Серафима Саровского в селе Палкино
+          - navigation "Разделы сайта" [ref=f4e57]:
+            - heading "Разделы сайта" [level=4] [ref=f4e58]
+            - list [ref=f4e59]:
+              - listitem [ref=f4e60]:
+                - link "О храме" [ref=f4e61] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=f4e62]:
+                - link "Расписание богослужений" [ref=f4e63] [cursor=pointer]:
+                  - /url: /schedule
+              - listitem [ref=f4e64]:
+                - link "Новости" [ref=f4e65] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=f4e66]:
+                - link "Помочь храму" [ref=f4e67] [cursor=pointer]:
+                  - /url: /donate
+          - generic [ref=f4e68]:
+            - heading "Контакты" [level=4] [ref=f4e69]
+            - list [ref=f4e70]:
+              - listitem [ref=f4e71]:
+                - generic [ref=f4e72]:
+                  - generic [ref=f4e73]: Настоятель Храма o. Александр
+                  - link "+7 (926) 490-48-19" [ref=f4e74] [cursor=pointer]:
+                    - /url: tel:+79264904819
+              - listitem [ref=f4e75]:
+                - generic [ref=f4e76]:
+                  - generic [ref=f4e77]: Матушка Наталия
+                  - link "+7 (999) 904-04-03" [ref=f4e78] [cursor=pointer]:
+                    - /url: tel:+79999040403
+              - listitem [ref=f4e79]: "Адрес: Село Палкино, Антроповский район"
+          - generic [ref=f4e80]:
+            - heading "Соцсети" [level=4] [ref=f4e81]
+            - list [ref=f4e82]:
+              - listitem [ref=f4e83]:
+                - link "Логотип ВКонтакте ВКонтакте" [ref=f4e84] [cursor=pointer]:
+                  - /url: https://vk.com/hrampalkino
+                  - img "Логотип ВКонтакте" [ref=f4e85]
+                  - generic [ref=f4e86]: ВКонтакте
+                - paragraph [ref=f4e87]: Храм Преподобного Серафима Саровского
+              - listitem [ref=f4e88]:
+                - link "Логотип ВКонтакте ВКонтакте" [ref=f4e89] [cursor=pointer]:
+                  - /url: https://vk.ru/id871231747
+                  - img "Логотип ВКонтакте" [ref=f4e90]
+                  - generic [ref=f4e91]: ВКонтакте
+                - paragraph [ref=f4e92]: Церковь Николая Чудотворца на Дору
+        - generic [ref=f4e93]:
+          - paragraph [ref=f4e94]: © 2026 Храм Преподобного Серафима Саровского
+          - group "Цветовая тема сайта" [ref=f4e95]:
+            - button "Светлая" [pressed] [ref=f4e96]
+            - button "Системная" [ref=f4e97]
+            - button "Тёмная" [ref=f4e98]
+  - button "Open Next.js Dev Tools" [ref=f4e104] [cursor=pointer]
+  - alert [ref=f4e108]

@@ -1,21 +1,23 @@
-import type { Metadata } from "next";
-import NewsCard from "../components/NewsCard";
 import { getNews } from "../lib/api";
+import Container from "../components/ui/Container";
+import NewsCard from "../components/NewsCard";
 
-export const metadata: Metadata = {
-    title: "Новости — Храм Преподобного Серафима Саровского",
-    description: "Новости храма Преподобного Серафима Саровского в селе Палкино.",
-};
-
-export default async function News() {
+export default async function NewsPage() {
     const news = await getNews();
 
     return (
-        <div className="container mx-auto px-4 py-12">
-            <h1 className="font-serif text-4xl font-bold text-foreground text-center mb-8">
-                Новости
-            </h1>
-            <NewsCard items={news} />
-        </div>
+        <main className="bg-background font-sans pt-8 md:pt-12 pb-24">
+            <Container>
+                <header className="mb-8">
+                    <p className="font-sans text-xs uppercase tracking-[0.12em] text-foreground-muted">
+                        Храм Преподобного Серафима Саровского
+                    </p>
+                    <h1 className="mt-3 font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-semibold text-foreground">
+                        Новости
+                    </h1>
+                </header>
+                <NewsCard items={news} />
+            </Container>
+        </main>
     )
 }

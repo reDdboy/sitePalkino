@@ -29,12 +29,12 @@ export default async function NewsItemPage({ params }: Props) {
     const paragraphs = item.content.split(/\n{2,}/).filter((p) => p.trim());
 
     return (
-        <article className="container mx-auto px-4 py-12 max-w-3xl">
-            <Link href="/news" className="text-sm text-church-brown hover:underline">
+        <article className="container mx-auto px-4 pt-8 md:pt-12 pb-16 max-w-3xl">
+            <Link href="/news" className="text-sm text-brand hover:underline">
                 ← Все новости
             </Link>
 
-            <time dateTime={item.date} className="block mt-6 text-sm text-church-brown">
+            <time dateTime={item.date} className="block mt-6 text-sm text-brand">
                 {formatNewsDate(item.date)}
             </time>
 
@@ -47,11 +47,11 @@ export default async function NewsItemPage({ params }: Props) {
                 <img
                     src={cover}
                     alt={item.title}
-                    className="w-full rounded-[12px] border border-church-gold/20 mb-8"
+                    className="w-full rounded-xl border border-line mb-8"
                 />
             )}
 
-            <div className="space-y-4 text-foreground/90 leading-relaxed">
+            <div className="space-y-4 text-foreground leading-relaxed">
                 {paragraphs.length === 0 && item.excerpt && <p>{item.excerpt}</p>}
                 {paragraphs.map((paragraph, index) => (
                     <p key={index} className="whitespace-pre-line">
@@ -68,7 +68,7 @@ export default async function NewsItemPage({ params }: Props) {
                             key={image.src}
                             src={mediaUrl(image.src) ?? ""}
                             alt={image.alt || item.title}
-                            className="w-full h-full object-cover rounded-[12px] border border-church-gold/20"
+                            className="w-full h-full object-cover rounded-xl border border-line"
                         />
                     ))}
                 </div>

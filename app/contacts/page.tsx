@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { Clock, Phone, MapPin, Mail } from 'lucide-react'
+import { Clock, Phone, MapPin } from 'lucide-react'
 
 const CHURCHES = [
     {
@@ -35,24 +35,24 @@ export default function Contacts() {
     const current = CHURCHES.find((c) => c.id === activeChurch) ?? CHURCHES[0]
 
     return (
-        <div className="container mx-auto px-4 py-12">
+        <div className="container mx-auto px-4 pt-8 md:pt-12 pb-16">
             <h1 className="mb-10 text-center font-serif text-3xl font-bold text-foreground sm:text-4xl">
                 Контактная информация
             </h1>
 
             {/* Часы работы */}
             <section className="mb-12">
-                <h2 className="mb-6 flex items-center gap-2 font-serif text-2xl font-semibold text-church-brown">
-                    <Clock size={22} className="text-church-gold" />
+                <h2 className="mb-6 flex items-center gap-2 font-serif text-2xl font-semibold text-foreground">
+                    <Clock size={22} className="text-accent" />
                     Часы работы
                 </h2>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     {SCHEDULE.map((row) => (
                         <div
                             key={row.label}
-                            className="rounded-[12px] border border-church-gold/30 bg-church-gold/5 p-4"
+                            className="rounded-2xl border border-line bg-surface p-4"
                         >
-                            <div className="mb-1 text-sm text-church-gray">{row.label}</div>
+                            <div className="mb-1 text-sm text-foreground-muted">{row.label}</div>
                             <div className="font-sans text-base font-medium text-foreground">
                                 {row.value}
                             </div>
@@ -64,14 +64,16 @@ export default function Contacts() {
             {/* Переключатель храмов */}
             <section className="mb-6">
                 <div className="mb-6 flex justify-center">
-                    <div className="inline-flex gap-1 rounded-[12px] border border-church-gold/30 bg-church-gold/5 p-1">
+                    <div className="inline-flex gap-1 rounded-full border border-line bg-surface-muted p-1">
                         {CHURCHES.map((c) => (
                             <button
                                 key={c.id}
+                                type="button"
                                 onClick={() => setActiveChurch(c.id)}
-                                className={`rounded-[10px] px-4 py-2 font-sans text-sm transition-colors ${activeChurch === c.id
-                                    ? 'bg-church-gold text-background'
-                                    : 'text-foreground/70 hover:text-church-red'
+                                aria-pressed={activeChurch === c.id}
+                                className={`rounded-full px-4 py-2 font-sans text-sm transition-colors ${activeChurch === c.id
+                                    ? 'bg-brand text-on-accent'
+                                    : 'text-foreground-muted hover:text-foreground'
                                     }`}
                             >
                                 {c.id === 'serafim' ? 'Серафима Саровского' : 'Николая Чудотворца'}
@@ -84,7 +86,7 @@ export default function Contacts() {
             {/* Фото + контакты + карта */}
             <section className="grid gap-8 lg:grid-cols-2">
                 <div className="space-y-6">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] border border-church-gold/30">
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
                         <Image
                             src={current.image}
                             alt={current.name}
@@ -94,25 +96,25 @@ export default function Contacts() {
                         />
                     </div>
 
-                    <div className="space-y-3 rounded-[12px] border border-church-gold/30 bg-church-gold/5 p-5">
+                    <div className="space-y-3 rounded-2xl border border-line bg-surface p-5">
                         <h3 className="font-serif text-xl font-semibold text-foreground">
                             {current.name}
                         </h3>
-                        <p className="flex items-start gap-2 text-foreground/80">
-                            <MapPin size={18} className="mt-0.5 shrink-0 text-church-gold" />
+                        <p className="flex items-start gap-2 text-foreground-muted">
+                            <MapPin size={18} className="mt-0.5 shrink-0 text-accent" />
                             {current.address}
                         </p>
                         <a
                             href={`tel:${current.phone.replace(/[^\d+]/g, '')}`}
-                            className="flex items-center gap-2 text-foreground/80 hover:text-church-red transition-colors"
+                            className="flex items-center gap-2 text-foreground-muted transition-colors hover:text-brand"
                         >
-                            <Phone size={18} className="shrink-0 text-church-gold" />
+                            <Phone size={18} className="shrink-0 text-accent" />
                             {current.phone}
                         </a>
                     </div>
                 </div>
 
-                <div className="overflow-hidden rounded-[12px] border border-church-gold/30">
+                <div className="overflow-hidden rounded-2xl border border-line">
                     <iframe
                         title={`Карта: ${current.name}`}
                         src={`https://yandex.ru/map-widget/v1/?text=${encodeURIComponent(

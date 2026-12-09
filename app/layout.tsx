@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Cormorant_Garamond } from 'next/font/google';
 import './styles/globals.css'
 import Header from './components/Header';
 import Footer from './components/Footer'
 import { ThemeProvider } from './components/ThemeProvider/ThemeProvider';
+import { Providers } from './providers';
 
-const inter = Inter({ subsets: ['latin', 'cyrillic'] });
+const inter = Inter({ subsets: ['latin', 'cyrillic'], display: 'swap', variable: '--font-inter' });
+const cormorant = Cormorant_Garamond({ subsets: ['cyrillic'], weight: ['500', '600', '700'], display: 'swap', variable: '--font-cormorant' });
 
 export const metadata: Metadata = {
     title: 'Храм Преподобного Серафима Саровского',
@@ -28,18 +30,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <link rel="icon" type="image/jpeg" href="hram.jpg" />
                 <meta name="author" content="Семченко Александр" />
             </head>
-            <body className={inter.className}>
+            <body className={`${inter.variable} ${cormorant.variable} font-inter`}>
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="system"
                     enableSystem
                     disableTransitionOnChange
                 >
-                    <div className='flex flex-col min-h-screen'>
-                        <Header />
-                        <main className='flex-grow'>{children}</main>
-                        <Footer />
-                    </div>
+                    <Providers>
+                        <div className='flex flex-col min-h-screen'>
+                            <Header />
+                            <main className='flex-1'>{children}</main>
+                            <Footer />
+                        </div>
+                    </Providers>
                 </ThemeProvider>
             </body>
         </html>

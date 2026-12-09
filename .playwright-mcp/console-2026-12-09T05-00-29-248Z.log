@@ -1,0 +1,1201 @@
+[     166ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[     174ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1486107ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 1486139ms] [LOG] [Fast Refresh] done in 64ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 2476483ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 2476512ms] [LOG] [Fast Refresh] done in 32ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 2504076ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 2504104ms] [LOG] [Fast Refresh] done in 25ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 2622702ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 2623754ms] [LOG] [Fast Refresh] done in 1019ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 2626575ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 2626577ms] [LOG] [Fast Refresh] done in 103ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3338040ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3338210ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3338308ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3338345ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3345029ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3345178ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3345710ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3345775ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3346157ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3346222ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3346595ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3346661ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3346927ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3346994ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3347152ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3347217ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3347300ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3347367ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3358785ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3358873ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3359098ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3359138ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3359910ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3359974ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3360036ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3360106ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3511547ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3512002ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/?_rsc=q3mOO9BClNZHexY7:1
+[ 3512029ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3512076ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/?_rsc=q3mOO9BClNZHexY7:1
+[ 3512082ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:1
+[ 3512236ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_react-dom_0kla17-._.js:15306
+[ 3512277ms] Error: ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component]
+
+
+    at Object.getCompilationErrors (file:///Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/next/dist/server/dev/hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file:///Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/next/dist/server/lib/dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file:///Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/next/dist/server/dev/next-dev-server.js:720:42)
+    at DevServer.findPageComponents (file:///Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/next/dist/server/dev/next-dev-server.js:690:43)
+    at async DevServer.renderErrorToResponseImpl (file:///Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/next/dist/server/base-server.js:1753:26)
+[ 3512278ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3512282ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/favicon.ico:1
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512284ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512326ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512418ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512480ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3512537ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3513462ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3513528ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3513572ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3513729ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3513917ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3521479ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3521540ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3521597ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3521666ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3522491ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3522558ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3522620ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3522687ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3522985ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3523053ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3523138ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3523187ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3523279ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3523348ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3533030ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3533059ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3535662ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3535730ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3538847ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3538915ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3548507ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3548662ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3551749ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3551808ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3551866ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3551935ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3552503ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3552567ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3552627ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3552684ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3552782ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3552846ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3552946ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3553014ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3553104ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/css' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3553172ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3557213ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3557364ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3557515ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3557582ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3557710ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3557777ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3557840ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3557896ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3558855ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3558918ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3558958ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559028ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3559244ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559308ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3559354ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559429ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559516ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559594ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559660ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3559695ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559743ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559830ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559872ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3559955ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3560000ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3560093ms] [ERROR] ./app/styles/globals.css
+Error evaluating Node.js code
+CssSyntaxError: tailwindcss: /Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles/globals.css:1:1: Can't resolve 'heroui/styles' in '/Users/mak/Documents/myProjects/palkino/sitepalkino/app/styles'
+    [at Input.error (turbopack:///[project]/node_modules/postcss/lib/input.js:135:16)]
+    [at Root.error (turbopack:///[project]/node_modules/postcss/lib/node.js:146:32)]
+    [at Object.Once (/Users/mak/Documents/myProjects/palkino/sitepalkino/node_modules/@tailwindcss/postcss/dist/index.js:10:6917)]
+    [at process.processTicksAndRejections (node:internal/process/task_queues:103:5)]
+    [at async LazyResult.runAsync (turbopack:///[project]/node_modules/postcss/lib/lazy-result.js:293:11)]
+    [at async transform (turbopack:///[turbopack-node]/transforms/postcss.ts:70:34)]
+    [at async run (turbopack:///[turbopack-node]/child_process/evaluate.ts:89:23)]
+
+Import trace:
+  Client Component Browser:
+    ./app/styles/globals.css [Client Component Browser]
+    ./app/layout.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1946
+[ 3560163ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3615035ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3615601ms] [LOG] [Fast Refresh] done in 551ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1gdrd03._.js:1227
+[ 3615888ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3615910ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3616075ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3616499ms] [LOG] [Fast Refresh] done in 526ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3799576ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3799742ms] [LOG] [Fast Refresh] done in 230ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3933160ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3933400ms] [LOG] [Fast Refresh] done in 316ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3947405ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3947547ms] [ERROR] ./app/schedule/ScheduleView.tsx:167:53
+Expected '</', got '}'
+  165 |                                                         : isSelected
+  166 |                                                             ? "bg-accent-soft text-brand font-bold ring-1 ring-brand/40"
+> 167 |                                                     }`
+      |                                                     ^
+  168 |                                                 }
+  169 |                                             >
+  170 |                                                 {({ formattedDate }) => (
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./app/schedule/ScheduleView.tsx
+    ./app/schedule/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3949192ms] [ERROR] ./app/schedule/ScheduleView.tsx:167:53
+Expected '</', got '}'
+  165 |                                                         : isSelected
+  166 |                                                             ? "bg-accent-soft text-brand font-bold ring-1 ring-brand/40"
+> 167 |                                                     }`
+      |                                                     ^
+  168 |                                                 }
+  169 |                                             >
+  170 |                                                 {({ formattedDate }) => (
+
+Parsing ecmascript source code failed
+
+Import trace:
+  Server Component:
+    ./app/schedule/ScheduleView.tsx
+    ./app/schedule/page.tsx @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:3319
+[ 3949258ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3952236ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 3952271ms] [LOG] [Fast Refresh] done in 98ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4009899ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4009925ms] [LOG] [Fast Refresh] done in 89ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4039937ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4040070ms] [LOG] [Fast Refresh] done in 199ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4052818ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4052844ms] [LOG] [Fast Refresh] done in 76ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4080342ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4080450ms] [LOG] [Fast Refresh] done in 178ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4089793ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4089824ms] [LOG] [Fast Refresh] done in 106ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478
+[ 4210051ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1ybzpk2._.js:2478

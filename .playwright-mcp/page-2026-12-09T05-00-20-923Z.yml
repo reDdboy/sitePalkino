@@ -1,0 +1,85 @@
+- generic [active] [ref=f17e1]:
+  - generic [ref=f17e2]:
+    - banner [ref=f17e3]:
+      - generic [ref=f17e4]:
+        - link "ХРАМ ПРЕПОДОБНОГО СЕРАФИМА САРОВСКОГО" [ref=f17e5] [cursor=pointer]:
+          - /url: /
+          - text: ХРАМ ПРЕПОДОБНОГОСЕРАФИМА САРОВСКОГО
+        - button "Открыть меню" [ref=f17e6]
+    - main [ref=f17e8]:
+      - main [ref=f17e9]:
+        - generic [ref=f17e10]:
+          - generic [ref=f17e11]:
+            - paragraph [ref=f17e12]: Храм Преподобного Серафима Саровского
+            - heading "Новости" [level=1] [ref=f17e13]
+          - generic [ref=f17e14]:
+            - heading "Новости" [level=3] [ref=f17e16]
+            - list [ref=f17e17]:
+              - listitem [ref=f17e18]:
+                - generic [ref=f17e19]: 01.11.2026
+                - link "Обновлено расписание богослужений" [ref=f17e20] [cursor=pointer]:
+                  - /url: /news/2
+                - paragraph [ref=f17e21]: На сайте опубликовано расписание богослужений на ноябрь. Актуальные даты и время смотрите в разделе «Расписание».
+              - listitem [ref=f17e22]:
+                - generic [ref=f17e23]: 29.08.2026
+                - link "Праздник Успения Пресвятой Богородицы" [ref=f17e24] [cursor=pointer]:
+                  - /url: /news/1
+                - paragraph [ref=f17e25]: В храме Преподобного Серафима Саровского прошло богослужение, посвящённое празднику Успения Пресвятой Богородицы.
+    - contentinfo [ref=f17e26]:
+      - generic [ref=f17e27]:
+        - generic [ref=f17e28]:
+          - generic [ref=f17e29]:
+            - heading "ХРАМ ПРЕПОДОБНОГО СЕРАФИМА САРОВСКОГО" [level=3] [ref=f17e30]
+            - paragraph [ref=f17e31]: Храм Преподобного Серафима Саровского в селе Палкино
+          - navigation "Разделы сайта" [ref=f17e32]:
+            - heading "Разделы сайта" [level=4] [ref=f17e33]
+            - list [ref=f17e34]:
+              - listitem [ref=f17e35]:
+                - link "О храме" [ref=f17e36] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=f17e37]:
+                - link "Расписание богослужений" [ref=f17e38] [cursor=pointer]:
+                  - /url: /schedule
+              - listitem [ref=f17e39]:
+                - link "Новости" [ref=f17e40] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=f17e41]:
+                - link "Помочь храму" [ref=f17e42] [cursor=pointer]:
+                  - /url: /donate
+          - generic [ref=f17e43]:
+            - heading "Контакты" [level=4] [ref=f17e44]
+            - list [ref=f17e45]:
+              - listitem [ref=f17e46]:
+                - generic [ref=f17e47]:
+                  - generic [ref=f17e48]: Настоятель Храма o. Александр
+                  - link "+7 (926) 490-48-19" [ref=f17e49] [cursor=pointer]:
+                    - /url: tel:+79264904819
+              - listitem [ref=f17e50]:
+                - generic [ref=f17e51]:
+                  - generic [ref=f17e52]: Матушка Наталия
+                  - link "+7 (999) 904-04-03" [ref=f17e53] [cursor=pointer]:
+                    - /url: tel:+79999040403
+              - listitem [ref=f17e54]: "Адрес: Село Палкино, Антроповский район"
+          - generic [ref=f17e55]:
+            - heading "Соцсети" [level=4] [ref=f17e56]
+            - list [ref=f17e57]:
+              - listitem [ref=f17e58]:
+                - link "Логотип ВКонтакте ВКонтакте" [ref=f17e59] [cursor=pointer]:
+                  - /url: https://vk.com/hrampalkino
+                  - img "Логотип ВКонтакте" [ref=f17e60]
+                  - generic [ref=f17e61]: ВКонтакте
+                - paragraph [ref=f17e62]: Храм Преподобного Серафима Саровского
+              - listitem [ref=f17e63]:
+                - link "Логотип ВКонтакте ВКонтакте" [ref=f17e64] [cursor=pointer]:
+                  - /url: https://vk.ru/id871231747
+                  - img "Логотип ВКонтакте" [ref=f17e65]
+                  - generic [ref=f17e66]: ВКонтакте
+                - paragraph [ref=f17e67]: Церковь Николая Чудотворца на Дору
+        - generic [ref=f17e68]:
+          - paragraph [ref=f17e69]: © 2026 Храм Преподобного Серафима Саровского
+          - group "Цветовая тема сайта" [ref=f17e70]:
+            - button "Светлая" [pressed] [ref=f17e71]
+            - button "Системная" [ref=f17e72]
+            - button "Тёмная" [ref=f17e73]
+  - button "Open Next.js Dev Tools" [ref=f17e79] [cursor=pointer]
+  - alert [ref=f17e83]

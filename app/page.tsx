@@ -1,63 +1,61 @@
-import Image from "next/image"
-import { getNews, getSchedule } from "./lib/api"
-import ScheduleCard from "./components/ScheduleCard";
+import Image from "next/image";
+import Link from "next/link";
+import { getNews, getSchedule } from "./lib/api";
+import Container from "./components/ui/Container";
+import Hero from "./components/Hero";
 import NewsCard from "./components/NewsCard";
-import AboutCard from "./components/AboutCard";
+import ScheduleCard from "./components/ScheduleCard";
 import Widget from "./components/Widget/Widget";
+import { ArrowUpRight } from "lucide-react";
 
-export default async function HomePage() {
-    const [news, schedule] = await Promise.all([getNews(4), getSchedule()]);
+export default async function Home() {
+    const [news, schedule] = await Promise.all([getNews(), getSchedule()]);
 
     return (
-        <div className="bg-background transition-colors duration-300">
-            {/* Шапка с фото */}
-            <div className="relative w-full h-[70svh] md:h-screen">
-                <Image
-                    src="/hram.jpg"
-                    alt="Храм Серафима Саровского"
-                    fill
-                    className="object-cover brightness-50"
-                    priority
-                />
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-                    <h1 className="font-serif text-3xl md:text-5xl font-bold text-church-light mb-2">
-                        ХРАМ ПРЕПОДОБНОГО
-                    </h1>
-                    <h2 className="font-serif text-2xl md:text-4xl font-bold text-church-gold">
-                        СЕРАФИМА САРОВСКОГО ЧУДОТВОРЦА
-                    </h2>
-                    <p className="text-church-light/80 mt-4">село Палкино, Антроповский район</p>
-                </div>
-            </div>
+        <>
+            <Hero />
 
-            <div className="container mx-auto px-4 py-12">
-                {/* О храме + фото */}
-                <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-                    <AboutCard limit={true} />
-                    <div className="relative h-80 md:h-100 rounded-[12px] overflow-hidden shadow-lg">
-                        <Image src="/hram.jpg" alt="Храм" fill className="object-cover" />
+            <section className="py-24 bg-surface">
+                <div className="max-w-[1200px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 className="font-cormorant text-3xl md:text-4xl font-semibold mb-6">О храме</h2>
+                        <p className="font-inter text-foreground leading-relaxed max-w-prose">
+                            Храм Преподобного Серафима Саровского в селе Палкино Антроповского района РО «Галичская Епархия РПЦ (МП)».
+                        </p>
+                        <Link href="/about" className="mt-4 inline-flex items-center gap-1 font-inter font-semibold text-brand hover:underline">
+                            Подробнее о храме
+                            <ArrowUpRight className="w-4 h-4" />
+                        </Link>
+                    </div>
+                    <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl border border-line shadow-sm">
+                        <Image
+                            src="/hram.jpg"
+                            alt="Храм Преподобного Серафима Саровского"
+                            fill
+                            priority
+                            className="object-cover object-center"
+                        />
                     </div>
                 </div>
+            </section>
 
-                {/* Основной контент */}
-                <div className="grid lg:grid-cols-[1fr_420px] gap-8 items-start">
-                    {/* Левая колонка */}
-                    <div className="space-y-8">
-                        <ScheduleCard entries={schedule} limit={4} showLink={true} />
-                        <NewsCard items={news} limit={4} showLink={true} />
-                    </div>
-
-                    {/* Правая колонка */}
-                    <aside className="lg:sticky lg:top-40">
-                        <div className="rounded-[12px] border border-church-gold/30 bg-card p-4">
-                            {/* <h3 className="font-serif text-xl font-bold text-church-gold mb-4">
-                                Новомученики и исповедники
-                            </h3> */}
-                            <Widget />
+            <section className="py-16 md:py-24">
+                <Container>
+                    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px]">
+                        <div className="grid gap-10">
+                            <ScheduleCard entries={schedule} showLink />
+                            <NewsCard items={news} showLink />
                         </div>
-                    </aside>
-                </div>
-            </div>
-        </div>
-    )
+                        <div className="lg:sticky lg:top-24">
+                            <div className="bg-surface border border-line rounded-2xl p-4">
+                                <div className="border border-line rounded-2xl overflow-hidden">
+                                    <Widget />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </Container>
+            </section>
+        </>
+    );
 }

@@ -1,0 +1,88 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link "ХРАМ ПРЕПОДОБНОГО СЕРАФИМА САРОВСКОГО" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - text: ХРАМ ПРЕПОДОБНОГОСЕРАФИМА САРОВСКОГО
+        - navigation [ref=e6]:
+          - link "Расписание" [ref=e7] [cursor=pointer]:
+            - /url: /schedule
+          - link "Новости" [ref=e8] [cursor=pointer]:
+            - /url: /news
+          - link "Требы" [ref=e9] [cursor=pointer]:
+            - /url: /requests
+          - link "Деятельность" [ref=e10] [cursor=pointer]:
+            - /url: /activities
+          - link "Помочь храму" [ref=e11] [cursor=pointer]:
+            - /url: /donate
+          - button "О Храме" [ref=e13]
+    - main [ref=e14]:
+      - main [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]:
+            - paragraph [ref=e18]: Расписание
+            - heading "Расписание богослужений" [level=1] [ref=e19]
+          - generic [ref=e20]:
+            - generic [ref=e22]:
+              - button "Список" [pressed] [ref=e23]
+              - button "Календарь" [ref=e24]
+            - paragraph [ref=e26]: Ближайшее расписание пока не опубликовано
+    - contentinfo [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - heading "ХРАМ ПРЕПОДОБНОГО СЕРАФИМА САРОВСКОГО" [level=3] [ref=e31]
+            - paragraph [ref=e32]: Храм Преподобного Серафима Саровского в селе Палкино
+          - navigation "Разделы сайта" [ref=e33]:
+            - heading "Разделы сайта" [level=4] [ref=e34]
+            - list [ref=e35]:
+              - listitem [ref=e36]:
+                - link "О храме" [ref=e37] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e38]:
+                - link "Расписание богослужений" [ref=e39] [cursor=pointer]:
+                  - /url: /schedule
+              - listitem [ref=e40]:
+                - link "Новости" [ref=e41] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e42]:
+                - link "Помочь храму" [ref=e43] [cursor=pointer]:
+                  - /url: /donate
+          - generic [ref=e44]:
+            - heading "Контакты" [level=4] [ref=e45]
+            - list [ref=e46]:
+              - listitem [ref=e47]:
+                - generic [ref=e48]:
+                  - generic [ref=e49]: Настоятель Храма o. Александр
+                  - link "+7 (926) 490-48-19" [ref=e50] [cursor=pointer]:
+                    - /url: tel:+79264904819
+              - listitem [ref=e51]:
+                - generic [ref=e52]:
+                  - generic [ref=e53]: Матушка Наталия
+                  - link "+7 (999) 904-04-03" [ref=e54] [cursor=pointer]:
+                    - /url: tel:+79999040403
+              - listitem [ref=e55]: "Адрес: Село Палкино, Антроповский район"
+          - generic [ref=e56]:
+            - heading "Соцсети" [level=4] [ref=e57]
+            - list [ref=e58]:
+              - listitem [ref=e59]:
+                - link "Логотип ВКонтакте ВКонтакте" [ref=e60] [cursor=pointer]:
+                  - /url: https://vk.com/hrampalkino
+                  - img "Логотип ВКонтакте" [ref=e61]
+                  - generic [ref=e62]: ВКонтакте
+                - paragraph [ref=e63]: Храм Преподобного Серафима Саровского
+              - listitem [ref=e64]:
+                - link "Логотип ВКонтакте ВКонтакте" [ref=e65] [cursor=pointer]:
+                  - /url: https://vk.ru/id871231747
+                  - img "Логотип ВКонтакте" [ref=e66]
+                  - generic [ref=e67]: ВКонтакте
+                - paragraph [ref=e68]: Церковь Николая Чудотворца на Дору
+        - generic [ref=e69]:
+          - paragraph [ref=e70]: © 2026 Храм Преподобного Серафима Саровского
+          - group "Цветовая тема сайта" [ref=e71]:
+            - button "Светлая" [ref=e72]
+            - button "Системная" [pressed] [ref=e73]
+            - button "Тёмная" [ref=e74]
+  - button "Open Next.js Dev Tools" [ref=e80] [cursor=pointer]
+  - alert [ref=e84]

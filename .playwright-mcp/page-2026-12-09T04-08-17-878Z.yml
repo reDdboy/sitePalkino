@@ -1,0 +1,132 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e4]:
+        - link "ХРАМ ПРЕПОДОБНОГО СЕРАФИМА САРОВСКОГО" [ref=e5] [cursor=pointer]:
+          - /url: /
+          - text: ХРАМ ПРЕПОДОБНОГОСЕРАФИМА САРОВСКОГО
+        - navigation [ref=e6]:
+          - link "Расписание" [ref=e7] [cursor=pointer]:
+            - /url: /schedule
+          - link "Новости" [ref=e8] [cursor=pointer]:
+            - /url: /news
+          - link "Требы" [ref=e9] [cursor=pointer]:
+            - /url: /requests
+          - link "Деятельность" [ref=e10] [cursor=pointer]:
+            - /url: /activities
+          - link "Помочь храму" [ref=e11] [cursor=pointer]:
+            - /url: /donate
+          - button "О Храме" [ref=e13]
+    - main [ref=e14]:
+      - main [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]:
+            - paragraph [ref=e18]: Расписание
+            - heading "Расписание богослужений" [level=1] [ref=e19]
+          - generic [ref=e20]:
+            - generic [ref=e22]:
+              - button "Список" [ref=e23]
+              - button "Календарь" [active] [pressed] [ref=e24]
+            - generic [ref=e25]:
+              - generic [ref=e85]:
+                - button "Предыдущий месяц" [ref=e86]: <
+                - generic [ref=e87]: декабрь 2026 г.
+                - button "Следующий месяц" [ref=e88]: ">"
+              - generic [ref=e89]:
+                - generic [ref=e90]: Пн
+                - generic [ref=e91]: Вт
+                - generic [ref=e92]: Ср
+                - generic [ref=e93]: Чт
+                - generic [ref=e94]: Пт
+                - generic [ref=e95]: Сб
+                - generic [ref=e96]: Вс
+              - generic [ref=e97]:
+                - button "вторник, 1 декабря" [ref=e99] [cursor=pointer]: "1"
+                - button "среда, 2 декабря" [ref=e100] [cursor=pointer]: "2"
+                - button "четверг, 3 декабря" [ref=e101] [cursor=pointer]: "3"
+                - button "пятница, 4 декабря" [ref=e102] [cursor=pointer]: "4"
+                - button "суббота, 5 декабря" [ref=e103] [cursor=pointer]: "5"
+                - button "воскресенье, 6 декабря" [ref=e104] [cursor=pointer]: "6"
+                - button "понедельник, 7 декабря" [ref=e105] [cursor=pointer]: "7"
+                - button "вторник, 8 декабря" [ref=e106] [cursor=pointer]: "8"
+                - button "среда, 9 декабря" [ref=e107] [cursor=pointer]: "9"
+                - button "четверг, 10 декабря" [ref=e108] [cursor=pointer]: "10"
+                - button "пятница, 11 декабря" [ref=e109] [cursor=pointer]: "11"
+                - button "суббота, 12 декабря" [ref=e110] [cursor=pointer]: "12"
+                - button "воскресенье, 13 декабря" [ref=e111] [cursor=pointer]: "13"
+                - button "понедельник, 14 декабря" [ref=e112] [cursor=pointer]: "14"
+                - button "вторник, 15 декабря" [ref=e113] [cursor=pointer]: "15"
+                - button "среда, 16 декабря" [ref=e114] [cursor=pointer]: "16"
+                - button "четверг, 17 декабря" [ref=e115] [cursor=pointer]: "17"
+                - button "пятница, 18 декабря" [ref=e116] [cursor=pointer]: "18"
+                - button "суббота, 19 декабря" [ref=e117] [cursor=pointer]: "19"
+                - button "воскресенье, 20 декабря" [ref=e118] [cursor=pointer]: "20"
+                - button "понедельник, 21 декабря" [ref=e119] [cursor=pointer]: "21"
+                - button "вторник, 22 декабря" [ref=e120] [cursor=pointer]: "22"
+                - button "среда, 23 декабря" [ref=e121] [cursor=pointer]: "23"
+                - button "четверг, 24 декабря" [ref=e122] [cursor=pointer]: "24"
+                - button "пятница, 25 декабря" [ref=e123] [cursor=pointer]: "25"
+                - button "суббота, 26 декабря" [ref=e124] [cursor=pointer]: "26"
+                - button "воскресенье, 27 декабря" [ref=e125] [cursor=pointer]: "27"
+                - button "понедельник, 28 декабря" [ref=e126] [cursor=pointer]: "28"
+                - button "вторник, 29 декабря" [ref=e127] [cursor=pointer]: "29"
+                - button "среда, 30 декабря" [ref=e128] [cursor=pointer]: "30"
+                - button "четверг, 31 декабря" [ref=e129] [cursor=pointer]: "31"
+    - contentinfo [ref=e27]:
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - generic [ref=e30]:
+            - heading "ХРАМ ПРЕПОДОБНОГО СЕРАФИМА САРОВСКОГО" [level=3] [ref=e31]
+            - paragraph [ref=e32]: Храм Преподобного Серафима Саровского в селе Палкино
+          - navigation "Разделы сайта" [ref=e33]:
+            - heading "Разделы сайта" [level=4] [ref=e34]
+            - list [ref=e35]:
+              - listitem [ref=e36]:
+                - link "О храме" [ref=e37] [cursor=pointer]:
+                  - /url: /about
+              - listitem [ref=e38]:
+                - link "Расписание богослужений" [ref=e39] [cursor=pointer]:
+                  - /url: /schedule
+              - listitem [ref=e40]:
+                - link "Новости" [ref=e41] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e42]:
+                - link "Помочь храму" [ref=e43] [cursor=pointer]:
+                  - /url: /donate
+          - generic [ref=e44]:
+            - heading "Контакты" [level=4] [ref=e45]
+            - list [ref=e46]:
+              - listitem [ref=e47]:
+                - generic [ref=e48]:
+                  - generic [ref=e49]: Настоятель Храма o. Александр
+                  - link "+7 (926) 490-48-19" [ref=e50] [cursor=pointer]:
+                    - /url: tel:+79264904819
+              - listitem [ref=e51]:
+                - generic [ref=e52]:
+                  - generic [ref=e53]: Матушка Наталия
+                  - link "+7 (999) 904-04-03" [ref=e54] [cursor=pointer]:
+                    - /url: tel:+79999040403
+              - listitem [ref=e55]: "Адрес: Село Палкино, Антроповский район"
+          - generic [ref=e56]:
+            - heading "Соцсети" [level=4] [ref=e57]
+            - list [ref=e58]:
+              - listitem [ref=e59]:
+                - link "Логотип ВКонтакте ВКонтакте" [ref=e60] [cursor=pointer]:
+                  - /url: https://vk.com/hrampalkino
+                  - img "Логотип ВКонтакте" [ref=e61]
+                  - generic [ref=e62]: ВКонтакте
+                - paragraph [ref=e63]: Храм Преподобного Серафима Саровского
+              - listitem [ref=e64]:
+                - link "Логотип ВКонтакте ВКонтакте" [ref=e65] [cursor=pointer]:
+                  - /url: https://vk.ru/id871231747
+                  - img "Логотип ВКонтакте" [ref=e66]
+                  - generic [ref=e67]: ВКонтакте
+                - paragraph [ref=e68]: Церковь Николая Чудотворца на Дору
+        - generic [ref=e69]:
+          - paragraph [ref=e70]: © 2026 Храм Преподобного Серафима Саровского
+          - group "Цветовая тема сайта" [ref=e71]:
+            - button "Светлая" [ref=e72]
+            - button "Системная" [pressed] [ref=e73]
+            - button "Тёмная" [ref=e74]
+  - button "Open Next.js Dev Tools" [ref=e80] [cursor=pointer]
+  - alert [ref=e84]

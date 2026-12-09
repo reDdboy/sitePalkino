@@ -7,12 +7,12 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
         {
             text: (
                 <>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         При въезде в село Палкино с левой стороны, на высоком холме, величественно
                         бросается в глаза церковь — именуемая Николо-Дор. Она была построена вместо
                         старой деревянной, в честь Победы над Наполеоном Бонапартом 1812 г.
                     </p>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Народ глубоко скорбит о разрушенных святынях: храмах, часовнях, погостах.
                         Церковь состояла из трёх строений: для летнего и зимнего богослужения,
                         а также стояла сторожка. Здесь было немало уникальных икон в золотых
@@ -29,7 +29,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
         {
             text: (
                 <>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Настоящими шедеврами искусства были резьба по дереву, интерьер, царские
                         врата, иконостасы. Вокруг церкви была выстроена кирпичная ограда,
                         а по обеим сторонам ворот при входе на территорию церкви святились
@@ -39,7 +39,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                         можно было найти спасение – вековые берёзы создают особую атмосферу
                         умиротворения и благополучия, духовного ощущения.
                     </p>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         В алтарях хранились древние книги в кожаных переплётах с богатой,
                         золотой и серебряной инкрустацией. Службу правили в церкви два священника,
                         два дьякона, два дьячка. Богослужения, религиозные обряды проводились
@@ -56,14 +56,14 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
         {
             text: (
                 <>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Советская власть расправилась со священнослужителями просто, наложив
                         тяжёлый хлебный и денежный налог. В народе сложилось мнение, что
                         церковнослужители – богатые люди. Но это не так, и среди них были
                         отчаянные бедняки, такие, например, как дьяк Никольской церкви
                         М. Лебедев. Зимой и летом вся его одежда – подрясник и камилавка.
                     </p>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Церковная служба была закрыта в начале 30-х годов. Власть использовала
                         летнюю церковь в 1934–1935 годах под склад для хранения зерна. Его сыпали
                         по всему полу на высоту четырёх метров, в результате чего оно сгорелось
@@ -79,14 +79,14 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
         {
             text: (
                 <>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         В 1938–1939 годах Никольская церковь вновь открылась. Священником в ней стал
                         Рябцовский, прошедший Гулаг. Эрудированный, умный человек, знаток истории,
                         он пользовался большим уважением у прихожан. А когда церковь окончательно
                         закрыли, работал в советских учреждениях, воевал и погиб во время Великой
                         Отечественной войны.
                     </p>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Достопримечательностью храма была высокая колокольня, которая являлась
                         настоящим украшением окружающей местности. С её площадки просматривалось
                         8 приходов: Н-Порга, Н-Бувыкино, Н-Ержа, Михаила, Архангела, Понизье,
@@ -100,7 +100,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
         {
             text: (
                 <>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Перед войной и после войны в нашем селе Палкино культурно-просветительная
                         работа была организована в клубе, под который был приспособлен пожарный
                         подвал (на месте памятника погибшим воинам с. Палкино). Но вскоре он
@@ -108,7 +108,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                         где разместить очаг культуры. Было принято решение о реквизиции здания
                         церкви.
                     </p>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Вопрос встал о том, как быть с колокольней – оставить или сломать?
                         Послушное большинство было – за слом. Началось с сокрушения многометрового
                         деревянного креста, покрытого серебристой жестью. Он блестел на солнце
@@ -125,7 +125,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
         {
             text: (
                 <>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Церковь, оборудованная под клуб, не дала того эффекта, которого ожидали.
                         Долгие годы не могли разгадать систему церковного отопления, поэтому
                         в клубе всегда было холодно. Не смогли погасить акустику храма, кино
@@ -135,7 +135,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                         ухабы антроповского тракта. В дальнейшем все деревянные перекрытия были
                         сожжены. Печальная участь постигла и другие храмы района.
                     </p>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Народ глубоко скорбит о разрушенной святыне, богатейшей церкви, стоящей
                         вблизи речки Печелды среди белоствольных берёз в гармонии с окружающим
                         её ландшафтом. Решениями правительства церковь несколько раз грабилась –
@@ -149,17 +149,17 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
         {
             text: (
                 <>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Никольской церкви уже более 190 лет, и она до сих пор привлекает своей
                         грандиозностью, наружной архитектурой, прочностью исполнения и верой
                         в будущее. Необходимо уберечь то, что осталось. Ведь это наша история,
                         вера, красота.
                     </p>
-                    <p className="text-foreground/80 leading-relaxed mb-4">
+                    <p className="text-foreground leading-relaxed mb-4">
                         Нам удалось найти небольшую фотографию, выполненную в начале 50-х годов,
                         когда ещё стояла колокольня и все пять церковных куполов.
                     </p>
-                    <p className="text-foreground/80 leading-relaxed">
+                    <p className="text-foreground leading-relaxed">
                         В 1996 году была построена новая деревянная церковь Святого Серафима
                         Саровского, в которой идут богослужения и в настоящее время. Первым
                         священником в новой церкви был И.А. Шашков, затем Н. Воронов.
@@ -174,11 +174,11 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
 
     const shortText = (
         <>
-            <p className="text-foreground/80 leading-relaxed mb-4">
+            <p className="text-foreground leading-relaxed mb-4">
                 Храм Преподобного Серафима Саровского расположен в живописном селе Палкино
                 Антроповского района Костромской области.
             </p>
-            <p className="text-foreground/80 leading-relaxed">
+            <p className="text-foreground leading-relaxed">
                 Наш храм открыт для всех, кто ищет духовного утешения и хочет
                 прикоснуться к православным святыням.
             </p>
@@ -224,7 +224,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
             {limit ? shortText : renderFullHistory()}
 
             {limit && (
-                <Link href="/about" className="inline-block mt-12 text-church-brown hover:underline display-flex flex-row items-center gap-1" style={{
+                <Link href="/about" className="inline-block mt-12 text-brand hover:underline display-flex flex-row items-center gap-1" style={{
                     display: "flex",
                     alignItems: "center"
                 }}>

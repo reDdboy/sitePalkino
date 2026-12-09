@@ -24,8 +24,8 @@ export default function ThemeToggle() {
                 role="group"
                 aria-label="Цветовая тема сайта"
                 className="flex w-full items-center gap-1 rounded-[10px]
-                    border border-church-gold/20
-                    bg-church-gold/10 p-[2px]"
+                    border border-line
+                    bg-surface-muted p-[2px]"
             >
                 {themes.map((item) => {
                     const active = mounted && theme === item.value
@@ -45,10 +45,10 @@ export default function ThemeToggle() {
                                 transition-colors duration-200
                                 focus-visible:outline-none
                                 focus-visible:ring-2
-                                focus-visible:ring-church-gold
+                                focus-visible:ring-brand
                                 ${active
-                                    ? "bg-church-brown text-white"
-                                    : "text-foreground/75 hover:bg-church-gold/10"
+                                    ? "bg-brand text-on-accent"
+                                    : "text-foreground-muted hover:bg-surface-muted"
                                 }
                             `}
                         >
