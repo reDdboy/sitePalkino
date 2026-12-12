@@ -6,6 +6,7 @@ import type { NewsItem } from '../types';
 import NewsEditor from './NewsEditor';
 import ConfirmDialog from './ConfirmDialog';
 import SearchInput from './SearchInput';
+import { ArrowUpRight, BookImage } from 'lucide-react';
 
 interface Props {
     onUnauthorized: () => void;
@@ -125,7 +126,7 @@ export default function NewsPanel({ onUnauthorized }: Props) {
                     <div className="muted">Загрузка…</div>
                 ) : (
                     <button type="button" className="btn ghost" onClick={() => navigate('/news', { replace: true })}>
-                        ← К списку новостей
+                        К списку новостей
                     </button>
                 )}
             </section>
@@ -176,8 +177,7 @@ export default function NewsPanel({ onUnauthorized }: Props) {
                                 />
                             ) : (
                                 <div className="w-full h-full bg-surface-muted rounded-xl flex flex-col items-center justify-center text-foreground-muted text-xs text-center p-2 border border-line border-dashed">
-                                    <span>Нет</span>
-                                    <span>фото</span>
+                                    <BookImage className='w-16 h-16' />
                                 </div>
                             )}
                         </div>
