@@ -54,6 +54,12 @@ export interface ScheduleInput {
     services: ServiceItem[];
 }
 
+export interface ScheduleImportResult {
+    created: number;
+    updated: number;
+    total: number;
+}
+
 export interface PageItem {
     slug: string;
     title: string;

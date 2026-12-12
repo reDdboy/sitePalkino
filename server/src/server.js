@@ -308,6 +308,14 @@ app.post(
     })
 );
 
+app.post(
+    '/api/admin/schedule/import',
+    requireAdmin,
+    wrap(async (req, res) => {
+        res.status(201).json(await content.importScheduleEntries(req.body));
+    })
+);
+
 app.put(
     '/api/admin/schedule/:date',
     requireAdmin,

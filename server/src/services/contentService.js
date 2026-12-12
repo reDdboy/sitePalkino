@@ -95,6 +95,54 @@ async function deleteScheduleEntry(date) {
     return isRealDate(date) ? store.deleteScheduleEntry(date) : false;
 }
 
+/**
+ * Массовый импорт расписания.
+ * Даты, которые уже есть в базе, обновляются, новые — добавляются.
+ * Если в присланном массиве одна и та же дата встречается дважды — это ошибка.
+ */
+async function importScheduleEntries(entries) {
+    if (!Array.isArray(entries) || entries.length === 0) {
+        throw new HttpError(400, 'Передайте непустой массив дней расписания');
+    }
+    if (entries.length > 500) {
+        throw new HttpError(400, 'За один раз можно импортировать не более 500 дней');
+    }
+
+    const seen = new Set();
+    const normalized = entries.map((entry, index) => {
+        let data;
+        try {
+            data = normalizeSchedule(entry);
+        } catch (error) {
+            if (error instanceof HttpError) {
+                throw new HttpError(error.status, `День ${index + 1}: ${error.message}`);
+            }
+            throw error;
+        }
+
+        if (!data.services.length) {
+            throw new HttpError(400, `День ${index + 1} (${data.id}): добавьте хотя бы одну службу`);
+        }
+        if (seen.has(data.id)) {
+            throw new HttpError(400, `День ${index + 1}: дата ${data.id} указана несколько раз`);
+        }
+        seen.add(data.id);
+        return data;
+    });
+
+    let created = 0;
+    let updated = 0;
+
+    for (const data of normalized) {
+        const existing = await store.getScheduleEntry(data.id);
+        await store.saveScheduleEntry(data);
+        if (existing) updated += 1;
+        else created += 1;
+    }
+
+    return { created, updated, total: normalized.length };
+}
+
 // ---------- Редактируемые страницы ----------
 
 async function getPage(slug) {
@@ -164,6 +212,7 @@ module.exports = {
     createScheduleEntry,
     updateScheduleEntry,
     deleteScheduleEntry,
+    importScheduleEntries,
     getPage,
     savePage,
     getTempleInfo,

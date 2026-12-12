@@ -6,6 +6,7 @@ import type {
     PrayerRequest,
     RequestStatus,
     ScheduleEntry,
+    ScheduleImportResult,
     ScheduleInput
 } from './types';
 
@@ -80,6 +81,8 @@ export const api = {
         request<ScheduleEntry>(`/api/admin/schedule/${date}`, json('PUT', input)),
     deleteSchedule: (date: string) =>
         request<{ deleted: true }>(`/api/admin/schedule/${date}`, json('DELETE')),
+    importSchedule: (entries: ScheduleInput[]) =>
+        request<ScheduleImportResult>('/api/admin/schedule/import', json('POST', entries)),
     listRequests: () => request<PrayerRequest[]>('/api/admin/requests'),
     setRequestStatus: (id: number, status: RequestStatus) =>
         request<PrayerRequest>(`/api/admin/requests/${id}`, json('PUT', { status })),

@@ -1,8 +1,10 @@
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Upload } from 'lucide-react';
 import { api, ApiError, errorMessage } from '../api';
 import { useDraft, useScrollMemory, useStoredState } from '../persist';
 import { goBack, navigate, usePath } from '../router';
-import type { ScheduleEntry, ScheduleInput, ServiceItem } from '../types';
+import type { ScheduleEntry, ScheduleImportResult, ScheduleInput, ServiceItem } from '../types';
 import ConfirmDialog from './ConfirmDialog';
 import SearchInput from './SearchInput';
 
@@ -27,6 +29,84 @@ const defaultServices = (): ServiceItem[] => [
     { time: '08:30', description: 'Литургия' }
 ];
 
+const IMPORT_SAMPLE = `[
+  { "date": "2026-12-12", "services": [{ "time": "08:00", "description": "Часы" }, { "time": "08:30", "description": "Литургия" }] },
+  { "date": "2026-12-13", "services": [{ "time": "09:00", "description": "Литургия" }] }
+]`;
+
+const IMPORT_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const IMPORT_TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+function isValidImportDate(value: string): boolean {
+    if (!IMPORT_DATE_RE.test(value)) return false;
+    const parsed = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+/** Разбирает и проверяет JSON-текст с расписанием. Бросает Error с понятным сообщением. */
+function parseScheduleImport(text: string): ScheduleInput[] {
+    const raw = text.trim();
+    if (!raw) throw new Error('Вставьте JSON с расписанием.');
+
+    let data: unknown;
+    try {
+        data = JSON.parse(raw);
+    } catch {
+        throw new Error('Не удалось разобрать JSON. Проверьте синтаксис.');
+    }
+
+    if (!Array.isArray(data)) throw new Error('JSON должен быть массивом дней.');
+    if (!data.length) throw new Error('Список дней пуст.');
+    if (data.length > 500) throw new Error('За один раз можно импортировать не более 500 дней.');
+
+    const seen = new Set<string>();
+
+    return data.map((item, index) => {
+        const label = `День ${index + 1}`;
+        if (!item || typeof item !== 'object' || Array.isArray(item)) {
+            throw new Error(`${label}: ожидается объект.`);
+        }
+
+        const entry = item as Record<string, unknown>;
+        const date = typeof entry.date === 'string' ? entry.date.trim() : '';
+        if (!isValidImportDate(date)) {
+            throw new Error(`${label}: дата должна быть в формате ГГГГ-ММ-ДД.`);
+        }
+        if (seen.has(date)) {
+            throw new Error(`${label}: дата ${date} указана несколько раз.`);
+        }
+        seen.add(date);
+
+        if (!Array.isArray(entry.services) || entry.services.length === 0) {
+            throw new Error(`${label}: добавьте хотя бы одну службу.`);
+        }
+
+        const services = entry.services.map((service, serviceIndex) => {
+            const time = service && typeof service === 'object' && typeof (service as Record<string, unknown>).time === 'string'
+                ? String((service as Record<string, unknown>).time).trim()
+                : '';
+            const description = service && typeof service === 'object' && typeof (service as Record<string, unknown>).description === 'string'
+                ? String((service as Record<string, unknown>).description).trim()
+                : '';
+
+            if (!IMPORT_TIME_RE.test(time)) {
+                throw new Error(`${label}, служба ${serviceIndex + 1}: время должно быть в формате ЧЧ:ММ.`);
+            }
+            if (!description) {
+                throw new Error(`${label}, служба ${serviceIndex + 1}: укажите описание.`);
+            }
+            return { time, description };
+        });
+
+        return {
+            date,
+            saints: typeof entry.saints === 'string' ? entry.saints.trim() : '',
+            note: typeof entry.note === 'string' ? entry.note.trim() : '',
+            services
+        };
+    });
+}
+
 export default function SchedulePanel({ onUnauthorized }: Props) {
     const path = usePath();
     const route = useMemo(() => parseScheduleRoute(path), [path]);
@@ -36,6 +116,8 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
     const [error, setError] = useState('');
     const [showPast, setShowPast] = useStoredState<boolean>('schedule:showPast', false);
     const [searchQuery, setSearchQuery] = useState('');
+    const [importOpen, setImportOpen] = useState(false);
+    const [notice, setNotice] = useState('');
 
     const fail = useCallback(
         (e: unknown) => {
@@ -66,6 +148,7 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
 
     useEffect(() => {
         setSearchQuery('');
+        setNotice('');
     }, [path]);
 
     const filteredEntries = useMemo(() => {
@@ -156,6 +239,17 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
                 <h2>Расписание богослужений</h2>
                 <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', flex: '1 1 300px', justifyContent: 'flex-end' }}>
                     <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
+                    <button
+                        type="button"
+                        className="btn ghost focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                        onClick={() => {
+                            setNotice('');
+                            setImportOpen(true);
+                        }}
+                    >
+                        <Upload size={16} aria-hidden="true" />
+                        Импорт расписания
+                    </button>
                     <button type="button" className="btn primary" onClick={() => navigate('/schedule/new')}>
                         + Добавить день
                     </button>
@@ -168,6 +262,7 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
             </label>
 
             {error && <div className="alert error">{error}</div>}
+            {notice && <div className="alert success">{notice}</div>}
             {loading && <div className="muted">Загрузка…</div>}
             {!loading && !error && visible.length === 0 && filteredEntries.length > 0 && (
                 <div className="card muted">
@@ -219,6 +314,19 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
                     </li>
                 ))}
             </ul>
+
+            <ImportScheduleModal
+                open={importOpen}
+                onClose={() => setImportOpen(false)}
+                onUnauthorized={onUnauthorized}
+                onImported={(result) => {
+                    setImportOpen(false);
+                    load();
+                    setNotice(
+                        `Импорт завершён: добавлено ${result.created}, обновлено ${result.updated} из ${result.total}.`
+                    );
+                }}
+            />
 
             <DeleteScheduleModal
                 item={route.view === 'delete' ? deleteTarget : null}
@@ -299,6 +407,161 @@ function DeleteScheduleModal({ item, onClose, onDeleted, onUnauthorized }: Delet
                 </div>
             )}
         </ConfirmDialog>
+    );
+}
+
+interface ImportModalProps {
+    open: boolean;
+    onClose: () => void;
+    onImported: (result: ScheduleImportResult) => void;
+    onUnauthorized: () => void;
+}
+
+function ImportScheduleModal({ open, onClose, onImported, onUnauthorized }: ImportModalProps) {
+    const [text, setText] = useState('');
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState('');
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+    const busyRef = useRef(busy);
+    const closeRef = useRef(onClose);
+    busyRef.current = busy;
+    closeRef.current = onClose;
+
+    useEffect(() => {
+        if (!open) return undefined;
+
+        const previouslyFocused = document.activeElement as HTMLElement | null;
+        document.body.classList.add('modal-open');
+        const focusTimer = window.setTimeout(() => textareaRef.current?.focus(), 40);
+
+        function onKeyDown(event: KeyboardEvent) {
+            if (event.key === 'Escape' && !busyRef.current) {
+                event.preventDefault();
+                closeRef.current();
+            }
+        }
+
+        document.addEventListener('keydown', onKeyDown);
+
+        return () => {
+            window.clearTimeout(focusTimer);
+            document.removeEventListener('keydown', onKeyDown);
+            document.body.classList.remove('modal-open');
+            previouslyFocused?.focus?.();
+        };
+    }, [open]);
+
+    useEffect(() => {
+        if (open) setError('');
+    }, [open]);
+
+    async function handleImport() {
+        let entries: ScheduleInput[];
+        try {
+            entries = parseScheduleImport(text);
+        } catch (e) {
+            setError(e instanceof Error ? e.message : 'Не удалось разобрать расписание.');
+            return;
+        }
+
+        setBusy(true);
+        setError('');
+        try {
+            const result = await api.importSchedule(entries);
+            setText('');
+            onImported(result);
+        } catch (e) {
+            if (e instanceof ApiError && e.status === 401) {
+                onUnauthorized();
+                return;
+            }
+            setError(errorMessage(e));
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    if (!open) return null;
+
+    return createPortal(
+        <div
+            className="modal-backdrop"
+            onMouseDown={(event) => {
+                if (event.target === event.currentTarget && !busy) onClose();
+            }}
+        >
+            <div
+                className="modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="schedule-import-title"
+                style={{ width: 'min(94vw, 640px)' }}
+            >
+                <div className="modal__head">
+                    <span
+                        className="modal__icon"
+                        aria-hidden="true"
+                        style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
+                    >
+                        <Upload size={20} />
+                    </span>
+                    <h2 className="modal__title" id="schedule-import-title">
+                        Импорт расписания
+                    </h2>
+                </div>
+
+                <div className="modal__body">
+                    <p className="modal__text" style={{ marginTop: 0, marginBottom: 12 }}>
+                        Вставьте массив дней в формате JSON. Дата — ГГГГ-ММ-ДД, время — ЧЧ:ММ.
+                        Существующие даты будут обновлены, новые — добавлены.
+                    </p>
+
+                    <textarea
+                        ref={textareaRef}
+                        rows={12}
+                        value={text}
+                        onChange={(e) => setText(e.target.value)}
+                        placeholder={IMPORT_SAMPLE}
+                        spellCheck={false}
+                        className="font-mono text-xs"
+                        aria-label="JSON с расписанием"
+                    />
+
+                    <div className="actions" style={{ marginTop: '10px', justifyContent: 'flex-start' }}>
+                        <button
+                            type="button"
+                            className="btn ghost small"
+                            onClick={() => setText(IMPORT_SAMPLE)}
+                            disabled={busy}
+                        >
+                            Вставить пример
+                        </button>
+                    </div>
+
+                    {error && (
+                        <div className="alert error" role="alert">
+                            {error}
+                        </div>
+                    )}
+                </div>
+
+                <div className="modal__footer">
+                    <button type="button" className="btn ghost" onClick={onClose} disabled={busy}>
+                        Отмена
+                    </button>
+                    <button
+                        type="button"
+                        className="btn primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                        onClick={handleImport}
+                        disabled={busy || !text.trim()}
+                    >
+                        {busy ? 'Импортируем…' : 'Импортировать'}
+                    </button>
+                </div>
+            </div>
+        </div>,
+        document.body
     );
 }
 

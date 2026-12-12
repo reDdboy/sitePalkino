@@ -7,6 +7,7 @@
     --color-foreground: var(--text);
     --color-foreground-muted: var(--muted);
     --color-line: var(--line);
+    --color-brand: var(--accent);
 }
 
 :root {

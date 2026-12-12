@@ -6,7 +6,7 @@ import type { NewsItem } from '../types';
 import NewsEditor from './NewsEditor';
 import ConfirmDialog from './ConfirmDialog';
 import SearchInput from './SearchInput';
-import { ArrowUpRight, BookImage } from 'lucide-react';
+import { ArrowUpRight, BookImage, Eye } from 'lucide-react';
 
 interface Props {
     onUnauthorized: () => void;
@@ -16,6 +16,7 @@ type NewsRoute =
     | { view: 'list' }
     | { view: 'new' }
     | { view: 'edit'; id: number }
+    | { view: 'view'; id: number }
     | { view: 'delete'; id: number };
 
 function parseNewsRoute(path: string): NewsRoute {
@@ -25,7 +26,9 @@ function parseNewsRoute(path: string): NewsRoute {
 
     const id = Number(second);
     if (!second || !Number.isInteger(id) || id <= 0) return { view: 'list' };
-    return third === 'delete' ? { view: 'delete', id } : { view: 'edit', id };
+    if (third === 'delete') return { view: 'delete', id };
+    if (third === 'view') return { view: 'view', id };
+    return { view: 'edit', id };
 }
 
 const formatDate = (iso: string) =>
@@ -85,7 +88,8 @@ export default function NewsPanel({ onUnauthorized }: Props) {
         );
     }, [items, searchQuery]);
 
-    const targetId = route.view === 'edit' || route.view === 'delete' ? route.id : null;
+    const targetId =
+        route.view === 'edit' || route.view === 'view' || route.view === 'delete' ? route.id : null;
     const target = targetId === null ? null : (items.find((entry) => entry.id === targetId) ?? null);
 
     useEffect(() => {
@@ -95,7 +99,11 @@ export default function NewsPanel({ onUnauthorized }: Props) {
     }, [loading, error, targetId, target]);
 
     const scrollKey =
-        route.view === 'new' ? 'news:new' : route.view === 'edit' ? `news:edit:${route.id}` : 'news:list';
+        route.view === 'new'
+            ? 'news:new'
+            : route.view === 'edit'
+                ? `news:edit:${route.id}`
+                : 'news:list';
     useScrollMemory(scrollKey, !loading);
 
     function handleDeleted(item: NewsItem) {
@@ -115,6 +123,25 @@ export default function NewsPanel({ onUnauthorized }: Props) {
                     load();
                 }}
             />
+        );
+    }
+
+    if (route.view === 'view' && target) {
+        return <NewsPreview item={target} onClose={() => goBack('/news')} />;
+    }
+
+    if (route.view === 'view') {
+        return (
+            <section>
+                {error && <div className="alert error">{error}</div>}
+                {loading ? (
+                    <div className="muted">Загрузка…</div>
+                ) : (
+                    <button type="button" className="btn ghost" onClick={() => navigate('/news', { replace: true })}>
+                        К списку новостей
+                    </button>
+                )}
+            </section>
         );
     }
 
@@ -190,6 +217,14 @@ export default function NewsPanel({ onUnauthorized }: Props) {
                             <div className="actions">
                                 <button
                                     type="button"
+                                    className="btn ghost small focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                                    onClick={() => navigate(`/news/${item.id}/view`)}
+                                >
+                                    <Eye size={14} aria-hidden="true" />
+                                    Просмотреть
+                                </button>
+                                <button
+                                    type="button"
                                     className="btn ghost small"
                                     onClick={() => navigate(`/news/${item.id}`)}
                                 >
@@ -214,6 +249,53 @@ export default function NewsPanel({ onUnauthorized }: Props) {
                 onDeleted={handleDeleted}
                 onUnauthorized={onUnauthorized}
             />
+        </section>
+    );
+}
+
+interface PreviewProps {
+    item: NewsItem;
+    onClose: () => void;
+}
+
+function NewsPreview({ item, onClose }: PreviewProps) {
+    return (
+        <section className="card">
+            <div className="flex flex-col gap-3">
+                <h2 className="font-cormorant text-2xl font-bold text-foreground">{item.title}</h2>
+                <div className="text-sm text-foreground-muted">{formatDate(item.date)}</div>
+
+                {item.featuredImage && (
+                    <img
+                        className="w-full aspect-[16/9] object-cover rounded-2xl border border-line"
+                        src={assetUrl(item.featuredImage)}
+                        alt=""
+                        onError={(event) => {
+                            event.currentTarget.style.display = 'none';
+                        }}
+                    />
+                )}
+
+                {item.excerpt && (
+                    <p className="text-foreground-muted leading-relaxed whitespace-pre-line">
+                        {item.excerpt}
+                    </p>
+                )}
+
+                <div className="text-foreground leading-relaxed whitespace-pre-line">
+                    {item.content || 'Текст новости отсутствует.'}
+                </div>
+            </div>
+
+            <div className="actions mt-8">
+                <button
+                    type="button"
+                    className="btn ghost focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                    onClick={onClose}
+                >
+                    Закрыть
+                </button>
+            </div>
         </section>
     );
 }
