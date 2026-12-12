@@ -17,7 +17,6 @@ interface FormState {
     content: string;
     featuredImage: string;
     images: NewsImage[];
-    isFeatured: boolean;
 }
 
 const todayLocal = () => new Date().toLocaleDateString('en-CA');
@@ -30,8 +29,7 @@ function initialForm(item: NewsItem | null): FormState {
             excerpt: item.excerpt,
             content: item.content,
             featuredImage: item.featuredImage ?? '',
-            images: item.images,
-            isFeatured: item.isFeatured
+            images: item.images
         }
         : {
             title: '',
@@ -39,8 +37,7 @@ function initialForm(item: NewsItem | null): FormState {
             excerpt: '',
             content: '',
             featuredImage: '',
-            images: [],
-            isFeatured: false
+            images: []
         };
 }
 
@@ -50,7 +47,7 @@ function sanitizeForm(raw: unknown): FormState | null {
     const r = raw as Record<string, unknown>;
     const strings = ['title', 'date', 'excerpt', 'content', 'featuredImage'] as const;
     if (!strings.every((key) => typeof r[key] === 'string')) return null;
-    if (typeof r.isFeatured !== 'boolean' || !Array.isArray(r.images)) return null;
+    if (!Array.isArray(r.images)) return null;
     const images = r.images.filter(
         (image): image is NewsImage =>
             !!image && typeof image.src === 'string' && typeof image.alt === 'string'
@@ -61,8 +58,7 @@ function sanitizeForm(raw: unknown): FormState | null {
         excerpt: r.excerpt as string,
         content: r.content as string,
         featuredImage: r.featuredImage as string,
-        images,
-        isFeatured: r.isFeatured
+        images
     };
 }
 
@@ -157,7 +153,6 @@ export default function NewsEditor({ item, onSaved, onCancel, onUnauthorized }: 
             content: form.content,
             featuredImage: form.featuredImage.trim() || null,
             images: form.images,
-            isFeatured: form.isFeatured,
             publishedAt: item?.publishedAt
         };
 
@@ -207,14 +202,6 @@ export default function NewsEditor({ item, onSaved, onCancel, onUnauthorized }: 
                         onChange={(e) => update('date', e.target.value)}
                         required
                     />
-                </label>
-                <label className="check">
-                    <input
-                        type="checkbox"
-                        checked={form.isFeatured}
-                        onChange={(e) => update('isFeatured', e.target.checked)}
-                    />
-                    <span>Важная новость (показывать на главной)</span>
                 </label>
             </div>
 

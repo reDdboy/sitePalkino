@@ -5,6 +5,7 @@ import { useScrollMemory } from '../persist';
 import type { NewsItem } from '../types';
 import NewsEditor from './NewsEditor';
 import ConfirmDialog from './ConfirmDialog';
+import SearchInput from './SearchInput';
 
 interface Props {
     onUnauthorized: () => void;
@@ -40,6 +41,7 @@ export default function NewsPanel({ onUnauthorized }: Props) {
     const [items, setItems] = useState<NewsItem[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [searchQuery, setSearchQuery] = useState('');
 
     const fail = useCallback(
         (e: unknown) => {
@@ -67,6 +69,20 @@ export default function NewsPanel({ onUnauthorized }: Props) {
     useEffect(() => {
         load();
     }, [load]);
+
+    useEffect(() => {
+        setSearchQuery('');
+    }, [path]);
+
+    const filteredItems = useMemo(() => {
+        if (!searchQuery.trim()) return items;
+        const query = searchQuery.toLowerCase();
+        return items.filter(
+            (item) =>
+                item.title.toLowerCase().includes(query) ||
+                item.excerpt?.toLowerCase().includes(query)
+        );
+    }, [items, searchQuery]);
 
     const targetId = route.view === 'edit' || route.view === 'delete' ? route.id : null;
     const target = targetId === null ? null : (items.find((entry) => entry.id === targetId) ?? null);
@@ -120,55 +136,73 @@ export default function NewsPanel({ onUnauthorized }: Props) {
         <section>
             <div className="toolbar">
                 <h2>Новости</h2>
-                <button type="button" className="btn primary" onClick={() => navigate('/news/new')}>
-                    + Добавить новость
-                </button>
+                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', flex: '1 1 300px', justifyContent: 'flex-end' }}>
+                    <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
+                    <button type="button" className="btn primary" onClick={() => navigate('/news/new')}>
+                        + Добавить новость
+                    </button>
+                </div>
             </div>
 
             {error && <div className="alert error">{error}</div>}
             {loading && <div className="muted">Загрузка…</div>}
+            {!loading && !error && filteredItems.length === 0 && items.length > 0 && (
+                <div className="card muted">
+                    <p>По запросу «{searchQuery}» ничего не найдено.</p>
+                    <button type="button" className="btn ghost small" style={{ marginTop: '8px' }} onClick={() => setSearchQuery('')}>
+                        Сбросить поиск
+                    </button>
+                </div>
+            )}
             {!loading && !error && items.length === 0 && (
                 <div className="card muted">Новостей пока нет.</div>
             )}
 
             <ul className="list">
-                {items.map((item) => (
-                    <li key={item.id} className="card item news-item">
-                        {item.featuredImage ? (
-                            <img
-                                className="thumb"
-                                src={assetUrl(item.featuredImage)}
-                                alt=""
-                                onError={(e) => {
-                                    e.currentTarget.style.visibility = 'hidden';
-                                }}
-                            />
-                        ) : (
-                            <div className="thumb empty" />
-                        )}
-                        <div className="grow">
+                {filteredItems.map((item) => (
+                    <li
+                        key={item.id}
+                        className="flex flex-row gap-4 items-start p-4 border border-line rounded-2xl bg-surface"
+                    >
+                        <div className="shrink-0 w-24 h-24 md:w-32 md:h-32">
+                            {item.featuredImage ? (
+                                <img
+                                    className="w-full h-full object-cover rounded-xl"
+                                    src={assetUrl(item.featuredImage)}
+                                    alt=""
+                                    onError={(e) => {
+                                        e.currentTarget.style.visibility = 'hidden';
+                                    }}
+                                />
+                            ) : (
+                                <div className="w-full h-full bg-surface-muted rounded-xl flex flex-col items-center justify-center text-foreground-muted text-xs text-center p-2 border border-line border-dashed">
+                                    <span>Нет</span>
+                                    <span>фото</span>
+                                </div>
+                            )}
+                        </div>
+                        <div className="flex-1 min-w-0 flex flex-col gap-1">
                             <div className="title-row">
                                 <strong>{item.title}</strong>
-                                {item.isFeatured && <span className="badge">Важная</span>}
                             </div>
                             <div className="muted">{formatDate(item.date)}</div>
                             {item.excerpt && <p className="excerpt">{item.excerpt}</p>}
-                        </div>
-                        <div className="actions">
-                            <button
-                                type="button"
-                                className="btn ghost small"
-                                onClick={() => navigate(`/news/${item.id}`)}
-                            >
-                                Изменить
-                            </button>
-                            <button
-                                type="button"
-                                className="btn danger small"
-                                onClick={() => navigate(`/news/${item.id}/delete`, { replace: true })}
-                            >
-                                Удалить
-                            </button>
+                            <div className="actions">
+                                <button
+                                    type="button"
+                                    className="btn ghost small"
+                                    onClick={() => navigate(`/news/${item.id}`)}
+                                >
+                                    Изменить
+                                </button>
+                                <button
+                                    type="button"
+                                    className="btn danger small"
+                                    onClick={() => navigate(`/news/${item.id}/delete`, { replace: true })}
+                                >
+                                    Удалить
+                                </button>
+                            </div>
                         </div>
                     </li>
                 ))}

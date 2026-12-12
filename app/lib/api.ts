@@ -37,7 +37,13 @@ export type ApiNews = {
     content: string;
     featuredImage: string | null;
     images: ApiNewsImage[];
-    isFeatured: boolean;
+};
+
+export type ApiActivityBlock = {
+    id?: string;
+    title: string;
+    text: string;
+    image?: string;
 };
 
 export type ApiPage = {
@@ -46,6 +52,8 @@ export type ApiPage = {
     content: string;
     image: string | null;
     updatedAt: string | null;
+    /** Структурированные блоки страницы (например, «Деятельность») */
+    blocks?: ApiActivityBlock[];
 };
 
 export type ApiScheduleDay = {

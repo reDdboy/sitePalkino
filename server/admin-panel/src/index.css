@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+@theme inline {
+    --color-surface: var(--surface);
+    --color-surface-muted: var(--surface-3);
+    --color-foreground: var(--text);
+    --color-foreground-muted: var(--muted);
+    --color-line: var(--line);
+}
+
 :root {
     color-scheme: light;
 

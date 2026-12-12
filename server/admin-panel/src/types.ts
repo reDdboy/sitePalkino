@@ -12,7 +12,6 @@ export interface NewsItem {
     content: string;
     featuredImage: string | null;
     images: NewsImage[];
-    isFeatured: boolean;
 }
 
 export interface NewsInput {
@@ -22,8 +21,15 @@ export interface NewsInput {
     content: string;
     featuredImage: string | null;
     images: NewsImage[];
-    isFeatured: boolean;
     publishedAt?: string;
+}
+
+export interface ActivityBlock {
+    /** Служебный id для ключей React, сервер его сохраняет, но не требует */
+    id?: string;
+    title: string;
+    text: string;
+    image?: string;
 }
 
 export interface ServiceItem {
@@ -54,12 +60,14 @@ export interface PageItem {
     content: string;
     image: string | null;
     updatedAt: string | null;
+    blocks?: ActivityBlock[];
 }
 
 export interface PageInput {
     title: string;
-    content: string;
+    content?: string;
     image: string | null;
+    blocks?: ActivityBlock[];
 }
 
 export type RequestKind = 'health' | 'repose';

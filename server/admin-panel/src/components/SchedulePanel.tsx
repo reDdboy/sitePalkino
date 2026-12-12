@@ -4,6 +4,7 @@ import { useDraft, useScrollMemory, useStoredState } from '../persist';
 import { goBack, navigate, usePath } from '../router';
 import type { ScheduleEntry, ScheduleInput, ServiceItem } from '../types';
 import ConfirmDialog from './ConfirmDialog';
+import SearchInput from './SearchInput';
 
 interface Props {
     onUnauthorized: () => void;
@@ -34,6 +35,7 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [showPast, setShowPast] = useStoredState<boolean>('schedule:showPast', false);
+    const [searchQuery, setSearchQuery] = useState('');
 
     const fail = useCallback(
         (e: unknown) => {
@@ -61,6 +63,26 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
     useEffect(() => {
         load();
     }, [load]);
+
+    useEffect(() => {
+        setSearchQuery('');
+    }, [path]);
+
+    const filteredEntries = useMemo(() => {
+        if (!searchQuery.trim()) return entries;
+        const query = searchQuery.toLowerCase();
+        return entries.filter(
+            (entry) =>
+                entry.date.toLowerCase().includes(query) ||
+                entry.saints?.toLowerCase().includes(query) ||
+                entry.note?.toLowerCase().includes(query) ||
+                entry.services.some(
+                    (s) =>
+                        s.time.toLowerCase().includes(query) ||
+                        s.description.toLowerCase().includes(query)
+                )
+        );
+    }, [entries, searchQuery]);
 
     const editDate = route.view === 'edit' ? route.date : null;
     const deleteDate = route.view === 'delete' ? route.date : null;
@@ -124,15 +146,20 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
     }
 
     const today = todayLocal();
-    const visible = entries.filter((entry) => showPast || entry.id >= today).sort((a, b) => a.id.localeCompare(b.id));
+    const visible = filteredEntries
+        .filter((entry) => showPast || entry.id >= today)
+        .sort((a, b) => a.id.localeCompare(b.id));
 
     return (
         <section>
             <div className="toolbar">
                 <h2>Расписание богослужений</h2>
-                <button type="button" className="btn primary" onClick={() => navigate('/schedule/new')}>
-                    + Добавить день
-                </button>
+                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', flex: '1 1 300px', justifyContent: 'flex-end' }}>
+                    <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
+                    <button type="button" className="btn primary" onClick={() => navigate('/schedule/new')}>
+                        + Добавить день
+                    </button>
+                </div>
             </div>
 
             <label className="check">
@@ -142,27 +169,38 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
 
             {error && <div className="alert error">{error}</div>}
             {loading && <div className="muted">Загрузка…</div>}
-            {!loading && !error && visible.length === 0 && (
+            {!loading && !error && visible.length === 0 && filteredEntries.length > 0 && (
+                <div className="card muted">
+                    <p>По запросу «{searchQuery}» ничего не найдено.</p>
+                    <button type="button" className="btn ghost small" style={{ marginTop: '8px' }} onClick={() => setSearchQuery('')}>
+                        Сбросить поиск
+                    </button>
+                </div>
+            )}
+            {!loading && !error && filteredEntries.length === 0 && (
                 <div className="card muted">Предстоящих служб в расписании нет.</div>
             )}
 
             <ul className="list">
                 {visible.map((entry) => (
-                    <li key={entry.id} className="card item">
-                        <div className="day">
-                            <strong>{entry.day}</strong>
-                        </div>
-                        <div className="grow">
-                            <strong>{entry.date}</strong>
-                            {entry.saints && <div>{entry.saints}</div>}
-                            <div className="muted">
-                                {entry.services.length
-                                    ? entry.services.map((s) => `${s.time} ${s.description}`).join(' · ')
-                                    : 'Службы не указаны'}
+                    <li
+                        key={entry.id}
+                        className="flex flex-col p-4 border border-line rounded-2xl bg-surface"
+                    >
+                        <div className="flex items-center gap-3 mb-2">
+                            <div className="w-10 h-10 rounded-full bg-surface-muted flex items-center justify-center font-bold text-sm shrink-0">
+                                {entry.day}
                             </div>
-                            {entry.note && <div className="muted">{entry.note}</div>}
+                            <div className="font-semibold text-foreground">{entry.date}</div>
                         </div>
-                        <div className="actions">
+                        {entry.saints && <div className="text-sm text-foreground-muted">{entry.saints}</div>}
+                        <div className="text-sm text-foreground-muted mt-1">
+                            {entry.services.length
+                                ? entry.services.map((s) => `${s.time} ${s.description}`).join(' · ')
+                                : 'Службы не указаны'}
+                        </div>
+                        {entry.note && <div className="text-sm text-foreground-muted mt-1">{entry.note}</div>}
+                        <div className="actions mt-2">
                             <button
                                 type="button"
                                 className="btn ghost small"

@@ -5,6 +5,7 @@ const {
     normalizeNews,
     normalizeSchedule,
     normalizePage,
+    parseBlocks,
     isRealDate,
     isSlug,
     normalizeRequest,
@@ -97,7 +98,9 @@ async function deleteScheduleEntry(date) {
 // ---------- Редактируемые страницы ----------
 
 async function getPage(slug) {
-    return isSlug(slug) ? store.getPage(slug) : null;
+    const page = isSlug(slug) ? await store.getPage(slug) : null;
+    // API отдаёт массив блоков рядом с content (content хранит JSON с blocks)
+    return page ? { ...page, blocks: parseBlocks(page.content) } : null;
 }
 
 async function savePage(slug, body) {
@@ -109,7 +112,8 @@ async function savePage(slug, body) {
     const current = existing ?? { title: '', content: '', image: null };
     const incoming = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
 
-    return store.savePage(slug, normalizePage({ ...current, ...incoming }));
+    const saved = await store.savePage(slug, normalizePage({ ...current, ...incoming }));
+    return { ...saved, blocks: parseBlocks(saved.content) };
 }
 
 // ---------- Записки ----------

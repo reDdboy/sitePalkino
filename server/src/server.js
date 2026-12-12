@@ -30,7 +30,8 @@ app.use(
                 ...helmet.contentSecurityPolicy.getDefaultDirectives(),
                 // Иначе при работе по http браузер пытается грузить файлы админки по https
                 'upgrade-insecure-requests': null,
-                'img-src': ["'self'", 'data:', 'blob:']
+                'img-src': ["'self'", 'data:', 'blob:'],
+                'script-src': ["'self'", "'sha256-bNGEeT6woqubOv7hdMKdush4MYtReAxOBRBsLbpbGB8='"]
             }
         }
     })

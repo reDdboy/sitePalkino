@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, ApiError, errorMessage } from '../api';
 import type { PrayerRequest, RequestStatus } from '../types';
 import ConfirmDialog from './ConfirmDialog';
+import SearchInput from './SearchInput';
 
 interface Props {
     onUnauthorized: () => void;
@@ -30,6 +31,7 @@ export default function RequestsPanel({ onUnauthorized }: Props) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [filter, setFilter] = useState<Filter>('new');
+    const [searchQuery, setSearchQuery] = useState('');
     const [busyId, setBusyId] = useState<number | null>(null);
 
     const [toDelete, setToDelete] = useState<PrayerRequest | null>(null);
@@ -63,10 +65,23 @@ export default function RequestsPanel({ onUnauthorized }: Props) {
         load();
     }, [load]);
 
-    const visible = useMemo(
-        () => items.filter((item) => filter === 'all' || item.status === filter),
-        [items, filter]
-    );
+    const visible = useMemo(() => {
+        let result = items.filter((item) => filter === 'all' || item.status === filter);
+
+        if (searchQuery.trim()) {
+            const query = searchQuery.toLowerCase();
+            result = result.filter(
+                (item) =>
+                    item.names.some((name) => name.toLowerCase().includes(query)) ||
+                    (item.senderName?.toLowerCase().includes(query) ?? false) ||
+                    (item.contact?.toLowerCase().includes(query) ?? false) ||
+                    (item.status === 'new' ? 'новая' : 'обработанная').includes(query) ||
+                    (item.kind === 'health' ? 'здравие' : 'упокой').includes(query)
+            );
+        }
+
+        return result;
+    }, [items, filter, searchQuery]);
     const newCount = useMemo(() => items.filter((item) => item.status === 'new').length, [items]);
 
     async function toggleStatus(item: PrayerRequest) {
@@ -109,29 +124,38 @@ export default function RequestsPanel({ onUnauthorized }: Props) {
         <section>
             <div className="toolbar">
                 <h2>Записки{newCount > 0 ? ` (новых: ${newCount})` : ''}</h2>
-                <div className="actions">
-                    {FILTERS.map((item) => (
-                        <button
-                            key={item.value}
-                            type="button"
-                            className={filter === item.value ? 'btn primary small' : 'btn ghost small'}
-                            onClick={() => setFilter(item.value)}
-                        >
-                            {item.label}
+                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', flex: '1 1 300px', justifyContent: 'flex-end' }}>
+                    <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
+                    <div className="actions">
+                        {FILTERS.map((item) => (
+                            <button
+                                key={item.value}
+                                type="button"
+                                className={filter === item.value ? 'btn primary small' : 'btn ghost small'}
+                                onClick={() => setFilter(item.value)}
+                            >
+                                {item.label}
+                            </button>
+                        ))}
+                        <button type="button" className="btn ghost small" onClick={load} disabled={loading}>
+                            Обновить
                         </button>
-                    ))}
-                    <button type="button" className="btn ghost small" onClick={load} disabled={loading}>
-                        Обновить
-                    </button>
+                    </div>
                 </div>
             </div>
 
             {error && <div className="alert error">{error}</div>}
             {loading && <div className="muted">Загрузка…</div>}
-            {!loading && !error && visible.length === 0 && (
+            {!loading && !error && visible.length === 0 && items.length > 0 && (
                 <div className="card muted">
-                    {filter === 'new' ? 'Новых записок нет.' : 'Записок пока нет.'}
+                    <p>По запросу «{searchQuery}» ничего не найдено.</p>
+                    <button type="button" className="btn ghost small" style={{ marginTop: '8px' }} onClick={() => setSearchQuery('')}>
+                        Сбросить поиск
+                    </button>
                 </div>
+            )}
+            {!loading && !error && items.length === 0 && (
+                <div className="card muted">Записок пока нет.</div>
             )}
 
             <ul className="list">

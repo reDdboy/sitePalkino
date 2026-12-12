@@ -133,6 +133,57 @@ function normalizeSchedule(input) {
     };
 }
 
+/**
+ * Блоки страницы: [{ id?, title, text, image? }].
+ * Храним их в поле content как JSON вида {"blocks":[...]} — так не нужна
+ * миграция таблицы pages и совместимы оба хранилища (память и MySQL).
+ */
+function normalizeBlocks(raw) {
+    if (!Array.isArray(raw)) {
+        throw badRequest('Поле «blocks» должно быть массивом');
+    }
+    if (raw.length > 100) {
+        throw badRequest('Не более 100 блоков');
+    }
+
+    return raw.map((item, index) => {
+        const block = asObject(item);
+        const title = optionalString(block.title, `Заголовок блока ${index + 1}`, 255);
+        const text = optionalString(block.text, `Текст блока ${index + 1}`, 20000);
+
+        if (!title && !text) {
+            throw badRequest(`Блок ${index + 1}: заполните заголовок или текст`);
+        }
+
+        const normalized = { title, text };
+
+        if (block.id !== undefined && block.id !== null && block.id !== '') {
+            normalized.id = optionalString(block.id, `Идентификатор блока ${index + 1}`, 64);
+        }
+        if (block.image !== undefined && block.image !== null && block.image !== '') {
+            normalized.image = imageSrc(block.image, `Картинка блока ${index + 1}`);
+        }
+
+        return normalized;
+    });
+}
+
+/** Разбирает content страницы в массив блоков (пустой массив для легаси-текста). */
+function parseBlocks(content) {
+    if (typeof content !== 'string' || !content.trim()) return [];
+    try {
+        const data = JSON.parse(content);
+        if (data && typeof data === 'object' && Array.isArray(data.blocks)) {
+            return data.blocks.filter(
+                (block) => block && typeof block === 'object' && !Array.isArray(block)
+            );
+        }
+    } catch {
+        // не JSON — это обычный текст страницы, блоков в нём нет
+    }
+    return [];
+}
+
 function normalizePage(input) {
     const body = asObject(input);
 
@@ -141,8 +192,19 @@ function normalizePage(input) {
         image = imageSrc(body.image, 'Картинка страницы');
     }
 
+    const title = requiredString(body.title, 'Заголовок', 255);
+
+    // Приоритет у blocks: массив блоков сериализуем в content
+    if (body.blocks !== undefined && body.blocks !== null) {
+        return {
+            title,
+            content: JSON.stringify({ blocks: normalizeBlocks(body.blocks) }),
+            image
+        };
+    }
+
     return {
-        title: requiredString(body.title, 'Заголовок', 255),
+        title,
         content: optionalString(body.content, 'Текст', 200000),
         image
     };
@@ -200,6 +262,8 @@ module.exports = {
     normalizeNews,
     normalizeSchedule,
     normalizePage,
+    normalizeBlocks,
+    parseBlocks,
     isSlug,
     parseLimit,
     normalizeRequest,
