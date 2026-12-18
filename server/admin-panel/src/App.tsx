@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
 import ActivityPanel from './components/ActivityPanel';
+import AuditPanel from './components/AuditPanel';
 import Login from './components/Login';
 import NewsPanel from './components/NewsPanel';
 import RequestsPanel from './components/RequestsPanel';
 import SchedulePanel from './components/SchedulePanel';
 import ThemeToggle from './components/ThemeToggle';
+import UsersPanel from './components/UsersPanel';
 import { navigate, usePath } from './router';
+import type { AuthUser } from './types';
 
 type AuthState = 'loading' | 'in' | 'out';
 
@@ -14,6 +17,7 @@ const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'http://localhost:3000';
 
 export default function App() {
     const [auth, setAuth] = useState<AuthState>('loading');
+    const [user, setUser] = useState<AuthUser | null>(null);
 
     const path = usePath();
     const tab = path.startsWith('/schedule')
@@ -22,22 +26,41 @@ export default function App() {
             ? 'activities'
             : path.startsWith('/requests')
                 ? 'requests'
-                : 'news';
+                : path.startsWith('/users') && user?.role === 'admin'
+                    ? 'users'
+                    : path.startsWith('/audit')
+                        ? 'audit'
+                        : 'news';
 
     useEffect(() => {
         api.session()
-            .then((result) => setAuth(result.authenticated ? 'in' : 'out'))
-            .catch(() => setAuth('out'));
+            .then((result) => {
+                if (result.authenticated && result.username && result.role) {
+                    setUser({ username: result.username, role: result.role });
+                    setAuth('in');
+                } else {
+                    setUser(null);
+                    setAuth('out');
+                }
+            })
+            .catch(() => {
+                setUser(null);
+                setAuth('out');
+            });
     }, []);
 
     // Сессия истекла или сервер перезапущен -> экран входа. Адрес не трогаем,
     // поэтому после входа вы окажетесь на том же месте.
-    const handleUnauthorized = useCallback(() => setAuth('out'), []);
+    const handleUnauthorized = useCallback(() => {
+        setUser(null);
+        setAuth('out');
+    }, []);
 
     async function logout() {
         try {
             await api.logout();
         } finally {
+            setUser(null);
             setAuth('out');
         }
     }
@@ -47,8 +70,17 @@ export default function App() {
     }
 
     if (auth === 'out') {
-        return <Login onSuccess={() => setAuth('in')} />;
+        return (
+            <Login
+                onSuccess={(loggedIn) => {
+                    setUser(loggedIn);
+                    setAuth('in');
+                }}
+            />
+        );
     }
+
+    const canDelete = user?.role === 'admin';
 
     return (
         <div className="shell">
@@ -90,9 +122,30 @@ export default function App() {
                     >
                         Записки
                     </button>
+                    <button
+                        type="button"
+                        className={tab === 'audit' ? 'tab active' : 'tab'}
+                        onClick={() => navigate('/audit')}
+                    >
+                        Аудит
+                    </button>
+                    {user?.role === 'admin' && (
+                        <button
+                            type="button"
+                            className={tab === 'users' ? 'tab active' : 'tab'}
+                            onClick={() => navigate('/users')}
+                        >
+                            Пользователи
+                        </button>
+                    )}
                 </nav>
 
                 <div className="topbar__actions">
+                    {user && (
+                        <span className="muted" style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>
+                            {user.username} · {user.role === 'admin' ? 'Администратор' : 'Редактор'}
+                        </span>
+                    )}
                     <ThemeToggle />
                     <button type="button" className="btn ghost small topbar__logout" onClick={logout}>
                         Выйти
@@ -101,10 +154,21 @@ export default function App() {
             </header>
 
             <main className="content">
-                {tab === 'news' && <NewsPanel onUnauthorized={handleUnauthorized} />}
-                {tab === 'schedule' && <SchedulePanel onUnauthorized={handleUnauthorized} />}
+                {tab === 'news' && <NewsPanel onUnauthorized={handleUnauthorized} canDelete={canDelete} />}
+                {tab === 'schedule' && (
+                    <SchedulePanel onUnauthorized={handleUnauthorized} canDelete={canDelete} />
+                )}
                 {tab === 'activities' && <ActivityPanel onUnauthorized={handleUnauthorized} />}
-                {tab === 'requests' && <RequestsPanel onUnauthorized={handleUnauthorized} />}
+                {tab === 'requests' && (
+                    <RequestsPanel onUnauthorized={handleUnauthorized} canDelete={canDelete} />
+                )}
+                {tab === 'audit' && <AuditPanel onUnauthorized={handleUnauthorized} />}
+                {tab === 'users' && user?.role === 'admin' && (
+                    <UsersPanel
+                        onUnauthorized={handleUnauthorized}
+                        currentUsername={user.username}
+                    />
+                )}
             </main>
 
             <footer className="

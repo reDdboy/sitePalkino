@@ -10,6 +10,9 @@
         "watch": "vite build --watch"
     },
     "dependencies": {
+        "@heroui/react": "^3.2.6",
+        "@heroui/styles": "^3.2.9",
+        "lucide-react": "^0.469.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1"
     },

@@ -7,6 +7,8 @@ const dbConfig = {
     user: config.db.user,
     password: config.db.password,
     database: config.db.database,
+    // MySQL 8 caching_sha2_password без TLS: разрешаем получить публичный ключ
+    allowPublicKeyRetrieval: true,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,

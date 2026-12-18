@@ -6,6 +6,7 @@ import SearchInput from './SearchInput';
 
 interface Props {
     onUnauthorized: () => void;
+    canDelete: boolean;
 }
 
 type Filter = 'all' | RequestStatus;
@@ -26,7 +27,7 @@ const formatDateTime = (iso: string) =>
         minute: '2-digit'
     });
 
-export default function RequestsPanel({ onUnauthorized }: Props) {
+export default function RequestsPanel({ onUnauthorized, canDelete }: Props) {
     const [items, setItems] = useState<PrayerRequest[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -184,23 +185,25 @@ export default function RequestsPanel({ onUnauthorized }: Props) {
                             >
                                 {item.status === 'new' ? 'Отметить обработанной' : 'Вернуть в новые'}
                             </button>
-                            <button
-                                type="button"
-                                className="btn danger small"
-                                onClick={() => {
-                                    setDeleteError('');
-                                    setToDelete(item);
-                                }}
-                            >
-                                Удалить
-                            </button>
+                            {canDelete && (
+                                <button
+                                    type="button"
+                                    className="btn danger small"
+                                    onClick={() => {
+                                        setDeleteError('');
+                                        setToDelete(item);
+                                    }}
+                                >
+                                    Удалить
+                                </button>
+                            )}
                         </div>
                     </li>
                 ))}
             </ul>
 
             <ConfirmDialog
-                open={toDelete !== null}
+                open={canDelete && toDelete !== null}
                 title="Удалить записку?"
                 description="Записка будет удалена навсегда. Это действие нельзя отменить."
                 confirmLabel={deleteError ? 'Повторить' : 'Удалить'}

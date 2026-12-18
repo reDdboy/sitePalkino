@@ -1,14 +1,16 @@
 import { FormEvent, useState } from 'react';
 import { api, errorMessage } from '../api';
+import type { AuthUser } from '../types';
 import ThemeToggle from './ThemeToggle';
 import { Button, Input, Label, TextField } from '@heroui/react';
 import { Eye, EyeOff } from 'lucide-react';
 
 interface Props {
-    onSuccess: () => void;
+    onSuccess: (user: AuthUser) => void;
 }
 
 export default function Login({ onSuccess }: Props) {
+    const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
@@ -19,8 +21,8 @@ export default function Login({ onSuccess }: Props) {
         setBusy(true);
         setError('');
         try {
-            await api.login(password);
-            onSuccess();
+            const result = await api.login(username.trim(), password);
+            onSuccess({ username: result.username, role: result.role });
         } catch (e) {
             setError(errorMessage(e));
             setBusy(false);
@@ -36,22 +38,43 @@ export default function Login({ onSuccess }: Props) {
             <form className="card login" onSubmit={submit}>
                 <h1 className="login__title">Вход</h1>
                 <p className="muted login__hint">
-                    Введите пароль администратора, чтобы войти в панель администратора.
+                    Введите логин и пароль, чтобы войти в панель управления сайтом.
                 </p>
+
+                <TextField
+                    name="username"
+                    value={username}
+                    onChange={setUsername}
+                    isRequired
+                    autoFocus
+                    style={{
+                        width: '100%',
+                        marginTop: 16,
+                        marginBottom: 8,
+                        gap: 4
+                    }}
+                >
+                    <Label>Логин</Label>
+                    <Input
+                        placeholder="Введите логин"
+                        autoComplete="username"
+                        style={{ width: '100%' }}
+                    />
+                </TextField>
 
                 <TextField
                     name="password"
                     value={password}
                     onChange={setPassword}
                     isRequired
-                    autoFocus
                     style={{
                         width: '100%',
-                        marginTop: 16,
+                        marginTop: 8,
                         marginBottom: 16,
-                        gap: 8
+                        gap: 4
                     }}
                 >
+                    <Label>Пароль</Label>
 
                     <div style={{ position: 'relative', width: '100%', display: 'flex', alignItems: 'center', gap: 8 }}>
                         <Input
@@ -83,7 +106,11 @@ export default function Login({ onSuccess }: Props) {
 
                 {error && <div className="alert error">{error}</div>}
 
-                <button type="submit" className="btn primary login__submit" disabled={busy || !password}>
+                <button
+                    type="submit"
+                    className="btn primary login__submit"
+                    disabled={busy || !username.trim() || !password}
+                >
                     {busy ? 'Входим…' : 'Войти'}
                 </button>
             </form>

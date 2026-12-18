@@ -5,7 +5,7 @@
     "description": "API сайта храма (новости, расписание) и сборка админ-панели",
     "main": "src/server.js",
     "engines": {
-        "node": ">=20"
+        "node": ">=22"
     },
     "scripts": {
         "start": "node src/server.js",
@@ -16,21 +16,29 @@
         "admin:dev": "npm --prefix admin-panel run dev",
         "admin:build": "npm --prefix admin-panel run build",
         "admin:watch": "npm --prefix admin-panel run watch",
-        "build": "npm run admin:install && npm run admin:build"
+        "build": "npm run admin:install && npm run admin:build",
+        "db:migrate": "node src/db/migrate.js",
+        "user:create": "node src/db/createUser.js"
     },
     "dependencies": {
+        "bcrypt": "^6.0.0",
         "cors": "^2.8.5",
         "dotenv": "^16.4.5",
         "express": "^4.21.0",
+        "express-mysql-session": "^3.0.3",
         "express-rate-limit": "^7.4.0",
         "express-session": "^1.18.0",
+        "file-type": "^22.4.0",
         "helmet": "^7.1.0",
+        "lucide-react": "^0.469.0",
         "memorystore": "^1.6.8",
         "multer": "^2.4.0",
-        "mysql2": "^3.11.0",
-        "lucide-react": "^0.469.0"
+        "mysql2": "^3.27.0"
     },
     "devDependencies": {
         "supertest": "^7.0.0"
+    },
+    "overrides": {
+        "mysql2": "$mysql2"
     }
 }

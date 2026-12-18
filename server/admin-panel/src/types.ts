@@ -88,3 +88,39 @@ export interface PrayerRequest {
     status: RequestStatus;
     createdAt: string; // ISO
 }
+
+export interface AuditEntry {
+    id: number;
+    adminId: string;
+    action: string;
+    entity: string;
+    entityId: string | null;
+    payload: unknown;
+    createdAt: string | null;
+}
+
+export type AdminRole = 'admin' | 'editor';
+
+export interface AuthUser {
+    username: string;
+    role: AdminRole;
+}
+
+export interface UserItem {
+    id: number;
+    username: string;
+    role: AdminRole;
+    is_active: boolean;
+    created_at: string | null;
+}
+
+export interface UserCreateInput {
+    username: string;
+    password: string;
+    role: AdminRole;
+}
+
+export interface UserUpdateInput {
+    role?: AdminRole;
+    password?: string;
+}

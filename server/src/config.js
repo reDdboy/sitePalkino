@@ -20,6 +20,11 @@ const config = {
         .split(',')
         .map((item) => item.trim())
         .filter(Boolean),
+    // Дополнительные Origin сайта, которым разрешены мутирующие запросы (CSRF-whitelist)
+    siteOrigins: (env.SITE_ORIGIN || '')
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
     trustProxy: env.TRUST_PROXY ? Number(env.TRUST_PROXY) || env.TRUST_PROXY : false,
     uploadDir: env.UPLOAD_DIR ? path.resolve(env.UPLOAD_DIR) : path.join(__dirname, '..', 'uploads'),
     maxUploadBytes: Number(env.MAX_UPLOAD_MB || 5) * 1024 * 1024,

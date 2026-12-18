@@ -10,6 +10,7 @@ FROM node:22-alpine AS admin-builder
 WORKDIR /admin
 COPY admin-panel/package.json admin-panel/package-lock.json ./
 RUN npm ci
+ENV NODE_ENV=production
 COPY admin-panel/ ./
 RUN npm run build
 

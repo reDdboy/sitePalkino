@@ -9,6 +9,7 @@ process.env.NODE_ENV = 'test';
 process.env.DB_ENABLED = 'false';
 process.env.ADMIN_PASSWORD = 'test-password';
 process.env.SESSION_SECRET = 'test-secret';
+process.env.EDITOR_PASSWORD = 'test-editor-password';
 process.env.UPLOAD_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'palkino-uploads-'));
 
 const request = require('supertest');
@@ -22,7 +23,9 @@ const PNG = Buffer.from(
 
 async function adminAgent() {
     const agent = request.agent(app);
-    const response = await agent.post('/api/admin/login').send({ password: 'test-password' });
+    const response = await agent
+        .post('/api/admin/login')
+        .send({ username: 'admin', password: 'test-password' });
     assert.equal(response.status, 200);
     return agent;
 }
@@ -125,8 +128,15 @@ test('админские методы без входа -> 401', async () => {
 });
 
 test('вход: неверный пароль, успешный вход, сессия, выход', async () => {
-    const wrong = await request(app).post('/api/admin/login').send({ password: 'nope' });
+    const wrong = await request(app)
+        .post('/api/admin/login')
+        .send({ username: 'admin', password: 'nope' });
     assert.equal(wrong.status, 401);
+
+    const wrongLogin = await request(app)
+        .post('/api/admin/login')
+        .send({ username: 'nobody', password: 'test-password' });
+    assert.equal(wrongLogin.status, 401);
 
     const missing = await request(app).post('/api/admin/login').send({});
     assert.equal(missing.status, 401);
@@ -134,8 +144,17 @@ test('вход: неверный пароль, успешный вход, сес
     const agent = request.agent(app);
     assert.equal((await agent.get('/api/admin/session')).body.authenticated, false);
 
-    assert.equal((await agent.post('/api/admin/login').send({ password: 'test-password' })).status, 200);
-    assert.equal((await agent.get('/api/admin/session')).body.authenticated, true);
+    const login = await agent
+        .post('/api/admin/login')
+        .send({ username: 'admin', password: 'test-password' });
+    assert.equal(login.status, 200);
+    assert.equal(login.body.username, 'admin');
+    assert.equal(login.body.role, 'admin');
+
+    const session = await agent.get('/api/admin/session');
+    assert.equal(session.body.authenticated, true);
+    assert.equal(session.body.username, 'admin');
+    assert.equal(session.body.role, 'admin');
     assert.equal((await agent.get('/api/admin/news')).status, 200);
 
     assert.equal((await agent.post('/api/admin/logout')).status, 200);
@@ -143,7 +162,165 @@ test('вход: неверный пароль, успешный вход, сес
     assert.equal((await agent.get('/api/admin/news')).status, 401);
 });
 
+test('роли: editor создаёт и редактирует, но не удаляет; admin удаляет; аудит пишет admin_id', async () => {
+    const editor = request.agent(app);
+    const admin = await adminAgent();
+
+    const login = await editor
+        .post('/api/admin/login')
+        .send({ username: 'editor', password: 'test-editor-password' });
+    assert.equal(login.status, 200);
+    assert.equal(login.body.role, 'editor');
+
+    const editorSession = await editor.get('/api/admin/session');
+    assert.equal(editorSession.body.authenticated, true);
+    assert.equal(editorSession.body.username, 'editor');
+    assert.equal(editorSession.body.role, 'editor');
+
+    const created = await editor.post('/api/admin/news').send(validNews({ title: 'Новость редактора' }));
+    assert.equal(created.status, 201);
+    assert.ok(created.body.id);
+
+    const updated = await editor
+        .put(`/api/admin/news/${created.body.id}`)
+        .send({ title: 'Новость редактора (изм.)' });
+    assert.equal(updated.status, 200);
+
+    const denied = await editor.delete(`/api/admin/news/${created.body.id}`);
+    assert.equal(denied.status, 403);
+    assert.equal(denied.body.error, 'Недостаточно прав');
+
+    const stillThere = await request(app).get(`/api/news/${created.body.id}`);
+    assert.equal(stillThere.status, 200);
+
+    const deleted = await admin.delete(`/api/admin/news/${created.body.id}`);
+    assert.equal(deleted.status, 200);
+
+    const audit = await admin.get('/api/admin/audit?limit=20');
+    assert.equal(audit.status, 200);
+    const createEntry = audit.body.find(
+        (entry) => entry.action === 'create' && entry.entity === 'news' && entry.entityId === String(created.body.id)
+    );
+    assert.ok(createEntry);
+    assert.equal(createEntry.adminId, '2', 'create записан на editor (id=2)');
+    const deleteEntry = audit.body.find(
+        (entry) => entry.action === 'delete' && entry.entity === 'news' && entry.entityId === String(created.body.id)
+    );
+    assert.ok(deleteEntry);
+    assert.equal(deleteEntry.adminId, '1', 'delete записан на admin (id=1)');
+
+    assert.equal((await request(app).get('/api/admin/audit')).status, 401);
+});
+
 // ---------- Новости ----------
+
+test('пользователи: роли, деактивация, сессии и аудит', async () => {
+    const admin = await adminAgent();
+
+    const list = await admin.get('/api/admin/users');
+    assert.equal(list.status, 200);
+    const adminEntry = list.body.find((user) => user.username === 'admin');
+    assert.ok(adminEntry);
+    assert.equal(adminEntry.role, 'admin');
+    assert.equal(adminEntry.is_active, true);
+    assert.ok(adminEntry.created_at);
+
+    const created = await admin
+        .post('/api/admin/users')
+        .send({ username: 'neweditor', password: 'EditorPass1', role: 'editor' });
+    assert.equal(created.status, 201);
+    assert.equal(created.body.username, 'neweditor');
+    assert.equal(created.body.role, 'editor');
+    assert.equal(created.body.is_active, true);
+    const userId = created.body.id;
+
+    const duplicate = await admin
+        .post('/api/admin/users')
+        .send({ username: 'neweditor', password: 'EditorPass1', role: 'editor' });
+    assert.equal(duplicate.status, 409);
+
+    const noDigit = await admin
+        .post('/api/admin/users')
+        .send({ username: 'weak1', password: 'abcdefgh', role: 'editor' });
+    assert.equal(noDigit.status, 400);
+
+    const tooShort = await admin
+        .post('/api/admin/users')
+        .send({ username: 'weak2', password: 'Ab1', role: 'editor' });
+    assert.equal(tooShort.status, 400);
+
+    const newEditor = request.agent(app);
+    const editorLogin = await newEditor
+        .post('/api/admin/login')
+        .send({ username: 'neweditor', password: 'EditorPass1' });
+    assert.equal(editorLogin.status, 200);
+    assert.equal(editorLogin.body.role, 'editor');
+
+    const editorCannotCreate = await newEditor
+        .post('/api/admin/users')
+        .send({ username: 'blocked', password: 'EditorPass1', role: 'editor' });
+    assert.equal(editorCannotCreate.status, 403);
+    assert.equal(editorCannotCreate.body.error, 'Недостаточно прав');
+
+    const promoted = await admin.put(`/api/admin/users/${userId}`).send({ role: 'admin' });
+    assert.equal(promoted.status, 200);
+    assert.equal(promoted.body.role, 'admin');
+
+    const promotedSession = await newEditor.get('/api/admin/session');
+    assert.equal(promotedSession.status, 200);
+    assert.equal(promotedSession.body.role, 'admin');
+    assert.equal((await newEditor.get('/api/admin/users')).status, 200);
+
+    const demoted = await admin.put(`/api/admin/users/${userId}`).send({ role: 'editor' });
+    assert.equal(demoted.status, 200);
+    assert.equal(demoted.body.role, 'editor');
+
+    const lastAdmin = await admin.put('/api/admin/users/1').send({ role: 'editor' });
+    assert.equal(lastAdmin.status, 400);
+
+    const selfDeactivate = await admin.delete('/api/admin/users/1');
+    assert.equal(selfDeactivate.status, 400);
+
+    const passwordChanged = await admin
+        .put(`/api/admin/users/${userId}`)
+        .send({ password: 'NewPass456' });
+    assert.equal(passwordChanged.status, 200);
+    assert.equal(passwordChanged.body.role, 'editor');
+
+    const oldPassword = await request(app)
+        .post('/api/admin/login')
+        .send({ username: 'neweditor', password: 'EditorPass1' });
+    assert.equal(oldPassword.status, 401);
+    const newPassword = await request(app)
+        .post('/api/admin/login')
+        .send({ username: 'neweditor', password: 'NewPass456' });
+    assert.equal(newPassword.status, 200);
+
+    const sessionBeforeDeactivate = await newEditor.get('/api/admin/session');
+    assert.equal(sessionBeforeDeactivate.status, 200);
+
+    const deactivated = await admin.delete(`/api/admin/users/${userId}`);
+    assert.equal(deactivated.status, 200);
+    assert.equal(deactivated.body.user.is_active, false);
+
+    assert.equal((await newEditor.get('/api/admin/session')).status, 401);
+    assert.equal((await newEditor.get('/api/admin/users')).status, 401);
+    const inactiveLogin = await request(app)
+        .post('/api/admin/login')
+        .send({ username: 'neweditor', password: 'NewPass456' });
+    assert.equal(inactiveLogin.status, 401);
+
+    const audit = await admin.get('/api/admin/audit?limit=50');
+    assert.equal(audit.status, 200);
+    const userEntries = audit.body.filter((entry) => entry.entity === 'user');
+    assert.ok(userEntries.some((entry) => entry.action === 'create' && entry.entityId === String(userId)));
+    assert.ok(userEntries.some((entry) => entry.action === 'update' && entry.entityId === String(userId)));
+    assert.ok(
+        userEntries.some((entry) => entry.action === 'deactivate' && entry.entityId === String(userId))
+    );
+    assert.ok(userEntries.every((entry) => entry.adminId === '1'));
+    assert.ok(!JSON.stringify(audit.body).includes('NewPass456'), 'пароли не попадают в аудит');
+});
 
 test('новости: создать, прочитать, изменить, удалить', async () => {
     const agent = await adminAgent();

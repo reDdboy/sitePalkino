@@ -1,10 +1,15 @@
 import type {
+    AdminRole,
+    AuditEntry,
     NewsInput,
     NewsItem,
     PageInput,
     PageItem,
     PrayerRequest,
     RequestStatus,
+    UserCreateInput,
+    UserItem,
+    UserUpdateInput,
     ScheduleEntry,
     ScheduleImportResult,
     ScheduleInput
@@ -60,8 +65,15 @@ const json = (method: string, body?: unknown): RequestInit => ({
 });
 
 export const api = {
-    session: () => request<{ authenticated: boolean }>('/api/admin/session'),
-    login: (password: string) => request<{ ok: true }>('/api/admin/login', json('POST', { password })),
+    session: () =>
+        request<{ authenticated: boolean; username?: string; role?: AdminRole }>(
+            '/api/admin/session'
+        ),
+    login: (username: string, password: string) =>
+        request<{ ok: true; username: string; role: AdminRole }>(
+            '/api/admin/login',
+            json('POST', { username, password })
+        ),
     logout: () => request<{ ok: true }>('/api/admin/logout', json('POST')),
 
     listNews: () => request<NewsItem[]>('/api/admin/news'),
@@ -88,6 +100,16 @@ export const api = {
         request<PrayerRequest>(`/api/admin/requests/${id}`, json('PUT', { status })),
     deleteRequest: (id: number) =>
         request<{ deleted: true }>(`/api/admin/requests/${id}`, json('DELETE')),
+
+    listAudit: (limit = 100) => request<AuditEntry[]>(`/api/admin/audit?limit=${limit}`),
+
+    listUsers: () => request<UserItem[]>('/api/admin/users'),
+    createUser: (input: UserCreateInput) =>
+        request<UserItem>('/api/admin/users', json('POST', input)),
+    updateUser: (id: number, input: UserUpdateInput) =>
+        request<UserItem>(`/api/admin/users/${id}`, json('PUT', input)),
+    deactivateUser: (id: number) =>
+        request<{ deactivated: true; user: UserItem }>(`/api/admin/users/${id}`, json('DELETE')),
 
     /** Загружает картинки и возвращает их адреса вида /uploads/xxxx.jpg */
     async upload(files: File[]): Promise<string[]> {

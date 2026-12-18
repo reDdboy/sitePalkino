@@ -10,6 +10,7 @@ import SearchInput from './SearchInput';
 
 interface Props {
     onUnauthorized: () => void;
+    canDelete: boolean;
 }
 
 type ScheduleRoute = { view: 'list' } | { view: 'new' } | { view: 'edit'; date: string } | { view: 'delete'; date: string };
@@ -107,7 +108,7 @@ function parseScheduleImport(text: string): ScheduleInput[] {
     });
 }
 
-export default function SchedulePanel({ onUnauthorized }: Props) {
+export default function SchedulePanel({ onUnauthorized, canDelete }: Props) {
     const path = usePath();
     const route = useMemo(() => parseScheduleRoute(path), [path]);
 
@@ -303,13 +304,15 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
                             >
                                 Изменить
                             </button>
-                            <button
-                                type="button"
-                                className="btn danger small"
-                                onClick={() => navigate(`/schedule/${entry.id}/delete`, { replace: true })}
-                            >
-                                Удалить
-                            </button>
+                            {canDelete && (
+                                <button
+                                    type="button"
+                                    className="btn danger small"
+                                    onClick={() => navigate(`/schedule/${entry.id}/delete`, { replace: true })}
+                                >
+                                    Удалить
+                                </button>
+                            )}
                         </div>
                     </li>
                 ))}
@@ -329,7 +332,7 @@ export default function SchedulePanel({ onUnauthorized }: Props) {
             />
 
             <DeleteScheduleModal
-                item={route.view === 'delete' ? deleteTarget : null}
+                item={route.view === 'delete' && canDelete ? deleteTarget : null}
                 onClose={() => navigate('/schedule', { replace: true })}
                 onDeleted={handleDeleted}
                 onUnauthorized={onUnauthorized}

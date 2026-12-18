@@ -10,6 +10,7 @@ import { ArrowUpRight, BookImage, Eye } from 'lucide-react';
 
 interface Props {
     onUnauthorized: () => void;
+    canDelete: boolean;
 }
 
 type NewsRoute =
@@ -38,7 +39,7 @@ const formatDate = (iso: string) =>
         year: 'numeric'
     });
 
-export default function NewsPanel({ onUnauthorized }: Props) {
+export default function NewsPanel({ onUnauthorized, canDelete }: Props) {
     const path = usePath();
     const route = useMemo(() => parseNewsRoute(path), [path]);
 
@@ -230,13 +231,15 @@ export default function NewsPanel({ onUnauthorized }: Props) {
                                 >
                                     Изменить
                                 </button>
-                                <button
-                                    type="button"
-                                    className="btn danger small"
-                                    onClick={() => navigate(`/news/${item.id}/delete`, { replace: true })}
-                                >
-                                    Удалить
-                                </button>
+                                {canDelete && (
+                                    <button
+                                        type="button"
+                                        className="btn danger small"
+                                        onClick={() => navigate(`/news/${item.id}/delete`, { replace: true })}
+                                    >
+                                        Удалить
+                                    </button>
+                                )}
                             </div>
                         </div>
                     </li>
@@ -244,7 +247,7 @@ export default function NewsPanel({ onUnauthorized }: Props) {
             </ul>
 
             <DeleteNewsModal
-                item={route.view === 'delete' ? target : null}
+                item={route.view === 'delete' && canDelete ? target : null}
                 onClose={() => navigate('/news', { replace: true })}
                 onDeleted={handleDeleted}
                 onUnauthorized={onUnauthorized}

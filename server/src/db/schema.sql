@@ -68,3 +68,28 @@ CREATE TABLE IF NOT EXISTS prayer_requests (
   created_at DATETIME NOT NULL,
   INDEX idx_requests_status (status, created_at)
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Журнал действий администратора (аудит изменений в админ-панели).
+CREATE TABLE IF NOT EXISTS audit_log (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  admin_id VARCHAR(128) NOT NULL,
+  action VARCHAR(32) NOT NULL,
+  entity VARCHAR(64) NOT NULL,
+  entity_id VARCHAR(255) NULL,
+  payload LONGTEXT NULL,
+  created_at DATETIME NOT NULL,
+  INDEX idx_audit_created (created_at),
+  INDEX idx_audit_entity (entity, entity_id)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- Учётные записи админ-панели с ролями (см. также migrations/002_users.sql).
+CREATE TABLE IF NOT EXISTS users (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(64) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin','editor') NOT NULL DEFAULT 'editor',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_users_username (username)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

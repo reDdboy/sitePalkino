@@ -1,10 +1,10 @@
 // Создаёт базу и таблицы, при первом запуске заполняет примерами.
 // Запуск: npm run db:init            (с примерами)
 //         npm run db:init -- --no-seed (только таблицы)
-const fs = require('fs');
-const path = require('path');
+const bcrypt = require('bcrypt');
 const mysql = require('mysql2/promise');
 const config = require('../config');
+const { applyMigrations } = require('./migrate');
 const { news } = require('../data/news');
 const { schedule } = require('../data/schedule');
 const { temple } = require('../data/temple');
@@ -24,6 +24,7 @@ async function main() {
         port,
         user,
         password,
+        allowPublicKeyRetrieval: true,
         charset: 'utf8mb4',
         multipleStatements: true
     });
@@ -37,8 +38,23 @@ async function main() {
             );
         }
         await connection.query(`USE \`${database}\``);
-        await connection.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
+        await applyMigrations(connection);
         console.log(`Таблицы в базе "${database}" готовы`);
+
+        // Заводим администратора из env при первом запуске. Пароль в БД — только хеш.
+        const [adminRows] = await connection.query(
+            "SELECT id FROM users WHERE username = 'admin' LIMIT 1"
+        );
+        if (!adminRows.length) {
+            const hash = await bcrypt.hash(config.adminPassword, 12);
+            await connection.query(
+                "INSERT INTO users (username, password_hash, role) VALUES ('admin', ?, 'admin')",
+                [hash]
+            );
+            console.log('Пользователь admin создан.');
+        } else {
+            console.log('Пользователь admin уже существует — не меняю пароль.');
+        }
 
         // Страницы добавляем отдельно от seed-флага: в уже существующей базе
         // таблицы pages могло не быть. Существующие тексты не перезаписываем.
