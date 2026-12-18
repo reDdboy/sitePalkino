@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
+import FallbackImage from '../components/FallbackImage'
 import { Clock, Phone, MapPin } from 'lucide-react'
 
 const CHURCHES = [
@@ -87,7 +87,7 @@ export default function Contacts() {
             <section className="grid gap-8 lg:grid-cols-2">
                 <div className="space-y-6">
                     <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
-                        <Image
+                        <FallbackImage
                             src={current.image}
                             alt={current.name}
                             fill

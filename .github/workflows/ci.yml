@@ -1,0 +1,179 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: palkino_test
+          MYSQL_USER: palkino
+          MYSQL_PASSWORD: palkino_test_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -u root --password=root"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      DB_ENABLED: 'true'
+      DB_HOST: '127.0.0.1'
+      DB_PORT: '3306'
+      DB_USER: 'palkino'
+      DB_PASSWORD: 'palkino_test_password'
+      DB_NAME: 'palkino_test'
+      DB_SKIP_CREATE: 'true'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            server/node_modules
+            server/admin-panel/node_modules
+          key: ${{ runner.os }}-node22-${{ hashFiles('package-lock.json', 'server/package-lock.json', 'server/admin-panel/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-node22-
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install server dependencies
+        working-directory: server
+        run: npm ci
+
+      - name: Install admin-panel dependencies
+        working-directory: server/admin-panel
+        run: npm ci
+
+      - name: Audit dependencies (High/Critical must fail)
+        run: |
+          npm audit --audit-level=high
+          (cd server && npm audit --audit-level=high)
+          (cd server/admin-panel && npm audit --audit-level=high)
+
+      - name: Run migrations on clean database
+        working-directory: server
+        run: npm run db:migrate
+
+      - name: Run API tests
+        run: npm --prefix server test
+
+      - name: TypeScript check
+        run: |
+          npx tsc --noEmit
+          (cd server/admin-panel && npx tsc --noEmit)
+
+      - name: Build Next.js
+        env:
+          NODE_ENV: production
+        run: npm run build
+
+      - name: Build admin panel
+        working-directory: server/admin-panel
+        env:
+          NODE_ENV: production
+        run: npm run build
+
+      - name: Smoke test API and web
+        env:
+          NODE_ENV: production
+          ADMIN_PASSWORD: ci-admin-password
+          SESSION_SECRET: ci-session-secret
+          REVALIDATE_SECRET: ci-revalidate-secret
+          API_URL: http://127.0.0.1:3001
+          NEXT_PUBLIC_API_URL: http://localhost:3001
+        run: |
+          set -euo pipefail
+
+          cleanup() {
+            if [ -n "${NEXT_PID:-}" ]; then kill "$NEXT_PID" 2>/dev/null || true; fi
+            if [ -n "${API_PID:-}" ]; then kill "$API_PID" 2>/dev/null || true; fi
+            wait 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          fail() {
+            echo "$1"
+            echo "--- API log ---"
+            cat /tmp/api.log 2>/dev/null || true
+            echo "--- Next log ---"
+            cat /tmp/next.log 2>/dev/null || true
+            exit 1
+          }
+
+          mkdir -p .next/standalone/.next
+          cp -R public .next/standalone/public
+          cp -R .next/static .next/standalone/.next/static
+
+          PORT=3000 HOSTNAME=127.0.0.1 node .next/standalone/server.js > /tmp/next.log 2>&1 &
+          NEXT_PID=$!
+
+          PORT=3001 node server/src/server.js > /tmp/api.log 2>&1 &
+          API_PID=$!
+
+          API_READY=0
+          WEB_READY=0
+          for i in $(seq 1 60); do
+            if [ "$API_READY" = 0 ] && curl -fsS http://localhost:3001/api/health >/dev/null 2>&1; then
+              API_READY=1
+            fi
+            if [ "$WEB_READY" = 0 ] && curl -fsS -o /dev/null http://localhost:3000/ 2>/dev/null; then
+              WEB_READY=1
+            fi
+            if [ "$API_READY" = 1 ] && [ "$WEB_READY" = 1 ]; then break; fi
+            sleep 1
+          done
+          [ "$API_READY" = 1 ] || fail "API did not become ready"
+          [ "$WEB_READY" = 1 ] || fail "Web did not become ready"
+
+          curl -sSI http://localhost:3000/ > /tmp/headers.txt
+          grep -qi '^x-frame-options:' /tmp/headers.txt || fail "Missing X-Frame-Options"
+          grep -qi '^x-content-type-options:' /tmp/headers.txt || fail "Missing X-Content-Type-Options"
+          grep -qi '^referrer-policy:' /tmp/headers.txt || fail "Missing Referrer-Policy"
+          grep -qi '^content-security-policy:' /tmp/headers.txt || fail "Missing Content-Security-Policy"
+          if grep -i '^content-security-policy:' /tmp/headers.txt | grep -qi 'unsafe-eval'; then
+            fail "CSP contains unsafe-eval in production"
+          fi
+
+          LOGIN_CODE=$(curl -sS -o /tmp/login.json -w '%{http_code}' -X POST http://localhost:3001/api/admin/login \
+            -H 'Content-Type: application/json' \
+            -H 'Origin: http://localhost:3001' \
+            --data '{"username":"admin","password":"wrong-password"}')
+          [ "$LOGIN_CODE" = "401" ] || fail "Login with wrong password returned $LOGIN_CODE (expected 401)"
+
+          SESSION_CODE=$(curl -sS -o /tmp/session.json -w '%{http_code}' http://localhost:3001/api/admin/session)
+          [ "$SESSION_CODE" = "401" ] || fail "Session without auth returned $SESSION_CODE (expected 401)"
+
+          DELETE_CODE=$(curl -sS -o /tmp/delete.json -w '%{http_code}' -X DELETE http://localhost:3001/api/admin/news/1 \
+            -H 'Origin: http://localhost:3001')
+          [ "$DELETE_CODE" = "401" ] || fail "Delete without auth returned $DELETE_CODE (expected 401)"
+
+          NEWS_CODE=$(curl -sS -o /tmp/news.json -w '%{http_code}' http://localhost:3001/api/news)
+          [ "$NEWS_CODE" = "200" ] || fail "GET /api/news returned $NEWS_CODE (expected 200)"
+
+          echo "Smoke test passed."

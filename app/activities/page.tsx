@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import FallbackImage from "../components/FallbackImage";
 import { getPage, mediaUrl } from "../lib/api";
 import Container from "../components/ui/Container";
 
@@ -46,7 +46,7 @@ function ActivityBlockCard({ block, reverse }: { block: ActivityBlock; reverse: 
             <div className={reverse ? "flex flex-col md:flex-row-reverse" : "flex flex-col md:flex-row"}>
                 {imageUrl ? (
                     <div className="relative w-full md:w-1/2 aspect-[4/3] overflow-hidden rounded-2xl border border-line">
-                        <Image
+                        <FallbackImage
                             src={imageUrl}
                             alt={block.title || "Блок деятельности"}
                             fill
@@ -92,7 +92,7 @@ export default async function Activities() {
                 <div className="mx-auto max-w-3xl rounded-2xl border border-line bg-surface p-6 md:p-8">
                     {image && (
                         <div className="relative mb-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-line">
-                            <Image src={image} alt={page?.title || "Деятельность прихода"} fill unoptimized className="object-cover" />
+                            <FallbackImage src={image} alt={page?.title || "Деятельность прихода"} fill unoptimized className="object-cover" />
                         </div>
                     )}
 

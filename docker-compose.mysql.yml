@@ -9,7 +9,7 @@ services:
       DB_HOST: db
       DB_PORT: "3306"
       DB_USER: palkino
-      DB_PASSWORD: ${MYSQL_PASSWORD:-palkino}
+      DB_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
       DB_NAME: palkino
       # Базу создаёт mysql-контейнер через MYSQL_DATABASE.
       DB_SKIP_CREATE: "true"
@@ -28,8 +28,8 @@ services:
     environment:
       MYSQL_DATABASE: palkino
       MYSQL_USER: palkino
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-palkino}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:

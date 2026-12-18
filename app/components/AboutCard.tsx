@@ -1,5 +1,5 @@
 import Link from "next/link"
-import Image from "next/image"
+import FallbackImage from "./FallbackImage"
 import { ChevronRight } from "lucide-react"
 
 export default function AboutCard({ limit = false }: { limit?: boolean }) {
@@ -23,7 +23,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/about/main.jpg",
+            image: "/hram.jpg",
             imageAlt: "Церковь Николо-Дор",
         },
         {
@@ -50,7 +50,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/about/2.jpg",
+            image: "/hram.jpg",
             imageAlt: "Резьба и иконостас",
         },
         {
@@ -73,7 +73,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/about/3.jpg",
+            image: "/hram.jpg",
             imageAlt: "Церковь в годы советской власти",
         },
         {
@@ -94,7 +94,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/news/4/main.jpg",
+            image: "/hram.jpg",
             imageAlt: "Колокольня церкви",
         },
         {
@@ -119,7 +119,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/news/5/main.jpg",
+            image: "/hram.jpg",
             imageAlt: "Разрушение колокольни",
         },
         {
@@ -143,7 +143,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/news/6/main.jpg",
+            image: "/hram.jpg",
             imageAlt: "Руины церкви",
         },
         {
@@ -167,7 +167,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/news/7/main.jpg",
+            image: "/hram.jpg",
             imageAlt: "Новая церковь Серафима Саровского",
         },
     ]
@@ -197,7 +197,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     >
                         {/* Блок с фото */}
                         <div className="relative w-full md:w-1/2 h-64 md:h-80 rounded-[12px] overflow-hidden shadow-lg flex-shrink-0">
-                            <Image
+                            <FallbackImage
                                 src={block.image}
                                 alt={block.imageAlt}
                                 fill
@@ -224,11 +224,8 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
             {limit ? shortText : renderFullHistory()}
 
             {limit && (
-                <Link href="/about" className="inline-block mt-12 text-brand hover:underline display-flex flex-row items-center gap-1" style={{
-                    display: "flex",
-                    alignItems: "center"
-                }}>
-                    Подробнее о храме <ChevronRight style={{ width: "20px", height: "20px" }} />
+                <Link href="/about" className="mt-12 text-brand hover:underline flex items-center gap-1">
+                    Подробнее о храме <ChevronRight className="w-5 h-5" />
                 </Link>
             )}
         </div>

@@ -37,9 +37,8 @@ export default function ThemeToggle() {
                             disabled={!mounted}
                             onClick={() => setTheme(item.value)}
                             aria-pressed={active}
-                            style={{ fontSize: '12px' }}
                             className={`
-                                flex-1 px-2.5 py-2 rounded-lg py-[6px]
+                                flex-1 px-2.5 py-2 rounded-lg py-[6px] text-[12px]
                                 sm:text-base font-medium
                                 whitespace-nowrap
                                 transition-colors duration-200

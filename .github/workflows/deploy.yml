@@ -1,0 +1,186 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Целевое окружение'
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+      confirm:
+        description: 'Подтверждаю деплой'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  ci-gate:
+    if: ${{ inputs.confirm == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Ensure CI is green for current commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          conclusion=$(gh run list \
+            --repo "${{ github.repository }}" \
+            --workflow ci.yml \
+            --commit "${{ github.sha }}" \
+            --limit 1 \
+            --json conclusion \
+            --jq '.[0].conclusion // ""')
+          if [ "$conclusion" != "success" ]; then
+            echo "CI для коммита ${{ github.sha }} не завершён успешно (conclusion=${conclusion:-none}). Деплой остановлен."
+            exit 1
+          fi
+
+  deploy:
+    needs: ci-gate
+    if: ${{ inputs.confirm == true }}
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.environment }}
+    env:
+      IMAGE_NAME: palkino-api
+      REGISTRY: ${{ secrets.REGISTRY }}
+      REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+      REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build API and admin panel Docker image
+        run: |
+          set -euo pipefail
+          docker build \
+            -f server/Dockerfile \
+            -t "${IMAGE_NAME}:${{ github.sha }}" \
+            server
+          # Админ-панель собирается в стадии admin-builder серверного Dockerfile
+          # и включается в итоговый образ API.
+
+      - name: Log in to container registry (optional)
+        if: env.REGISTRY != '' && env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
+        run: |
+          set -euo pipefail
+          echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
+
+      - name: Push image (optional)
+        if: env.REGISTRY != '' && env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
+        run: |
+          set -euo pipefail
+          docker tag "${IMAGE_NAME}:${{ github.sha }}" "${REGISTRY}/${IMAGE_NAME}:${{ github.sha }}"
+          docker tag "${IMAGE_NAME}:${{ github.sha }}" "${REGISTRY}/${IMAGE_NAME}:latest"
+          docker push "${REGISTRY}/${IMAGE_NAME}:${{ github.sha }}"
+          docker push "${REGISTRY}/${IMAGE_NAME}:latest"
+
+      - name: Setup Node.js 22 for migrations
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Apply database migrations
+        working-directory: server
+        env:
+          DB_ENABLED: 'true'
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_SKIP_CREATE: 'true'
+        run: |
+          set -euo pipefail
+          npm ci --omit=dev
+          npm run db:migrate
+
+      - name: Deploy to server (placeholder)
+        if: env.DEPLOY_HOST != '' && env.DEPLOY_USER != '' && env.DEPLOY_SSH_KEY != ''
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          set -euo pipefail
+          # В репозитории нет готового сценария удалённой выкладки Docker-образа.
+          # Здесь должен быть ssh/scp или pull образа из registry + docker compose up -d.
+          echo "Деплой-заглушка: цель ${DEPLOY_USER}@${DEPLOY_HOST}, окружение ${{ inputs.environment }}, путь ${DEPLOY_PATH:-/opt/palkino}."
+          echo "Образ ${IMAGE_NAME}:${{ github.sha }} собран; добавьте команды выкладки для реального деплоя."
+
+      - name: Deploy skipped (secrets not configured)
+        if: env.DEPLOY_HOST == '' || env.DEPLOY_USER == '' || env.DEPLOY_SSH_KEY == ''
+        run: |
+          echo "Секреты DEPLOY_HOST/DEPLOY_USER/DEPLOY_SSH_KEY не заданы — деплой пропущен (заглушка)."
+
+      - name: Smoke test after deploy
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+
+          ENVIRONMENT="${{ inputs.environment }}"
+          if [ -n "${SITE_URL:-}" ]; then
+            SITE="${SITE_URL%/}"
+          elif [ "$ENVIRONMENT" = "production" ]; then
+            SITE="https://serafimpalkino.cerkov.ru"
+          elif [ -n "${DEPLOY_HOST:-}" ]; then
+            SITE="http://${DEPLOY_HOST}"
+          else
+            echo "Не задан адрес для smoke-проверки (secrets.SITE_URL или DEPLOY_HOST)."
+            exit 1
+          fi
+          API="${API_BASE_URL:-$SITE}"
+          API="${API%/}"
+
+          fail() {
+            echo "$1"
+            exit 1
+          }
+
+          READY=0
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null "$API/api/health" 2>/dev/null && curl -fsS -o /dev/null "$SITE/" 2>/dev/null; then
+              READY=1
+              break
+            fi
+            sleep 1
+          done
+          [ "$READY" = "1" ] || fail "Сайт или API не ответили 200 за 30 секунд"
+
+          HEALTH_CODE=$(curl -sS -o /dev/null -w '%{http_code}' "$API/api/health")
+          [ "$HEALTH_CODE" = "200" ] || fail "GET /api/health вернул $HEALTH_CODE (ожидался 200)"
+
+          HOME_CODE=$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/")
+          [ "$HOME_CODE" = "200" ] || fail "GET / вернул $HOME_CODE (ожидался 200)"
+
+          curl -sSI "$SITE/" > /tmp/deploy_headers.txt
+          grep -qi '^x-frame-options:' /tmp/deploy_headers.txt || fail "Нет заголовка X-Frame-Options"
+          grep -qi '^x-content-type-options:' /tmp/deploy_headers.txt || fail "Нет заголовка X-Content-Type-Options"
+          grep -qi '^referrer-policy:' /tmp/deploy_headers.txt || fail "Нет заголовка Referrer-Policy"
+          grep -qi '^content-security-policy:' /tmp/deploy_headers.txt || fail "Нет заголовка Content-Security-Policy"
+          if grep -i '^content-security-policy:' /tmp/deploy_headers.txt | grep -qi 'unsafe-eval'; then
+            fail "CSP содержит unsafe-eval"
+          fi
+
+          NEWS_CODE=$(curl -sS -o /dev/null -w '%{http_code}' "$API/api/news")
+          [ "$NEWS_CODE" = "200" ] || fail "GET /api/news вернул $NEWS_CODE (ожидался 200)"
+
+          echo "Deploy smoke test passed for $SITE"
