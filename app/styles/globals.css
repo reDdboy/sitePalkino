@@ -95,3 +95,27 @@ body {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
 }
+
+/* Лайтбокс: ховер круглых кнопок — фон задаётся CSS-переменной (LightboxGallery) */
+@media (hover: hover) {
+    .yarl__button:hover {
+        --yarl__button_background_color: color-mix(in srgb, var(--color-surface-muted) 85%, transparent);
+    }
+}
+
+/* Миниатюры рендерятся вне .yarl__container, поэтому токены темы задаём здесь */
+.yarl__thumbnails_container {
+    --yarl__color_button: var(--color-foreground);
+    --yarl__thumbnails_container_background_color: transparent;
+    --yarl__thumbnails_container_padding: 12px 16px;
+    --yarl__thumbnails_thumbnail_background: var(--color-surface);
+    --yarl__thumbnails_thumbnail_border_color: var(--color-line);
+    --yarl__thumbnails_thumbnail_active_border_color: var(--color-brand);
+}
+
+/* Лайтбокс: на мобильных миниатюры скрыты, чтобы не занимать место */
+@media (max-width: 639px) {
+    .yarl__thumbnails_container.yarl__flex_center {
+        display: none;
+    }
+}

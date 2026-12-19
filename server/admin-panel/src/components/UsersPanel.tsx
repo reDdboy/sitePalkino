@@ -196,7 +196,7 @@ function UserModal({ state, onClose, onSaved, onUnauthorized }: UserModalProps) 
                             value={role}
                             onChange={(event) => setRole(event.target.value as AdminRole)}
                             disabled={busy}
-                            className="w-full rounded-[10px] border border-line bg-surface px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-brand"
+                            className="w-full min-h-[40px] rounded-[10px] border border-line bg-surface px-3 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-brand"
                         >
                             <option value="editor">Редактор</option>
                             <option value="admin">Администратор</option>
@@ -274,7 +274,7 @@ export default function UsersPanel({ onUnauthorized, currentUsername }: Props) {
                 <h2 className="text-2xl font-semibold text-foreground">Пользователи</h2>
                 <button
                     type="button"
-                    className="btn primary"
+                    className="btn primary w-full sm:w-auto"
                     onClick={() => setModal({ mode: 'create' })}
                 >
                     + Добавить пользователя

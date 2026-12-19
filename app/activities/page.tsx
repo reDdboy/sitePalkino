@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import FallbackImage from "../components/FallbackImage";
+import { LightboxImageButton } from "../components/LightboxGallery";
 import { getPage, mediaUrl } from "../lib/api";
+import { pageMetadata } from "../lib/seo";
 import Container from "../components/ui/Container";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
     title: "Деятельность — Храм Преподобного Серафима Саровского",
-    description: "Деятельность прихода храма Преподобного Серафима Саровского в селе Палкино.",
-};
+    description:
+        "Деятельность прихода храма Преподобного Серафима Саровского в селе Палкино: воскресная школа, просветительская и социальная жизнь общины.",
+    path: "/activities",
+});
 
 type ActivityBlock = {
     id?: string;
@@ -45,15 +49,21 @@ function ActivityBlockCard({ block, reverse }: { block: ActivityBlock; reverse: 
         <article className="rounded-2xl border border-line bg-surface p-6">
             <div className={reverse ? "flex flex-col md:flex-row-reverse" : "flex flex-col md:flex-row"}>
                 {imageUrl ? (
-                    <div className="relative w-full md:w-1/2 aspect-[4/3] overflow-hidden rounded-2xl border border-line">
-                        <FallbackImage
-                            src={imageUrl}
-                            alt={block.title || "Блок деятельности"}
-                            fill
-                            unoptimized
-                            className="object-cover"
-                        />
-                    </div>
+                    <LightboxImageButton
+                        images={[{ src: imageUrl, alt: block.title || "Блок деятельности" }]}
+                        label={`Открыть фото: ${block.title || "блок деятельности"}`}
+                        className="w-full md:w-1/2"
+                    >
+                        <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl border border-line">
+                            <FallbackImage
+                                src={imageUrl}
+                                alt={block.title || "Блок деятельности"}
+                                fill
+                                unoptimized
+                                className="object-cover"
+                            />
+                        </div>
+                    </LightboxImageButton>
                 ) : null}
                 <div className="flex-1 min-w-0">
                     {block.title ? (

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import LightboxGallery, { LightboxImageButton } from "../../components/LightboxGallery";
 import { formatNewsDate, getNewsById, mediaUrl } from "../../lib/api";
+import { pageMetadata } from "../../lib/seo";
 
 type Props = {
     params: Promise<{ id: string }>;
@@ -13,10 +15,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     if (!item) return { title: "Новость не найдена" };
 
-    return {
+    return pageMetadata({
         title: `${item.title} — Храм Преподобного Серафима Саровского`,
-        description: item.excerpt || undefined,
-    };
+        description:
+            item.excerpt ||
+            "Новость храма Преподобного Серафима Саровского в селе Палкино.",
+        path: `/news/${id}`,
+        image: mediaUrl(item.featuredImage) ?? "/hram.jpg",
+    });
 }
 
 export default async function NewsItemPage({ params }: Props) {
@@ -26,6 +32,12 @@ export default async function NewsItemPage({ params }: Props) {
     if (!item) notFound();
 
     const cover = mediaUrl(item.featuredImage);
+    const gallery = item.images.map((image) => ({
+        src: mediaUrl(image.src) ?? "",
+        alt: image.alt || "Фото новости",
+    }));
+    // Обложка первой, галерея следом — один общий лайтбокс
+    const slides = [...(cover ? [{ src: cover, alt: item.title }] : []), ...gallery];
     const paragraphs = item.content.split(/\n{2,}/).filter((p) => p.trim());
 
     return (
@@ -43,12 +55,20 @@ export default async function NewsItemPage({ params }: Props) {
             </h1>
 
             {cover && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                    src={cover}
-                    alt={item.title}
-                    className="w-full rounded-xl border border-line mb-8"
-                />
+                <LightboxImageButton
+                    images={slides}
+                    label={`Открыть обложку: ${item.title}`}
+                    className="mb-8"
+                >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src={cover}
+                        alt={item.title}
+                        loading="eager"
+                        decoding="async"
+                        className="w-full rounded-xl border border-line"
+                    />
+                </LightboxImageButton>
             )}
 
             <div className="space-y-4 text-foreground leading-relaxed">
@@ -60,18 +80,13 @@ export default async function NewsItemPage({ params }: Props) {
                 ))}
             </div>
 
-            {item.images.length > 0 && (
-                <div className="grid grid-cols-2 gap-4 mt-10">
-                    {item.images.map((image) => (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                            key={image.src}
-                            src={mediaUrl(image.src) ?? ""}
-                            alt={image.alt || item.title}
-                            className="w-full h-full object-cover rounded-xl border border-line"
-                        />
-                    ))}
-                </div>
+            {gallery.length > 0 && (
+                <LightboxGallery
+                    className="grid grid-cols-2 gap-4 mt-10"
+                    images={gallery}
+                    slides={slides}
+                    offset={cover ? 1 : 0}
+                />
             )}
         </article>
     );

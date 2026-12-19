@@ -1,5 +1,13 @@
 import Container from "../components/ui/Container";
 import RequestForm from "../components/RequestForm";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
+    title: "Подать записку — Храм Преподобного Серафима Саровского",
+    description:
+        "Онлайн-записка о здравии и о упокоении для поминовения в храме Преподобного Серафима Саровского в селе Палкино.",
+    path: "/requests",
+});
 
 export default function RequestsPage() {
     return (

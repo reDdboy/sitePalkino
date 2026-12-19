@@ -10,7 +10,7 @@ const CHURCHES = [
         name: 'Храм преподобного Серафима Саровского',
         address: 'село Палкино ул. Советская, д. 53',
         phone: '+7 (926) 490-48-19',
-        image: '/hram.jpg',
+        image: '/hram.webp',
         mapQuery: '58.247228, 42.938343',
     },
     {
@@ -18,7 +18,7 @@ const CHURCHES = [
         name: 'Храм святителя Николая Чудотворца',
         address: 'село Палкино ул. Советская',
         phone: '+7 (926) 490-48-19',
-        image: '/hram.jpg',
+        image: '/hram.webp',
         mapQuery: '58.247228, 42.938343',
     },
 ] as const
@@ -71,7 +71,7 @@ export default function Contacts() {
                                 type="button"
                                 onClick={() => setActiveChurch(c.id)}
                                 aria-pressed={activeChurch === c.id}
-                                className={`rounded-full px-4 py-2 font-sans text-sm transition-colors ${activeChurch === c.id
+                                className={`inline-flex min-h-[40px] items-center justify-center rounded-full px-4 py-2 font-sans text-sm transition-colors ${activeChurch === c.id
                                     ? 'bg-brand text-on-accent'
                                     : 'text-foreground-muted hover:text-foreground'
                                     }`}

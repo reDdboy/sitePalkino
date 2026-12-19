@@ -1,9 +1,14 @@
 import Container from "../components/ui/Container";
 import RequisitesList from "../components/RequisitesList";
 
-export const metadata = {
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
     title: "Помочь храму — Храм Преподобного Серафима Саровского",
-};
+    description:
+        "Поддержать храм Преподобного Серафима Саровского в селе Палкино: пожертвования на содержание храма, строительство и нужды прихода.",
+    path: "/donate",
+});
 
 export default function DonatePage() {
     return (

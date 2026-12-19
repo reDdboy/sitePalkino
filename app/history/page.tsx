@@ -2,11 +2,14 @@ import Image from "next/image";
 import Container from "../components/ui/Container";
 import PageHeader from "../components/PageHeader";
 
-export const metadata = {
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
     title: "История прихода — Храм Преподобного Серафима Саровского",
     description:
-        "История Николо-Дорского храма и прихода села Палкино Антроповского района Костромской области.",
-};
+        "История Николо-Дорского храма и прихода села Палкино Антроповского района Костромской области: от основания до наших дней.",
+    path: "/history",
+});
 
 const paragraphs = [
     "При въезде в село Палкино с левой стороны, на высоком холме, величественно бросается в глаза церковь, именуемая Николо-Дор. Она была построена вместо старой деревянной церкви в честь победы над Наполеоном Бонапартом в 1812 году.",
@@ -32,7 +35,7 @@ export default function HistoryPage() {
                 <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-line bg-surface">
                     <div className="relative aspect-[16/9] w-full">
                         <Image
-                            src="/hram.jpg"
+                            src="/hram.webp"
                             alt="Храм преподобного Серафима Саровского в селе Палкино"
                             fill
                             priority

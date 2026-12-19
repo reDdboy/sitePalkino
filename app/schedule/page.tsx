@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { getSchedule } from "../lib/api";
 import ScheduleView from "./ScheduleView";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "../lib/seo";
+
+export const metadata: Metadata = pageMetadata({
     title: "Расписание — Храм Преподобного Серафима Саровского",
-    description: "Расписание богослужений храма Преподобного Серафима Саровского в селе Палкино.",
-};
+    description:
+        "Расписание богослужений храма Преподобного Серафима Саровского в селе Палкино: литургии, вечерние и утренние службы.",
+    path: "/schedule",
+});
 
 export default async function Schedule() {
     const entries = await getSchedule();

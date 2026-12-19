@@ -1,6 +1,14 @@
 import { getNews } from "../lib/api";
+import { pageMetadata } from "../lib/seo";
 import Container from "../components/ui/Container";
 import NewsCard from "../components/NewsCard";
+
+export const metadata = pageMetadata({
+    title: "Новости — Храм Преподобного Серафима Саровского",
+    description:
+        "Новости храма Преподобного Серафима Саровского в селе Палкино: богослужения, праздники, события прихода и приходская жизнь.",
+    path: "/news",
+});
 
 export default async function NewsPage() {
     const news = await getNews();

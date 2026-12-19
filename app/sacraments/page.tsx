@@ -2,11 +2,14 @@ import Link from "next/link";
 import Container from "../components/ui/Container";
 import PageHeader from "../components/PageHeader";
 
-export const metadata = {
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata({
     title: "Таинства и требы — Храм Преподобного Серафима Саровского",
     description:
         "Таинства, совершаемые в храме преподобного Серафима Саровского в селе Палкино, и порядок их совершения.",
-};
+    path: "/sacraments",
+});
 
 const sacraments = [
     {

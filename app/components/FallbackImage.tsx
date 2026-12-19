@@ -10,7 +10,7 @@ type FallbackImageProps = Omit<ImageProps, "src" | "onError"> & {
 
 export default function FallbackImage({
     src,
-    fallbackSrc = "/hram.jpg",
+    fallbackSrc = "/hram.webp",
     alt,
     ...props
 }: FallbackImageProps) {

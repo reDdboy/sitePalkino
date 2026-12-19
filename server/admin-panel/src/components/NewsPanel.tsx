@@ -163,11 +163,13 @@ export default function NewsPanel({ onUnauthorized, canDelete }: Props) {
 
     return (
         <section>
-            <div className="toolbar">
+            <div className="toolbar flex flex-wrap items-center gap-3 w-full">
                 <h2>Новости</h2>
-                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', flex: '1 1 300px', justifyContent: 'flex-end' }}>
-                    <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
-                    <button type="button" className="btn primary" onClick={() => navigate('/news/new')}>
+                <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto sm:flex-1 sm:min-w-0">
+                    <div className="w-full sm:w-auto sm:flex-1 min-w-0">
+                        <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
+                    </div>
+                    <button type="button" className="btn primary w-full sm:w-auto shrink-0" onClick={() => navigate('/news/new')}>
                         + Добавить новость
                     </button>
                 </div>

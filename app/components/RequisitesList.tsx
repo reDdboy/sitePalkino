@@ -34,7 +34,7 @@ export default function RequisitesList() {
                         type="button"
                         onClick={() => handleCopy(item.id, item.value)}
                         aria-label={`Копировать ${item.label}`}
-                        className="p-2 rounded-lg text-foreground-muted hover:bg-surface-muted hover:text-brand transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+                        className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center p-2 rounded-lg text-foreground-muted hover:bg-surface-muted hover:text-brand transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
                     >
                         {copiedId === item.id ? <Check size={16} className="text-brand" /> : <Copy size={16} />}
                     </button>

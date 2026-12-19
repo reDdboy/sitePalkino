@@ -97,6 +97,8 @@ export default function Login({ onSuccess }: Props) {
                                 top: '50%',
                                 right: 8,
                                 transform: 'translateY(-50%)',
+                                minWidth: 40,
+                                minHeight: 40,
                             }}
                         >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}

@@ -176,7 +176,7 @@ ul {
     display: flex;
     align-items: center;
     gap: 24px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     min-height: 64px;
     padding: 10px 32px;
     background: var(--header);
@@ -190,7 +190,7 @@ ul {
     align-items: center;
     gap: 11px;
     min-width: 0;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
 }
 
 .brand__mark {
@@ -246,21 +246,36 @@ ul {
 .tabs {
     display: flex;
     gap: 2px;
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-inline: auto;
     padding: 3px;
     border-radius: 11px;
-    background: var(--surface-3);
+    background: var(--surface-2);
     box-shadow: var(--shadow-inset);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+    display: none;
 }
 
 .tab {
+    flex: 0 0 auto;
+    min-height: 44px;
     border: 0;
     border-radius: 8px;
     background: transparent;
-    padding: 7px 16px;
+    padding: 7px 18px;
     color: var(--muted);
     font-size: 13.5px;
     font-weight: 500;
     letter-spacing: -0.01em;
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
@@ -270,7 +285,7 @@ ul {
 }
 
 .tab.active {
-    background: var(--surface-2);
+    background: var(--surface-3);
     color: var(--text);
     font-weight: 600;
     box-shadow: var(--shadow-raised-sm);
@@ -280,9 +295,10 @@ ul {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    flex-wrap: wrap;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
     gap: 10px;
-    margin-left: auto;
+    margin-left: 0;
     max-width: 100%;
 }
 
@@ -298,8 +314,8 @@ ul {
 .theme-switch__btn {
     display: grid;
     place-items: center;
-    width: 30px;
-    height: 27px;
+    width: 40px;
+    height: 40px;
     border: 0;
     border-radius: 7px;
     background: transparent;
@@ -324,7 +340,8 @@ ul {
 }
 
 .topbar__logout {
-    height: 32px;
+    height: 40px;
+    min-height: 40px;
     padding: 0 13px;
 }
 
@@ -470,10 +487,11 @@ html[data-theme="dark"] .item:hover {
 
 .toolbar {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    gap: 12px;
     flex-wrap: wrap;
+    width: 100%;
     margin-bottom: 26px;
 }
 
@@ -581,6 +599,7 @@ html[data-theme="dark"] .item:hover {
     justify-content: center;
     gap: 7px;
     height: 38px;
+    min-height: 40px;
     padding: 0 17px;
     border: 1px solid transparent;
     border-radius: 10px;
@@ -762,6 +781,7 @@ input[type="file"]::file-selector-button {
     display: flex;
     align-items: center;
     gap: 9px;
+    min-height: 40px;
     margin-bottom: 18px;
     color: var(--text);
     font-size: 13.5px;
@@ -839,6 +859,8 @@ input[type="file"]::file-selector-button {
 
 .services .btn {
     flex: 0 0 auto;
+    min-width: 40px;
+    min-height: 40px;
     padding: 0 10px;
     font-size: 17px;
     line-height: 1;
@@ -899,7 +921,7 @@ input[type="file"]::file-selector-button {
     z-index: 1000;
     display: grid;
     place-items: center;
-    padding: 20px;
+    padding: 16px;
     background: rgba(0, 0, 0, 0.32);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -907,7 +929,9 @@ input[type="file"]::file-selector-button {
 }
 
 .modal {
-    width: min(94vw, 450px);
+    width: min(calc(100vw - 2rem), 450px);
+    max-width: calc(100vw - 2rem);
+    margin-inline: auto;
     max-height: 90vh;
     overflow: auto;
     border: 1px solid var(--line);
@@ -1048,7 +1072,8 @@ input[type="file"]::file-selector-button {
 
 /* ---------- Адаптивность ---------- */
 
-@media (max-width: 860px) {
+/* 641–1024px: одна строка — бренд слева, табы по центру (скроллятся), действия справа */
+@media (max-width: 1024px) {
     .topbar {
         gap: 12px;
         padding: 10px 16px;
@@ -1058,17 +1083,28 @@ input[type="file"]::file-selector-button {
         display: none;
     }
 
-    .tabs {
-        order: 3;
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: center;
+    .brand__title {
+        font-size: 14px;
     }
 
-    .topbar__actions {
-        margin-left: auto;
+    .tab {
+        padding: 7px 12px;
     }
 
+    .topbar .topbar__logout {
+        padding: 0 12px;
+        font-size: 14px;
+    }
+}
+
+/* «editor · Редактор» показываем только на lg и шире */
+@media (max-width: 1023px) {
+    .topbar__actions .muted {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
     .content {
         padding: 28px 18px 48px;
     }
@@ -1079,12 +1115,55 @@ input[type="file"]::file-selector-button {
 }
 
 @media (max-width: 640px) {
+    .topbar {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 5px 12px;
+    }
+
+    .brand {
+        flex: 1 1 0;
+    }
+
+    .brand__title {
+        font-size: 14px;
+    }
+
+    .topbar__actions {
+        gap: 6px;
+        flex-wrap: nowrap;
+    }
+
+    .theme-switch {
+        padding: 2px;
+        gap: 0;
+    }
+
+    .topbar .topbar__logout {
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .tabs {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        margin-inline: 0;
+        justify-content: flex-start;
+        padding: 2px;
+    }
+
     .toolbar {
         align-items: flex-start;
     }
 
+    .toolbar .actions {
+        justify-content: flex-start;
+    }
+
     .toolbar h2 {
-        font-size: 26px;
+        font-size: 24px;
     }
 
     .card {

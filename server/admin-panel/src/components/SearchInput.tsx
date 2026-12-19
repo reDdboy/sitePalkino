@@ -22,7 +22,7 @@ export default function SearchInput({ value, onChange, placeholder = 'Поиск
     }
 
     return (
-        <div className="relative w-full max-w-md">
+        <div className="relative w-full max-w-md min-w-0">
             <Search
                 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground-muted pointer-events-none"
                 aria-hidden="true"
@@ -41,7 +41,7 @@ export default function SearchInput({ value, onChange, placeholder = 'Поиск
                 <button
                     type="button"
                     onClick={handleClear}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground-muted hover:text-foreground cursor-pointer"
+                    className="absolute right-0 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center text-foreground-muted hover:text-foreground cursor-pointer"
                     aria-label="Очистить поиск"
                 >
                     <X className="w-4 h-4" />

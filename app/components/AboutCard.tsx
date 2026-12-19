@@ -23,7 +23,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/hram.jpg",
+            image: "/hram.webp",
             imageAlt: "Церковь Николо-Дор",
         },
         {
@@ -50,7 +50,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/hram.jpg",
+            image: "/hram.webp",
             imageAlt: "Резьба и иконостас",
         },
         {
@@ -73,7 +73,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/hram.jpg",
+            image: "/hram.webp",
             imageAlt: "Церковь в годы советской власти",
         },
         {
@@ -94,7 +94,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/hram.jpg",
+            image: "/hram.webp",
             imageAlt: "Колокольня церкви",
         },
         {
@@ -119,7 +119,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/hram.jpg",
+            image: "/hram.webp",
             imageAlt: "Разрушение колокольни",
         },
         {
@@ -143,7 +143,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/hram.jpg",
+            image: "/hram.webp",
             imageAlt: "Руины церкви",
         },
         {
@@ -167,7 +167,7 @@ export default function AboutCard({ limit = false }: { limit?: boolean }) {
                     </p>
                 </>
             ),
-            image: "/hram.jpg",
+            image: "/hram.webp",
             imageAlt: "Новая церковь Серафима Саровского",
         },
     ]

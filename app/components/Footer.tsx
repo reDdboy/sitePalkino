@@ -51,7 +51,7 @@ export default function Footer() {
                         <ul className="space-y-3">
                             {navLinks.map((link) => (
                                 <li key={link.link}>
-                                    <Link href={link.link} className="font-sans text-sm text-foreground-muted transition-colors hover:text-foreground">
+                                    <Link href={link.link} className="inline-flex min-h-[40px] items-center py-2 font-sans text-sm text-foreground-muted transition-colors hover:text-foreground">
                                         {link.name}
                                     </Link>
                                 </li>
@@ -66,7 +66,7 @@ export default function Footer() {
                                 <li key={item.href} className="flex items-start gap-3">
                                     <div>
                                         <div className="font-sans text-sm font-medium text-foreground">{item.name}</div>
-                                        <a href={item.href} className="font-sans text-sm text-foreground-muted transition-colors hover:text-foreground">
+                                        <a href={item.href} className="inline-flex min-h-[40px] items-center py-2 font-sans text-sm text-foreground-muted transition-colors hover:text-foreground">
                                             {item.phone}
                                         </a>
                                     </div>
@@ -81,7 +81,7 @@ export default function Footer() {
                         <ul className="space-y-4">
                             {socialItems.map((item) => (
                                 <li key={item.href}>
-                                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+                                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="flex min-h-[40px] items-center gap-3 py-2">
                                         <Image src="/vk_logo.svg" alt="Логотип ВКонтакте" width={24} height={24} className="h-6 w-6" />
                                         <span className="font-sans text-sm font-medium text-foreground">{item.name}</span>
                                     </a>
@@ -107,7 +107,7 @@ export default function Footer() {
                                     type="button"
                                     onClick={() => setTheme(item.value)}
                                     aria-pressed={active}
-                                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 ${
+                                    className={`inline-flex min-h-[40px] items-center justify-center rounded-full px-3 text-xs font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 ${
                                         active
                                             ? "bg-brand text-on-accent"
                                             : "text-foreground-muted hover:text-foreground"

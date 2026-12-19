@@ -53,7 +53,7 @@ export default function ScheduleView({ entries }: { entries: ApiScheduleDay[] })
     const activeDate = selectedDate ?? todayIso;
     const activeEntry = entries.find((entry) => entry.isoDate === activeDate);
 
-    const segmentClass = `px-6 py-2 rounded-full text-sm font-semibold transition-colors ${focusRing}`;
+    const segmentClass = `inline-flex min-h-[40px] items-center justify-center px-6 py-2 rounded-full text-sm font-semibold transition-colors ${focusRing}`;
     const activeSegment = "bg-brand text-on-accent";
     const inactiveSegment = "text-foreground-muted hover:text-foreground";
 
@@ -126,11 +126,12 @@ export default function ScheduleView({ entries }: { entries: ApiScheduleDay[] })
                 </div>
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-8 items-start">
-                    <div className="bg-surface border border-line rounded-2xl p-4 md:p-6 w-full max-w-lg mx-auto lg:mx-0">
+                    <div className="bg-surface border border-line rounded-2xl p-2 sm:p-4 md:p-6 w-full max-w-lg mx-auto lg:mx-0">
                         <I18nProvider locale="ru-RU">
                             <Calendar
                                 aria-label="Расписание богослужений"
                                 className="w-full"
+                                style={{ width: '100%', maxWidth: '300px', marginInline: 'auto' }}
                                 value={selectedDate ? parseDate(selectedDate) : null}
                                 onChange={(date) => setSelectedDate(date ? date.toString() : null)}
                             >
@@ -145,7 +146,7 @@ export default function ScheduleView({ entries }: { entries: ApiScheduleDay[] })
                                         className={`p-2 w-10 h-10 text-foreground-muted hover:bg-accent-soft hover:text-foreground rounded-lg transition-colors ${focusRing}`}
                                     />
                                 </Calendar.Header>
-                                <Calendar.Grid className="w-full gap-2">
+                                <Calendar.Grid className="w-full gap-0.5">
                                     <Calendar.GridHeader>
                                         {(day) => (
                                             <Calendar.HeaderCell className="pb-2 text-center text-xs font-normal uppercase text-foreground-muted">
@@ -160,7 +161,7 @@ export default function ScheduleView({ entries }: { entries: ApiScheduleDay[] })
                                                 <Calendar.Cell
                                                     date={date}
                                                     className={({ isSelected, isOutsideMonth }) =>
-                                                        `relative m-0 mx-auto flex h-9 w-9 scale-100 items-center justify-center rounded-lg border text-sm outline-none ring-0 shadow-none transition-colors cursor-pointer data-[hovered]:scale-100 data-[pressed]:scale-100 data-[focused]:outline-none data-[focused]:ring-0 data-[focus-visible]:outline data-[focus-visible]:outline-2 data-[focus-visible]:outline-[#6f4328] data-[focus-visible]:outline-offset-2 ${isOutsideMonth
+                                                        `relative m-0 mx-auto flex h-9 w-9 min-w-[36px] scale-100 items-center justify-center rounded-lg border text-sm outline-none ring-0 shadow-none transition-colors cursor-pointer data-[hovered]:scale-100 data-[pressed]:scale-100 data-[focused]:outline-none data-[focused]:ring-0 data-[focus-visible]:outline data-[focus-visible]:outline-2 data-[focus-visible]:outline-[#6f4328] data-[focus-visible]:outline-offset-2 ${isOutsideMonth
                                                             ? "invisible border-transparent"
                                                             : isSelected
                                                                 ? "border-transparent bg-accent-soft font-bold text-brand"

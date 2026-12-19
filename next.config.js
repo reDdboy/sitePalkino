@@ -12,8 +12,6 @@ const nextConfig = {
     async headers() {
         return [
             {
-                // Отдельный документ для стороннего виджета: его inline-скрипты и картинки
-                // не должны ослаблять CSP основного сайта.
                 source: '/widget.html',
                 headers: [
                     {

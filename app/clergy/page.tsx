@@ -1,4 +1,12 @@
 import Image from "next/image"
+import { pageMetadata } from "../lib/seo"
+
+export const metadata = pageMetadata({
+    title: "Духовенство — Храм Преподобного Серафима Саровского",
+    description:
+        "Настоятель и духовенство храма Преподобного Серафима Саровского в селе Палкино: служители храма и их послушания.",
+    path: "/clergy",
+})
 
 export default function Clergy() {
     return (

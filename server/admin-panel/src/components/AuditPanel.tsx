@@ -102,7 +102,7 @@ function PayloadView({ payload }: { payload: unknown }) {
 
     if (compact) {
         return (
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground-muted">
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-foreground-muted">
                 {entries.map(([key, value]) => (
                     <span key={key} className="min-w-0 break-words">
                         <span className="font-medium">{key}:</span> {formatValue(value)}
@@ -116,7 +116,7 @@ function PayloadView({ payload }: { payload: unknown }) {
         <div className="mt-3">
             <button
                 type="button"
-                className="btn ghost small"
+                className="btn ghost small w-full sm:w-auto min-h-[40px]"
                 aria-expanded={open}
                 onClick={() => setOpen((value) => !value)}
             >
@@ -138,15 +138,15 @@ function PayloadView({ payload }: { payload: unknown }) {
 
 function AuditCard({ item }: { item: AuditEntry }) {
     return (
-        <li className="w-full max-w-full bg-surface border border-line rounded-2xl p-4 md:p-6 text-left">
-            <div className="flex items-center gap-3 flex-wrap">
+        <li className="w-full max-w-full bg-surface border border-line rounded-2xl p-4 md:p-6 text-left text-sm">
+            <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-foreground">{actionTitle(item)}</span>
                 <span className="px-2 py-0.5 text-xs rounded-full bg-surface-muted text-foreground-muted max-w-full break-all">
                     {entityBadge(item)}
                 </span>
             </div>
 
-            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-foreground-muted">
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-foreground-muted">
                 <span>{formatDateTime(item.createdAt)}</span>
                 <span aria-hidden="true" className="select-none">·</span>
                 <span>пользователь #{item.adminId}</span>
@@ -205,19 +205,22 @@ export default function AuditPanel({ onUnauthorized }: Props) {
 
     return (
         <section className="max-w-4xl mx-auto">
-            <h2 className="text-2xl font-semibold text-foreground mb-4">Аудит действий</h2>
+            <div className="mb-4">
+                <h2 className="text-2xl font-semibold text-foreground">Аудит действий</h2>
+            </div>
 
-            <div className="flex flex-wrap items-center gap-3 mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-6 w-full">
                 <input
                     type="text"
                     value={searchQuery}
                     onChange={(event) => setSearchQuery(event.target.value)}
                     placeholder="Поиск по журналу"
-                    className="w-full max-w-md min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 py-2 text-sm text-foreground placeholder:text-foreground-muted focus:outline-none focus:ring-2 focus:ring-brand transition-colors"
+                    aria-label="Поиск по журналу"
+                    className="w-full sm:max-w-md min-w-0 min-h-[44px] rounded-xl border border-line bg-surface px-4 py-2 text-sm text-foreground placeholder:text-foreground-muted focus:outline-none focus:ring-2 focus:ring-brand transition-colors"
                 />
                 <button
                     type="button"
-                    className="btn ghost small shrink-0"
+                    className="btn ghost small w-full sm:w-auto min-h-[44px]! shrink-0"
                     onClick={load}
                     disabled={loading}
                 >

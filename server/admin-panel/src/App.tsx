@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import ActivityPanel from './components/ActivityPanel';
 import AuditPanel from './components/AuditPanel';
@@ -18,6 +18,7 @@ const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'http://localhost:3000';
 export default function App() {
     const [auth, setAuth] = useState<AuthState>('loading');
     const [user, setUser] = useState<AuthUser | null>(null);
+    const tabsRef = useRef<HTMLElement>(null);
 
     const path = usePath();
     const tab = path.startsWith('/schedule')
@@ -49,8 +50,20 @@ export default function App() {
             });
     }, []);
 
-    // Сессия истекла или сервер перезапущен -> экран входа. Адрес не трогаем,
-    // поэтому после входа вы окажетесь на том же месте.
+    useEffect(() => {
+        const nav = tabsRef.current;
+        const active = nav?.querySelector<HTMLElement>('.tab.active');
+        if (!nav || !active) return;
+        const navRect = nav.getBoundingClientRect();
+        const rect = active.getBoundingClientRect();
+        if (rect.left < navRect.left) {
+            nav.scrollLeft += rect.left - navRect.left - 8;
+        } else if (rect.right > navRect.right) {
+            nav.scrollLeft += rect.right - navRect.right + 8;
+        }
+    }, [tab, auth]);
+
+    // Сессия истекла или сервер перезапущен -> экран входа. Адрес не трогаем.
     const handleUnauthorized = useCallback(() => {
         setUser(null);
         setAuth('out');
@@ -86,14 +99,12 @@ export default function App() {
         <div className="shell">
             <header className="topbar">
                 <div className="brand">
-                    {/* <span className="brand__mark" aria-hidden="true">
-                    </span> */}
                     <div className="brand__text">
                         <h1 className="brand__title">Панель управления сайтом</h1>
                     </div>
                 </div>
 
-                <nav className="tabs" aria-label="Разделы админ-панели">
+                <nav className="tabs" ref={tabsRef} aria-label="Разделы админ-панели">
                     <button
                         type="button"
                         className={tab === 'news' ? 'tab active' : 'tab'}
@@ -142,7 +153,7 @@ export default function App() {
 
                 <div className="topbar__actions">
                     {user && (
-                        <span className="muted" style={{ fontSize: 12.5, whiteSpace: 'nowrap' }}>
+                        <span className="muted" style={{ fontSize: 12, whiteSpace: 'nowrap' }}>
                             {user.username} · {user.role === 'admin' ? 'Администратор' : 'Редактор'}
                         </span>
                     )}

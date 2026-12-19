@@ -1,12 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getNews, getSchedule } from "./lib/api";
+import { pageMetadata } from "./lib/seo";
 import Container from "./components/ui/Container";
 import Hero from "./components/Hero";
 import NewsCard from "./components/NewsCard";
 import ScheduleCard from "./components/ScheduleCard";
 import Widget from "./components/Widget/Widget";
 import { ArrowUpRight } from "lucide-react";
+
+export const metadata = pageMetadata({
+    title: "Храм Преподобного Серафима Саровского в селе Палкино",
+    description:
+        "Официальный сайт храма Преподобного Серафима Саровского в селе Палкино: расписание богослужений, новости, жизнь прихода и помощь храму.",
+});
 
 export default async function Home() {
     const [news, schedule] = await Promise.all([getNews(), getSchedule()]);
@@ -29,7 +36,7 @@ export default async function Home() {
                     </div>
                     <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl border border-line shadow-sm">
                         <Image
-                            src="/hram.jpg"
+                            src="/hram.webp"
                             alt="Храм Преподобного Серафима Саровского"
                             fill
                             priority

@@ -123,11 +123,13 @@ export default function RequestsPanel({ onUnauthorized, canDelete }: Props) {
 
     return (
         <section>
-            <div className="toolbar">
+            <div className="toolbar flex flex-wrap items-center gap-3 w-full">
                 <h2>Записки{newCount > 0 ? ` (новых: ${newCount})` : ''}</h2>
-                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', flex: '1 1 300px', justifyContent: 'flex-end' }}>
-                    <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
-                    <div className="actions">
+                <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto sm:flex-1 sm:min-w-0">
+                    <div className="w-full sm:w-auto sm:flex-1 min-w-0">
+                        <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
+                    </div>
+                    <div className="actions shrink-0">
                         {FILTERS.map((item) => (
                             <button
                                 key={item.value}

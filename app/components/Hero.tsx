@@ -5,7 +5,7 @@ export default function Hero() {
     return (
         <section className="relative w-full h-[100svh] min-h-[600px] flex flex-col justify-end pb-32 -mt-[72px]">
             <Image
-                src="/hram.jpg"
+                src="/hram.webp"
                 alt="Храм Преподобного Серафима Саровского в селе Палкино"
                 fill
                 priority

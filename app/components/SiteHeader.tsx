@@ -22,8 +22,8 @@ const aboutLinks = [
 
 const navLinkClass = (isActive: boolean) =>
     isActive
-        ? "text-brand text-[15px] font-medium transition-colors"
-        : "text-foreground-muted text-[15px] font-medium hover:text-foreground transition-colors"
+        ? "inline-flex items-center min-h-[44px] text-brand text-[15px] font-medium transition-colors"
+        : "inline-flex items-center min-h-[44px] text-foreground-muted text-[15px] font-medium hover:text-foreground transition-colors"
 
 export default function SiteHeader() {
     const pathname = usePathname()
@@ -71,7 +71,7 @@ export default function SiteHeader() {
                 <Link
                     href="/"
                     onClick={() => setIsMobileOpen(false)}
-                    className="text-foreground font-cormorant text-[15px] font-semibold leading-tight shrink-0"
+                    className="inline-flex items-center min-h-[44px] text-foreground font-cormorant text-[15px] font-semibold leading-tight shrink-0"
                 >
                     ХРАМ ПРЕПОДОБНОГО
                     <br />
@@ -95,7 +95,7 @@ export default function SiteHeader() {
                             onClick={() => setIsAboutOpen((value) => !value)}
                             aria-expanded={isAboutOpen}
                             aria-haspopup="true"
-                            className={`flex items-center gap-1 ${navLinkClass(isAboutActive)}`}
+                            className={`inline-flex items-center gap-1 ${navLinkClass(isAboutActive)}`}
                         >
                             О Храме
                             <ChevronDown
@@ -111,7 +111,7 @@ export default function SiteHeader() {
                                         key={link.href}
                                         href={link.href}
                                         onClick={() => setIsAboutOpen(false)}
-                                        className="block px-4 py-2 text-sm text-foreground-muted hover:bg-surface-muted hover:text-foreground rounded-lg transition-colors"
+                                        className="flex items-center min-h-[40px] px-4 py-2 text-sm text-foreground-muted hover:bg-surface-muted hover:text-foreground rounded-lg transition-colors"
                                     >
                                         {link.name}
                                     </Link>
@@ -127,7 +127,7 @@ export default function SiteHeader() {
                     aria-expanded={isMobileOpen}
                     aria-controls="mobile-nav"
                     aria-label={isMobileOpen ? "Закрыть меню" : "Открыть меню"}
-                    className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-foreground hover:bg-surface-muted transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
+                    className="lg:hidden inline-flex min-w-[44px] min-h-[44px] items-center justify-center p-2 rounded-lg text-foreground hover:bg-surface-muted transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2"
                 >
                     {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
                 </button>

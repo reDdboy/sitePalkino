@@ -236,13 +236,15 @@ export default function SchedulePanel({ onUnauthorized, canDelete }: Props) {
 
     return (
         <section>
-            <div className="toolbar">
+            <div className="toolbar flex flex-wrap items-center gap-3 w-full">
                 <h2>Расписание богослужений</h2>
-                <div style={{ display: 'flex', alignItems: 'flex-end', gap: '12px', flex: '1 1 300px', justifyContent: 'flex-end' }}>
-                    <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
+                <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto sm:flex-1 sm:min-w-0">
+                    <div className="w-full sm:w-auto sm:flex-1 min-w-0">
+                        <SearchInput value={searchQuery} onChange={setSearchQuery} placeholder="Поиск" />
+                    </div>
                     <button
                         type="button"
-                        className="btn ghost focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+                        className="btn ghost w-full sm:w-auto shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
                         onClick={() => {
                             setNotice('');
                             setImportOpen(true);
@@ -251,7 +253,7 @@ export default function SchedulePanel({ onUnauthorized, canDelete }: Props) {
                         <Upload size={16} aria-hidden="true" />
                         Импорт расписания
                     </button>
-                    <button type="button" className="btn primary" onClick={() => navigate('/schedule/new')}>
+                    <button type="button" className="btn primary w-full sm:w-auto shrink-0" onClick={() => navigate('/schedule/new')}>
                         + Добавить день
                     </button>
                 </div>
@@ -499,7 +501,7 @@ function ImportScheduleModal({ open, onClose, onImported, onUnauthorized }: Impo
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="schedule-import-title"
-                style={{ width: 'min(94vw, 640px)' }}
+                style={{ width: 'min(calc(100vw - 2rem), 640px)' }}
             >
                 <div className="modal__head">
                     <span

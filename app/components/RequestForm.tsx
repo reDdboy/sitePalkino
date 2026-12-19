@@ -1,49 +1,58 @@
-"use client"
+'use client'
 
-import { useState, type FormEvent } from "react"
-import { CheckCircle } from "lucide-react"
-import { submitRequest, type RequestKind } from "../lib/api"
+import { useState, type FormEvent } from 'react'
+import { CheckCircle } from 'lucide-react'
+import { submitRequest, type RequestKind } from '../lib/api'
 
 const KINDS: { value: RequestKind; label: string }[] = [
-    { value: "health", label: "О здравии" },
-    { value: "repose", label: "За упокой" },
+    { value: 'health', label: 'О здравии' },
+    { value: 'repose', label: 'За упокой' },
 ]
 
 export default function RequestForm() {
-    const [kind, setKind] = useState<RequestKind>("health")
-    const [names, setNames] = useState("")
-    const [senderName, setSenderName] = useState("")
-    const [contact, setContact] = useState("")
-    const [website, setWebsite] = useState("")
+    const [kind, setKind] = useState<RequestKind>('health')
+    const [names, setNames] = useState('')
+    const [senderName, setSenderName] = useState('')
+    const [contact, setContact] = useState('')
+    const [website, setWebsite] = useState('')
     const [busy, setBusy] = useState(false)
-    const [error, setError] = useState("")
+    const [error, setError] = useState('')
     const [sent, setSent] = useState(false)
-    const [namesError, setNamesError] = useState("")
+    const [namesError, setNamesError] = useState('')
 
     async function handleSubmit(event: FormEvent) {
         event.preventDefault()
 
         if (!names.trim()) {
-            setNamesError("Укажите имена, которым будет адресована записка.")
+            setNamesError('Укажите имена, которым будет адресована записка.')
             return
         }
 
-        setNamesError("")
+        setNamesError('')
         setBusy(true)
-        setError("")
+        setError('')
 
         try {
             await submitRequest({
                 kind,
-                names: names.split("\n"),
+                names: names
+                    .split('\n')
+                    .map((n) => n.trim())
+                    .filter(Boolean),
                 senderName,
                 contact,
                 website,
             })
             setSent(true)
-            setNames("")
+            setNames('')
         } catch (e) {
-            setError(e instanceof Error ? e.message : "Не удалось отправить записку")
+            const message = e instanceof Error ? e.message.trim() : ''
+            const isNetworkError = /failed to fetch|networkerror|load failed/i.test(message)
+            setError(
+                isNetworkError
+                    ? 'Не удалось отправить. Проверьте соединение и попробуйте ещё раз.'
+                    : message || 'Произошла ошибка. Попробуйте ещё раз.'
+            )
         } finally {
             setBusy(false)
         }
@@ -53,12 +62,16 @@ export default function RequestForm() {
         return (
             <div className="mx-auto max-w-2xl rounded-xl border border-line bg-surface p-6 text-center sm:p-8">
                 <CheckCircle className="mx-auto mb-4 h-10 w-10 text-brand" size={40} />
-                <p className="font-serif text-2xl font-bold text-foreground">Записка принята</p>
-                <p className="mt-2 font-sans text-sm text-foreground-muted">Имена будут помянуты на богослужении.</p>
+                <p className="font-serif text-2xl font-bold text-foreground">
+                    Записка принята
+                </p>
+                <p className="mt-2 font-sans text-sm text-foreground-muted">
+                    Имена будут помянуты на богослужении.
+                </p>
                 <button
                     type="button"
                     onClick={() => setSent(false)}
-                    className="mt-6 font-sans text-sm text-brand underline-offset-4 hover:underline"
+                    className="mt-6 inline-flex min-h-[40px] items-center font-sans text-sm text-brand underline-offset-4 hover:underline"
                 >
                     Подать ещё одну записку
                 </button>
@@ -80,11 +93,10 @@ export default function RequestForm() {
                             type="button"
                             aria-pressed={kind === item.value}
                             onClick={() => setKind(item.value)}
-                            className={`rounded-full px-3 py-2 font-sans text-sm transition-colors ${
-                                kind === item.value
-                                    ? "bg-brand text-on-accent"
-                                    : "text-foreground-muted hover:text-foreground"
-                            }`}
+                            className={`inline-flex min-h-[40px] items-center justify-center rounded-full px-3 py-2 font-sans text-sm transition-colors ${kind === item.value
+                                ? 'bg-brand text-on-accent'
+                                : 'text-foreground-muted hover:text-foreground'
+                                }`}
                         >
                             {item.label}
                         </button>
@@ -92,7 +104,10 @@ export default function RequestForm() {
                 </div>
 
                 <div>
-                    <label htmlFor="request-names" className="mb-1 block font-sans text-base font-medium text-foreground">
+                    <label
+                        htmlFor="request-names"
+                        className="mb-1 block font-sans text-base font-medium text-foreground"
+                    >
                         Имена
                     </label>
                     <textarea
@@ -102,7 +117,7 @@ export default function RequestForm() {
                         rows={6}
                         value={names}
                         onChange={(e) => setNames(e.target.value)}
-                        placeholder="Иоанн, Мария, Пётр"
+                        placeholder={'Иоанна\nМарии\nПетра'}
                     />
                     {namesError ? (
                         <p
@@ -113,14 +128,21 @@ export default function RequestForm() {
                         </p>
                     ) : (
                         <p className="mt-2 font-sans text-sm text-foreground-muted">
-                            По одному имени в строке, в родительном падеже (кого?). Не более 30 имён.
+                            По одному имени в строке, в родительном падеже (кого?). Не более
+                            30 имён.
                         </p>
                     )}
                 </div>
 
                 <div>
-                    <label htmlFor="request-sender" className="mb-1 block font-sans text-base font-medium text-foreground">
-                        Ваше имя <span className="font-sans text-sm font-normal text-foreground-muted">(необязательно)</span>
+                    <label
+                        htmlFor="request-sender"
+                        className="mb-1 block font-sans text-base font-medium text-foreground"
+                    >
+                        Ваше имя{' '}
+                        <span className="font-sans text-sm font-normal text-foreground-muted">
+                            (необязательно)
+                        </span>
                     </label>
                     <input
                         id="request-sender"
@@ -133,8 +155,14 @@ export default function RequestForm() {
                 </div>
 
                 <div>
-                    <label htmlFor="request-contact" className="mb-1 block font-sans text-base font-medium text-foreground">
-                        Телефон или почта <span className="font-sans text-sm font-normal text-foreground-muted">(необязательно)</span>
+                    <label
+                        htmlFor="request-contact"
+                        className="mb-1 block font-sans text-base font-medium text-foreground"
+                    >
+                        Телефон или почта{' '}
+                        <span className="font-sans text-sm font-normal text-foreground-muted">
+                            (необязательно)
+                        </span>
                     </label>
                     <input
                         id="request-contact"
@@ -146,7 +174,7 @@ export default function RequestForm() {
                     />
                 </div>
 
-                <div className="absolute -left-[9999px]">
+                <div className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0" aria-hidden="true">
                     <label htmlFor="request-website">Сайт</label>
                     <input
                         id="request-website"
@@ -173,7 +201,7 @@ export default function RequestForm() {
                     disabled={busy}
                     className="h-12 w-full rounded-xl bg-brand font-sans text-base font-medium text-on-accent transition-colors hover:bg-brand-hover disabled:opacity-50"
                 >
-                    {busy ? "Отправляем..." : "Подать записку"}
+                    {busy ? 'Отправляем...' : 'Подать записку'}
                 </button>
             </form>
         </div>

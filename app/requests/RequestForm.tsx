@@ -37,7 +37,13 @@ export default function RequestForm() {
             setSent(true);
             setNames("");
         } catch (e) {
-            setError(e instanceof Error ? e.message : "Не удалось отправить записку");
+            const message = e instanceof Error ? e.message.trim() : "";
+            const isNetworkError = /failed to fetch|networkerror|load failed/i.test(message);
+            setError(
+                isNetworkError
+                    ? "Не удалось отправить. Проверьте соединение и попробуйте ещё раз."
+                    : message || "Произошла ошибка. Попробуйте ещё раз."
+            );
         } finally {
             setBusy(false);
         }
@@ -72,7 +78,7 @@ export default function RequestForm() {
                         aria-pressed={kind === item.value}
                         onClick={() => setKind(item.value)}
                         className={
-                            "rounded-[8px] border px-4 py-2 font-medium transition-colors " +
+                            "inline-flex min-h-[40px] items-center justify-center rounded-[8px] border px-4 py-2 font-medium transition-colors " +
                             (kind === item.value
                                 ? "border-brand bg-brand text-on-accent"
                                 : "border-line text-foreground hover:border-brand")
@@ -128,7 +134,7 @@ export default function RequestForm() {
             </div>
 
             {/* Ловушка для ботов: людям не видна и в фокус не попадает */}
-            <div className="absolute -left-[9999px]" aria-hidden="true">
+            <div className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0" aria-hidden="true">
                 <label htmlFor="request-website">Сайт</label>
                 <input
                     id="request-website"
